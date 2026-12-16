@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-16T21:41:59.116Z",
+  "generated_at": "2026-12-16T22:20:08.402Z",
   "server": "Oracle",
   "sites": [
     {
@@ -20,7 +20,7 @@
     {
       "site": "SonTeklif",
       "satis": 1436,
-      "alis": 1282,
+      "alis": 1231,
       "cur_orig": "USD",
       "usdtry": 51.273343
     },
@@ -62,7 +62,7 @@
       "buy": 1100
     },
     "Zero": {
-      "sell": 200,
+      "sell": 205,
       "buy": 185
     },
     "Dryads": {
