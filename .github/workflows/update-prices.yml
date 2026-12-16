@@ -38,7 +38,7 @@ jobs:
         run: |
           git config user.name  "ko-fiyat-bot"
           git config user.email "actions@github.com"
-          git add docs/prices.json
+          git add docs/prices.json docs/debug.json
           if git diff --staged --quiet; then
             echo "değişiklik yok"
           else
