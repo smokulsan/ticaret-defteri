@@ -1,15 +1,15 @@
 {
-  "generated_at": "2026-12-16T22:20:08.402Z",
+  "generated_at": "2026-12-16T22:56:34.723Z",
   "server": "Oracle",
   "sites": [
     {
       "site": "KnightPin",
-      "satis": 1400,
-      "alis": 1100
+      "satis": 1430,
+      "alis": 1200
     },
     {
       "site": "ByNoGame",
-      "satis": 1460,
+      "satis": 1470,
       "alis": null
     },
     {
@@ -50,20 +50,20 @@
       "buy": 1050
     },
     "Carnac": {
-      "sell": 1650,
-      "buy": 1400
+      "sell": 1700,
+      "buy": 1480
     },
     "Luna": {
-      "sell": 1100,
-      "buy": 900
+      "sell": 1150,
+      "buy": 950
     },
     "Oracle": {
-      "sell": 1400,
-      "buy": 1100
+      "sell": 1430,
+      "buy": 1200
     },
     "Zero": {
       "sell": 205,
-      "buy": 185
+      "buy": 190
     },
     "Dryads": {
       "sell": 220,
