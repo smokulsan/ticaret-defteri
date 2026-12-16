@@ -1,16 +1,15 @@
-// KO Pazar fiyat toplayıcı — GitHub Actions'ta her 10 dk çalışır, docs/prices.json yazar.
-// KnightPin: resmi ücretsiz API (garanti). Diğer siteler: Playwright ile render + parser.
+// KO Ticaret Defteri fiyat toplayıcı — GitHub Actions'ta her 10 dk, docs/prices.json yazar.
+// KnightPin: resmi ücretsiz API (garanti). Diğer siteler: Playwright render + parser.
+// Ayrıca docs/debug.json'a teşhis yazar (hangi site neden okunamadı).
 import { chromium } from 'playwright';
 import { writeFileSync, mkdirSync } from 'node:fs';
 import { AUTO_SITES, autoParseGB, autoParseCash, ldPrice, autoNum } from './parser.mjs';
 
-const SERVER = process.env.KO_SERVER || 'Oracle';      // ana sunucu
-const OUT    = process.env.KO_OUT    || '../docs/prices.json';
-const NAV_TIMEOUT = 35000;
-
+const SERVER = process.env.KO_SERVER || 'Oracle';
+const NAV_TIMEOUT = 40000;
+const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124 Safari/537.36';
 function log(...a){ console.log('[scrape]', ...a); }
 
-// ---- KnightPin resmi API (tüm sunucular) ----
 async function knightpinAll(){
   try{
     const j = await fetch('https://knightpin.com/ajax/gold-price-api.php?format=raw',{headers:{'cache-control':'no-cache'}}).then(r=>r.json());
@@ -29,69 +28,66 @@ async function knightpinCash(){
   return null;
 }
 
-// ---- Bir satıcı sitesini render edip oku ----
 async function readSite(browser, site, server){
   const g = site.gb; if(!g) return null;
   const url = g.u.replace('{s}', server.toLowerCase());
-  const page = await browser.newPage({ userAgent:'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124 Safari/537.36' });
+  const page = await browser.newPage({ userAgent: UA, locale:'tr-TR' });
+  const dbg = { site:site.n, url, nav:null, hasServer:false, snippet:'', found:null, error:null };
   try{
-    await page.goto(url, { waitUntil:'networkidle', timeout:NAV_TIMEOUT }).catch(()=>page.goto(url,{waitUntil:'domcontentloaded',timeout:NAV_TIMEOUT}));
-    await page.waitForTimeout(1500);
+    let resp=null;
+    try{ resp = await page.goto(url, { waitUntil:'networkidle', timeout:NAV_TIMEOUT }); }
+    catch(e){ resp = await page.goto(url, { waitUntil:'domcontentloaded', timeout:NAV_TIMEOUT }).catch(()=>null); }
+    dbg.nav = resp ? resp.status() : 'no-response';
+    await page.waitForTimeout(2000);
     const text = (await page.evaluate(()=>document.body.innerText||'')).replace(/\s+/g,' ');
+    const rx = new RegExp(server,'i'); const si = text.search(rx);
+    dbg.hasServer = si>=0;
+    dbg.snippet = (si>=0 ? text.slice(si, si+200) : ('[BAŞ] '+text.slice(0,200)));
     let res = autoParseGB(text, g, server);
-    // ByNoGame vb: satışı JSON-LD'den tamamla
     if(g.ld){
       const html = await page.content();
       const lp = ldPrice(html);
-      if(lp){ const sat = +(lp*(g.mult||100)).toFixed(2); res = res||{sat:null,al:null}; if(!res.sat) res.sat = sat; }
+      if(lp){ const sat=+(lp*(g.mult||100)).toFixed(2); res=res||{sat:null,al:null}; if(!res.sat) res.sat=sat; dbg.ld=lp; }
     }
-    if(res && (res.sat||res.al)) { log(site.n, JSON.stringify(res)); return { site:site.n, satis:res.sat, alis:res.al }; }
-    log(site.n, 'okunamadı');
-    return { site:site.n, satis:null, alis:null, error:'okunamadı' };
+    dbg.found = res;
+    if(res && (res.sat||res.al)){ log(site.n, JSON.stringify(res)); return { result:{ site:site.n, satis:res.sat, alis:res.al }, dbg }; }
+    dbg.error='okunamadı (parse)';
+    log(site.n, 'okunamadı', 'nav='+dbg.nav, 'server='+dbg.hasServer);
+    return { result:{ site:site.n, satis:null, alis:null }, dbg };
   }catch(e){
-    log(site.n, 'hata:', e.message);
-    return { site:site.n, satis:null, alis:null, error:e.message };
-  }finally{
-    await page.close().catch(()=>{});
-  }
+    dbg.error='hata: '+e.message;
+    log(site.n, 'HATA', e.message);
+    return { result:{ site:site.n, satis:null, alis:null }, dbg };
+  }finally{ await page.close().catch(()=>{}); }
 }
 
 async function main(){
   const kp = await knightpinAll();
   const cash = await knightpinCash();
-
   const browser = await chromium.launch({ args:['--no-sandbox','--disable-dev-shm-usage'] });
-  const sites = [];
+  const sites = [], debug = [];
 
-  // KnightPin satırı API'den
   if(kp && kp.all[SERVER]) sites.push({ site:'KnightPin', satis:kp.all[SERVER].sell, alis:kp.all[SERVER].buy });
+  debug.push({ site:'KnightPin', via:'API', ok:!!(kp&&kp.all[SERVER]) });
 
-  // Diğer siteler sırayla (paralel yükü düşürmek için)
   for(const s of AUTO_SITES){
-    if(s.api) continue; // KnightPin
+    if(s.api) continue;
     const r = await readSite(browser, s, SERVER);
-    if(r) sites.push(r);
+    if(r){ sites.push(r.result); debug.push(r.dbg); }
   }
   await browser.close();
 
-  // En az bir geçerli fiyatı olan siteler
   const valid = sites.filter(s=>s.satis||s.alis);
-
+  const gen = new Date().toISOString();
   const out = {
-    generated_at: new Date().toISOString(),
-    server: SERVER,
-    sites: valid,
+    generated_at: gen, server: SERVER, sites: valid,
     knightpin_all: kp ? kp.all : null,
     cash: cash || { paket:400, tl:237.5, site:'varsayılan' },
-    source: 'knightpin API + satıcı siteleri (render)',
     note: 'Fiyatlar 1 GB içindir (TL). satis=sen alırken, alis=sen satarken.'
   };
-  try{ mkdirSync(new URL('../docs/', import.meta.url), {recursive:true}); }catch(e){}
-  writeFileSync(new URL(OUT, import.meta.url), JSON.stringify(out, null, 2));
-  log('YAZILDI', OUT, '·', valid.length, 'site ·', SERVER);
-  // en yüksek alıcı özeti
-  const al = valid.filter(s=>s.alis);
-  if(al.length){ const best = al.reduce((a,b)=>b.alis>a.alis?b:a); log('En yüksek alıcı:', best.site, best.alis); }
+  mkdirSync(new URL('../docs/', import.meta.url), {recursive:true});
+  writeFileSync(new URL('../docs/prices.json', import.meta.url), JSON.stringify(out, null, 2));
+  writeFileSync(new URL('../docs/debug.json', import.meta.url), JSON.stringify({ generated_at:gen, server:SERVER, sites:debug }, null, 2));
+  log('YAZILDI · geçerli', valid.length, '/ toplam', debug.length);
 }
-
 main().catch(e=>{ console.error('FATAL', e); process.exit(1); });
