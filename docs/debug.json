@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-16T20:45:35.333Z",
+  "generated_at": "2026-12-16T20:58:06.950Z",
   "server": "Oracle",
   "sites": [
     {
@@ -41,9 +41,9 @@
     {
       "site": "GameSatış",
       "url": "https://www.gamesatis.com/knight-online-goldbar",
-      "nav": 403,
-      "hasServer": false,
-      "snippet": "[BAŞ] www.gamesatis.com Güvenlik doğrulaması yapılıyor Bu web sitesi, kötü niyetli botlara karşı korunmak için bir güvenlik hizmeti kullanıyor. Web sitesi bir bot olmadığınızı doğrularken bu sayfa görüntüle",
+      "nav": 200,
+      "hasServer": true,
+      "snippet": "Oracle GB (1 M) 3 Dakikada Teslimat 250,00 ₺ İNDİRİM KUPONU Her 5.000 TL'lik alışverişe 12,80 ₺ 14,50 ₺ Oracle GB (1 M) adet Bize Sat Satın Al Luna GB (1 M) 3 Dakikada Teslimat 250,00 ₺ İNDİRİM KUPONU",
       "found": null,
       "error": "okunamadı (parse)"
     },
@@ -74,8 +74,11 @@
       "nav": 200,
       "hasServer": true,
       "snippet": "ORACLE GOLD BAR 5.0 (86) 1 ADET: 1M TESLİMAT Server 6Folk Village Banka (Kronil) önü Fiyat istatistikleri BİZE SAT 0.25 USD SATIN AL 0.29 USD LUNA GOLD BAR 5.0 (93) 1 ADET: 1M TESLİMAT Server 6Folk Vi",
-      "found": null,
-      "error": "okunamadı (parse)"
+      "found": {
+        "sat": 29,
+        "al": 25
+      },
+      "error": null
     },
     {
       "site": "BursaGB",
@@ -83,8 +86,11 @@
       "nav": 200,
       "hasServer": true,
       "snippet": "ORACLE 1M Gold Bar 🧈 5.0 (1) * Teslimat Yeri: Server 6 Folk Village Banka (Kronil) Önü Fiyat istatistikleri BİZE SAT 0.20 USD SATIN AL 0.30 USD ATLAS 1M Gold Bar 🧈 5.0 (1) * Teslimat Yeri: Server 6 ",
-      "found": null,
-      "error": "okunamadı (parse)"
+      "found": {
+        "sat": 30,
+        "al": 20
+      },
+      "error": null
     },
     {
       "site": "Item2Pin",
@@ -104,8 +110,11 @@
       "nav": 200,
       "hasServer": true,
       "snippet": "ORACLE 1M Gold Bar 5.0 (0) * Teslimat Yeri: Server 8 Folk Village Banka (Kronil) Önü BİZE SAT 0.25 USD SATIN AL 0.27 USD LUNA 1M Gold Bar 5.0 (0) * Teslimat Yeri: Server 8 Folk Village Banka (Kronil) ",
-      "found": null,
-      "error": "okunamadı (parse)"
+      "found": {
+        "sat": 27,
+        "al": 25
+      },
+      "error": null
     }
   ]
 }

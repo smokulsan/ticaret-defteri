@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-16T20:45:35.333Z",
+  "generated_at": "2026-12-16T20:58:06.950Z",
   "server": "Oracle",
   "sites": [
     {
@@ -18,9 +18,30 @@
       "alis": 1200
     },
     {
+      "site": "SonTeklif",
+      "satis": 1487,
+      "alis": 1282,
+      "cur_orig": "USD",
+      "usdtry": 51.273343
+    },
+    {
+      "site": "BursaGB",
+      "satis": 1538,
+      "alis": 1025,
+      "cur_orig": "USD",
+      "usdtry": 51.273343
+    },
+    {
       "site": "Item2Pin",
       "satis": 1500,
       "alis": 1150
+    },
+    {
+      "site": "Azoftek",
+      "satis": 1384,
+      "alis": 1282,
+      "cur_orig": "USD",
+      "usdtry": 51.273343
     }
   ],
   "knightpin_all": {
@@ -30,7 +51,7 @@
     },
     "Carnac": {
       "sell": 1650,
-      "buy": 1450
+      "buy": 1400
     },
     "Luna": {
       "sell": 1100,
@@ -58,7 +79,7 @@
     },
     "Minark": {
       "sell": 240,
-      "buy": 220
+      "buy": 225
     }
   },
   "cash": {
