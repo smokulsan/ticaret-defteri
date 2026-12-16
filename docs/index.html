@@ -121,7 +121,8 @@ var DEF = {
   tax:3,
   cat:[],   // {id,name,cashCost,sellCoin,fav}
   log:[],   // {id,ts,itemId,name,qty,cashCost,sellCoin,tax,net,profitTL}
-  kasa:[],  // {id,ts,type:'gelir'|'gider',tl,note}
+  kasa:[],  // {id,ts,type:'gelir'|'gider'|'cekim',tl,note}
+  sureler:[], // {id,name,start,days,note}
   autofetch:true,
   auth:{ id:'Musty1990', pw:'Musty1990' },
   market:{ server:'Oracle', ts:'2026-12-16T21:45:00+03:00', sites:[
@@ -228,7 +229,7 @@ function parseCoin(s){ if(typeof s!=='string') s=String(s||''); s=s.replace(/[^\
 function parseDec(s){ if(typeof s!=='string') s=String(s||''); s=s.replace(/\./g,'').replace(',','.').replace(/[^\d.]/g,''); return parseFloat(s||'0')||0; }
 
 /* ============ NAV ============ */
-var TABS=[['panel','📊 Panel'],['piyasa','📈 Piyasa'],['islem','🔄 İşlem'],['hesap','🧮 Kaça Satmalı'],['urun','📦 Ürünler'],['kasa','💰 Kasa'],['kur','⚙️ Kurlar']];
+var TABS=[['panel','📊 Panel'],['piyasa','📈 Piyasa'],['islem','🔄 İşlem'],['hesap','🧮 Kaça Satmalı'],['urun','📦 Ürünler'],['kasa','💰 Kasa'],['sureler','⏱️ Süreler'],['kur','⚙️ Kurlar']];
 var cur='panel';
 function nav(){
   var h=''; TABS.forEach(function(t){ h+='<button class="'+(cur===t[0]?'on':'')+'" onclick="go(\''+t[0]+'\')">'+t[1]+'</button>'; });
@@ -334,6 +335,9 @@ function viewPanel(){
   var noRate = !(R().gbTL>0 && S.rates.cashTL>0);
   var h='';
   if(noRate) h+='<div class="card" style="border-color:#5a4a1e;background:#1e1a0d"><div class="mini gld">⚠️ <b>Kurlar</b> sekmesinden canlı GB çek / Cash fiyatını gir.</div></div>';
+  /* Yaklaşan süreler uyarısı */
+  if(S.sureler&&S.sureler.length){var now=Date.now(),warns=S.sureler.filter(function(s){var kalan=Math.ceil((new Date(s.start).getTime()+s.days*86400000-now)/86400000);return kalan<=3;});
+  if(warns.length){h+='<div class="card" style="border-color:#5a1e1e;background:#1e0d0d"><div class="mini" style="color:#e74c3c">⏱️ <b>Yaklaşan süreler:</b> '+warns.map(function(s){var k=Math.ceil((new Date(s.start).getTime()+s.days*86400000-now)/86400000);return s.name+(k<=0?' <b>(BİTTİ)</b>':' ('+k+' gün)');}).join(', ')+'</div></div>';}}
   h+='<div class="grid g4">';
   h+='<div class="stat"><div class="lbl">Toplam Kar / Zarar</div><div class="val '+cls+'">'+fmtTL(t.profTL)+'</div><div class="sub">%'+fmtNum(marj,1)+' marj</div></div>';
   h+='<div class="stat"><div class="lbl">Kar (GB)</div><div class="val '+cls+'">'+fmtNum(profGB,2)+' GB</div><div class="sub">'+fmtCoin(t.coinNet)+' net coin</div></div>';
@@ -636,6 +640,70 @@ function kasaAdd(){
 }
 function kasaDel(id){ S.kasa=S.kasa.filter(function(x){return x.id!==id;}); save(); render(); }
 
+/* ============ SÜRELER (premium/item duration tracking) ============ */
+function viewSureler(){
+  if(!S.sureler) S.sureler=[];
+  var now=Date.now();
+  var h='<div class="card"><h3>Süre Ekle</h3><div class="grid g4">';
+  h+='<div><label>Ürün / Premium</label><select id="sr_name"><option value="">— Seç veya yaz —</option>';
+  ['DC Premium','Bronze Premium','EXP Premium','Gold Premium','Platinum Premium','Switching Premium','War Premium','VIP Vault Key','Oreads Voucher','War Tattoo Voucher','Menissiah Official List Coupon'].forEach(function(n){h+='<option>'+n+'</option>';});
+  h+='</select></div>';
+  h+='<div><label>Başlangıç tarihi</label><input id="sr_start" type="date" value="'+new Date().toISOString().slice(0,10)+'"></div>';
+  h+='<div><label>Süre (gün)</label><input id="sr_days" type="number" value="30" inputmode="numeric"></div>';
+  h+='<div style="align-self:end"><button class="btn" onclick="surelerAdd()">+ Ekle</button></div>';
+  h+='</div></div>';
+  h+='<div class="card"><h3>Aktif Süreler</h3>';
+  if(!S.sureler.length){ h+='<div class="empty">Henüz süre kaydı yok.</div>'; }
+  else{
+    var sorted=S.sureler.slice().sort(function(a,b){
+      var ea=new Date(a.start).getTime()+a.days*86400000;
+      var eb=new Date(b.start).getTime()+b.days*86400000;
+      return ea-eb;
+    });
+    h+='<table><thead><tr><th>Ürün</th><th>Başlangıç</th><th>Bitiş</th><th>Kalan</th><th>Durum</th><th></th></tr></thead><tbody>';
+    sorted.forEach(function(s){
+      var start=new Date(s.start).getTime();
+      var end=start+s.days*86400000;
+      var kalan=Math.ceil((end-now)/86400000);
+      var durum='', cls='';
+      if(kalan<=0){ durum='Bitti'; cls='neg'; }
+      else if(kalan<=3){ durum=kalan+' gün ⚠️'; cls='neg'; }
+      else if(kalan<=7){ durum=kalan+' gün'; cls=''; }
+      else { durum=kalan+' gün'; cls='pos'; }
+      var pct=Math.max(0,Math.min(100,(1-kalan/s.days)*100));
+      h+='<tr><td class="nm">'+s.name+'</td>'+
+         '<td class="mini">'+new Date(s.start).toLocaleDateString('tr-TR')+'</td>'+
+         '<td class="mini">'+new Date(end).toLocaleDateString('tr-TR')+'</td>'+
+         '<td><div style="background:#333;border-radius:4px;height:20px;position:relative;min-width:100px"><div style="background:'+(kalan<=3?'#e74c3c':kalan<=7?'#e67e22':'#2ecc71')+';height:100%;border-radius:4px;width:'+pct+'%"></div><span style="position:absolute;top:0;left:6px;font-size:11px;line-height:20px;color:#fff">'+durum+'</span></div></td>'+
+         '<td class="'+cls+'">'+durum+'</td>'+
+         '<td><button class="btn sm danger" onclick="surelerDel(\''+s.id+'\')">Sil</button></td></tr>';
+    });
+    h+='</tbody></table>';
+  }
+  h+='</div>';
+  h+='<div class="card"><h3>💡 PUS Ticaret Döngüsü</h3>';
+  h+='<div class="hint" style="font-size:13px;line-height:1.6">';
+  h+='<b>TL → Cash → PUS Ürünü → Coin → GB → TL</b><br>';
+  h+='1. <b>TL ile Cash al</b>: En ucuz Cash satan siteyi Piyasa\'dan kontrol et<br>';
+  h+='2. <b>Cash ile PUS\'tan ürün al</b>: Ürünler sekmesinden başabaş fiyatına bak, kârlı olanı seç<br>';
+  h+='3. <b>Ürünü oyun pazarında coin\'e sat</b>: Başabaş üstünde fiyat koy, %3 vergiyi unutma<br>';
+  h+='4. <b>Coin → GB çevir</b>: 1 GB = 100M coin<br>';
+  h+='5. <b>GB\'yi siteye sat</b>: Piyasa\'dan en yüksek alıcıyı seç<br>';
+  h+='<br><b>Dikkat:</b> Bir karakter max 2.100.000.000 coin (21 GB) taşır. PUS indirimleri döneminde alım yapmak kârlılığı artırır.';
+  h+='</div></div>';
+  return h;
+}
+function surelerAdd(){
+  if(!S.sureler) S.sureler=[];
+  var name=(document.getElementById('sr_name')||{}).value||'';
+  if(!name.trim()){flash('Ürün seç');return;}
+  var start=(document.getElementById('sr_start')||{}).value||new Date().toISOString().slice(0,10);
+  var days=parseInt((document.getElementById('sr_days')||{}).value)||30;
+  S.sureler.push({id:uid(),name:name.trim(),start:start,days:days});
+  save(); flash(name+' süresi eklendi ('+days+' gün)'); render();
+}
+function surelerDel(id){ if(!S.sureler)return; S.sureler=S.sureler.filter(function(x){return x.id!==id;}); save(); render(); }
+
 /* ============ KUR (rates/settings) ============ */
 var SERVERS=['Oracle','Atlas','Carnac','Luna','Zero','Dryads','Destan','Oreads','Minark'];
 function viewKur(){
@@ -732,6 +800,7 @@ function render(){
   else if(cur==='hesap'){ v.innerHTML=viewHesap(); hesapCalc(); revCalc(); }
   else if(cur==='urun') v.innerHTML=viewUrun();
   else if(cur==='kasa') v.innerHTML=viewKasa();
+  else if(cur==='sureler') v.innerHTML=viewSureler();
   else if(cur==='kur') v.innerHTML=viewKur();
   rateline();
 }
