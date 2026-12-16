@@ -1,4 +1,4 @@
-name: KO fiyat güncelle
+name: Fiyat güncelle
 
 on:
   schedule:
