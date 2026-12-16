@@ -1,0 +1,18 @@
+{
+  "generated_at": "2026-12-16T21:45:00+03:00",
+  "server": "Oracle",
+  "sites": [
+    { "site": "OyunEks", "satis": 1450, "alis": 1280 },
+    { "site": "KoPazar", "satis": 1400, "alis": 1280 },
+    { "site": "Kabasakal Online", "satis": 1400, "alis": 1250 },
+    { "site": "GameSatış", "satis": 1400, "alis": 1250 },
+    { "site": "ByNoGame", "satis": 1460, "alis": 1250 },
+    { "site": "OyunFor", "satis": 1400, "alis": 1200 },
+    { "site": "KlasGame", "satis": 1500, "alis": 1200 },
+    { "site": "Item2Pin", "satis": 1500, "alis": 1150 },
+    { "site": "KnightPin", "satis": 1390, "alis": 1100 },
+    { "site": "BursaGB", "satis": 1493, "alis": 1015 }
+  ],
+  "cash": { "paket": 400, "tl": 237.5, "site": "KnightPin" },
+  "note": "Başlangıç verisi (16.12.2026 21:45). İlk Action çalışınca otomatik güncellenir."
+}

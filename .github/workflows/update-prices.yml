@@ -1,0 +1,47 @@
+name: KO fiyat güncelle
+
+on:
+  schedule:
+    - cron: '*/10 * * * *'      # her 10 dakikada bir (UTC; GitHub yoğunlukta birkaç dk geciktirebilir)
+  workflow_dispatch: {}          # Actions sekmesinden elle de çalıştırılabilir
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ko-prices
+  cancel-in-progress: true
+
+jobs:
+  scrape:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Bağımlılıkları kur
+        working-directory: scraper
+        run: |
+          npm install --no-audit --no-fund
+          npx playwright install --with-deps chromium
+
+      - name: Fiyatları topla
+        working-directory: scraper
+        env:
+          KO_SERVER: Oracle
+        run: node scrape.mjs
+
+      - name: prices.json'u commit'le
+        run: |
+          git config user.name  "ko-fiyat-bot"
+          git config user.email "actions@github.com"
+          git add docs/prices.json
+          if git diff --staged --quiet; then
+            echo "değişiklik yok"
+          else
+            git commit -m "fiyat güncelleme: $(date -u +%Y-%m-%dT%H:%MZ)"
+            git push
+          fi

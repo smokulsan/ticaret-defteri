@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ticaret Defteri</title>
+<style>
+:root{
+  --bg:#0b1220; --bg2:#0f1a2e; --card:#13213b; --card2:#182a49;
+  --line:#243a5e; --ink:#e8eefb; --dim:#93a4c4; --mut:#6c81a6;
+  --em:#34d399; --em2:#10b981; --acc:#60a5fa; --gold:#fbbf24;
+  --red:#f87171; --chip:#1c2f52;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:linear-gradient(160deg,#0b1220,#0d1526 60%,#0b1a2a);color:var(--ink);
+  font:14px/1.45 "Segoe UI",system-ui,sans-serif;min-height:100vh;padding:14px}
+h1,h2,h3{font-weight:700}
+.wrap{max-width:1280px;margin:0 auto}
+.top{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:12px}
+.logo{font-size:20px;font-weight:800;letter-spacing:.5px}
+.logo b{color:var(--em)}
+.rateline{display:flex;gap:8px;flex-wrap:wrap;margin-left:auto}
+.pill{background:var(--chip);border:1px solid var(--line);border-radius:20px;
+  padding:5px 12px;font-size:12px;color:var(--dim);white-space:nowrap}
+.pill b{color:var(--ink)}
+.nav{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.nav button{background:var(--card);border:1px solid var(--line);color:var(--dim);
+  padding:9px 16px;border-radius:10px;cursor:pointer;font-size:13px;font-weight:600;transition:.15s}
+.nav button:hover{background:var(--card2);color:var(--ink)}
+.nav button.on{background:var(--em2);border-color:var(--em);color:#04120c}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:14px}
+.card h3{font-size:14px;color:var(--em);margin-bottom:12px;display:flex;align-items:center;gap:8px}
+.grid{display:grid;gap:14px}
+.g2{grid-template-columns:1fr 1fr}
+.g3{grid-template-columns:1fr 1fr 1fr}
+.g4{grid-template-columns:repeat(4,1fr)}
+label{display:block;font-size:11px;color:var(--mut);margin-bottom:4px;text-transform:uppercase;letter-spacing:.4px}
+input,select{width:100%;background:var(--bg2);border:1px solid var(--line);color:var(--ink);
+  border-radius:9px;padding:9px 11px;font-size:14px;font-family:inherit}
+input:focus,select:focus{outline:none;border-color:var(--acc)}
+.btn{background:var(--em2);border:none;color:#04120c;padding:10px 18px;border-radius:9px;
+  font-weight:700;cursor:pointer;font-size:13px}
+.btn:hover{background:var(--em)}
+.btn.sec{background:var(--chip);color:var(--ink);border:1px solid var(--line)}
+.btn.sec:hover{background:var(--card2)}
+.btn.sm{padding:6px 11px;font-size:12px}
+.btn.danger{background:#3a1e28;color:var(--red);border:1px solid #5a2a38}
+.row{display:flex;gap:10px;align-items:flex-end;flex-wrap:wrap}
+.stat{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:14px}
+.stat .lbl{font-size:11px;color:var(--mut);text-transform:uppercase;letter-spacing:.4px}
+.stat .val{font-size:22px;font-weight:800;margin-top:4px}
+.stat .sub{font-size:12px;color:var(--dim);margin-top:2px}
+.pos{color:var(--em)} .neg{color:var(--red)} .gld{color:var(--gold)}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{text-align:left;color:var(--mut);font-size:11px;text-transform:uppercase;letter-spacing:.4px;
+  padding:8px 10px;border-bottom:1px solid var(--line)}
+td{padding:9px 10px;border-bottom:1px solid var(--bg2)}
+tr:hover td{background:var(--bg2)}
+.tag{display:inline-block;background:var(--chip);border:1px solid var(--line);border-radius:6px;
+  padding:2px 8px;font-size:11px;color:var(--dim)}
+.star{cursor:pointer;color:var(--mut);font-size:16px;user-select:none}
+.star.on{color:var(--gold)}
+.muted{color:var(--mut);font-size:12px}
+.big{font-size:26px;font-weight:800}
+.hint{font-size:11px;color:var(--mut);margin-top:4px}
+.sep{height:1px;background:var(--line);margin:12px 0}
+.coin{color:var(--gold);font-variant-numeric:tabular-nums}
+.empty{text-align:center;color:var(--mut);padding:30px;font-size:13px}
+.flash{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--em2);
+  color:#04120c;padding:10px 20px;border-radius:10px;font-weight:700;opacity:0;transition:.25s;pointer-events:none;z-index:50}
+.flash.show{opacity:1}
+/* login */
+.login{position:fixed;inset:0;background:linear-gradient(160deg,#0b1220,#0d1526 60%,#0b1a2a);z-index:100;display:flex;align-items:center;justify-content:center;padding:20px}
+.login .box{width:340px;max-width:92vw;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:26px}
+.login h2{font-size:20px;margin-bottom:4px}
+.login h2 b{color:var(--em)}
+.login p{color:var(--mut);font-size:12px;margin-bottom:18px}
+.login label{margin-top:12px}
+.login .err{color:var(--red);font-size:12px;min-height:16px;margin-top:8px}
+.login .btn{width:100%;margin-top:16px;padding:12px}
+.logout{cursor:pointer;color:var(--mut);font-size:12px;text-decoration:underline}
+.mini{font-size:12px;color:var(--dim)}
+.scaletab td{padding:7px 10px}
+.scaletab .pc{color:var(--acc);font-weight:700}
+@media(max-width:820px){.g2,.g3,.g4{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="login" id="login" style="display:none">
+  <div class="box">
+    <h2>Ticaret <b>Defteri</b></h2>
+    <p>Devam etmek için giriş yap</p>
+    <label>Kullanıcı ID</label>
+    <input id="lg_id" autocomplete="username" placeholder="ID">
+    <label>Şifre</label>
+    <input id="lg_pw" type="password" autocomplete="current-password" placeholder="Şifre" onkeydown="if(event.key==='Enter')doLogin()">
+    <div class="err" id="lg_err"></div>
+    <button class="btn" onclick="doLogin()">Giriş</button>
+  </div>
+</div>
+<div class="wrap" id="app" style="display:none">
+  <div class="top">
+    <div class="logo">Ticaret <b>Defteri</b></div>
+    <div class="rateline" id="rateline"></div>
+  </div>
+  <div class="nav" id="nav"></div>
+  <div id="view"></div>
+</div>
+<div class="flash" id="flash"></div>
+
+<script>
+/* ============ STATE ============ */
+var DEF = {
+  rates:{ server:'Oracle', gbSell:1390, gbBuy:1100, valueBasis:'buy', cashPaket:400, cashTL:237.50, updated:null },
+  // gbSell = 1 GB alış (sen alırken ödediğin), gbBuy = 1 GB satış (sen satarken aldığın)
+  tax:3,
+  cat:[],   // {id,name,cashCost,sellCoin,fav}
+  log:[],   // {id,ts,itemId,name,qty,cashCost,sellCoin,tax,net,profitTL}
+  kasa:[],  // {id,ts,type:'gelir'|'gider',tl,note}
+  autofetch:true,
+  auth:{ id:'Musty1990', pw:'Musty1990' },
+  market:{ server:'Oracle', ts:'2026-12-16T21:45:00+03:00', sites:[
+    {site:'OyunEks',satis:1450,alis:1280},
+    {site:'KoPazar',satis:1400,alis:1280},
+    {site:'Kabasakal Online',satis:1400,alis:1250},
+    {site:'GameSatış',satis:1400,alis:1250},
+    {site:'ByNoGame',satis:1460,alis:1250},
+    {site:'OyunFor',satis:1400,alis:1200},
+    {site:'KlasGame',satis:1500,alis:1200},
+    {site:'Item2Pin',satis:1500,alis:1150},
+    {site:'KnightPin',satis:1390,alis:1100,live:true},
+    {site:'BursaGB',satis:1493,alis:1015}
+  ]}
+};
+var S;
+try{ S = JSON.parse(localStorage.getItem('koPazar_v1')) || null; }catch(e){ S=null; }
+if(!S) S = JSON.parse(JSON.stringify(DEF));
+// migrate missing keys
+for(var k in DEF){ if(S[k]===undefined) S[k]=JSON.parse(JSON.stringify(DEF[k])); }
+// migrate old rate model (gbTL -> gbBuy/gbSell)
+if(S.rates.gbSell===undefined){
+  var old=S.rates.gbTL||0;
+  S.rates.gbSell = old||1390; S.rates.gbBuy = old||1100;
+  S.rates.server='Oracle'; S.rates.valueBasis='buy'; S.rates.updated=null;
+}
+function save(){ localStorage.setItem('koPazar_v1', JSON.stringify(S)); }
+function uid(){ return Date.now().toString(36)+Math.random().toString(36).slice(2,6); }
+
+var COIN_PER_GB = 100000000; // 1 GB = 100M coin
+
+/* ============ HELPERS ============ */
+function fmtCoin(n){ n=Math.round(n||0); return n.toLocaleString('tr-TR'); }
+function fmtTL(n){ return (n||0).toLocaleString('tr-TR',{minimumFractionDigits:2,maximumFractionDigits:2})+' ₺'; }
+function fmtNum(n,d){ d=d||0; return (n||0).toLocaleString('tr-TR',{minimumFractionDigits:d,maximumFractionDigits:d}); }
+function gbStr(coin){ return (coin/COIN_PER_GB).toLocaleString('tr-TR',{minimumFractionDigits:0,maximumFractionDigits:2})+' GB'; }
+function flash(m){ var f=document.getElementById('flash'); f.textContent=m; f.classList.add('show'); setTimeout(function(){f.classList.remove('show');},1400); }
+
+// derived rates
+function R(){
+  var r=S.rates;
+  var gbTL = (r.valueBasis==='sell') ? (r.gbSell||0) : (r.gbBuy||0); // değerleme kuru
+  var cashTLunit = r.cashPaket>0 ? (r.cashTL/r.cashPaket) : 0; // 1 Cash = ? TL
+  var coinTL = gbTL>0 ? (gbTL/COIN_PER_GB) : 0;               // 1 coin = ? TL
+  return { cashTLunit:cashTLunit, coinTL:coinTL, gbTL:gbTL, gbSell:r.gbSell||0, gbBuy:r.gbBuy||0 };
+}
+
+/* ===== FİYAT SENKRON (GitHub Action -> prices.json) + KnightPin canlı ===== */
+var PRICES_URL='./prices.json';   // GitHub Pages'te aynı origin — toplayıcı her 10 dk yazar
+var API_URL='https://knightpin.com/ajax/gold-price-api.php?format=raw';
+
+// Ana güncelleme: önce prices.json (çok siteli), sonra KnightPin canlı tazeleme
+async function priceSync(silent){
+  var gotJson=false;
+  try{
+    var p=await fetch(PRICES_URL,{cache:'no-store'}).then(function(r){ if(!r.ok) throw 0; return r.json(); });
+    if(p&&p.sites&&p.sites.length){
+      S.market.server=p.server||S.market.server;
+      S.market.ts=p.generated_at||new Date().toISOString();
+      S.market.sites=p.sites.map(function(s){return {site:s.site,satis:s.satis,alis:s.alis,live:s.site==='KnightPin'};});
+      if(p.cash&&p.cash.tl){ S.rates.cashPaket=p.cash.paket||400; S.rates.cashTL=p.cash.tl; }
+      // kurları en iyi fiyatlara ayarla (satarken en yüksek, alırken en ucuz)
+      var al=S.market.sites.filter(function(x){return x.alis;}).map(function(x){return x.alis;});
+      var sa=S.market.sites.filter(function(x){return x.satis;}).map(function(x){return x.satis;});
+      if(al.length) S.rates.gbBuy=Math.max.apply(null,al);
+      if(sa.length) S.rates.gbSell=Math.min.apply(null,sa);
+      S.rates.updated=S.market.ts;
+      gotJson=true; save();
+    }
+  }catch(e){}
+  // KnightPin'i her durumda canlı tazele (prices.json yoksa tek canlı kaynak bu)
+  await liveFetch(true);
+  if(!silent) flash(gotJson?'Tüm siteler güncellendi':'KnightPin canlı güncellendi (prices.json yok)');
+  rateline(); if(['panel','piyasa','kur'].indexOf(cur)>=0) render();
+}
+
+async function liveFetch(silent){
+  try{
+    var j=await fetch(API_URL,{cache:'no-store'}).then(function(r){return r.json();});
+    if(!j||!j.servers) throw new Error('veri yok');
+    var sv=S.rates.server||'Oracle';
+    var s=j.servers.find(function(x){return x.server_name===sv||x.server_code===sv.toUpperCase();});
+    if(!s) throw new Error(sv+' bulunamadı');
+    S.rates.gbSell=Math.round(s.sell_price*100);
+    S.rates.gbBuy=Math.round(s.buy_price*100);
+    S.rates.updated=j.generated_at||new Date().toISOString();
+    // Piyasa tablosundaki KnightPin satırını da canlı güncelle
+    if(S.market&&S.market.sites){ var kp=S.market.sites.find(function(x){return x.site==='KnightPin';}); if(kp){ kp.satis=S.rates.gbSell; kp.alis=S.rates.gbBuy; } }
+    save(); rateline();
+    if(cur==='kur'||cur==='panel'||cur==='piyasa') render();
+    if(!silent) flash('Canlı GB güncellendi ('+sv+')');
+    return true;
+  }catch(e){
+    if(!silent) flash('Canlı çekilemedi — '+(e.message||'bağlantı')+'. Dosyayı indirip açtığında çalışır.');
+    return false;
+  }
+}
+// coin -> TL / Cash / GB
+function coinToTL(c){ return c*R().coinTL; }
+function tlToCash(tl){ var u=R().cashTLunit; return u>0? tl/u : 0; }
+
+/* parse Turkish coin input "414.156.967" -> number */
+function parseCoin(s){ if(typeof s!=='string') s=String(s||''); s=s.replace(/[^\d]/g,''); return parseInt(s||'0',10); }
+function parseDec(s){ if(typeof s!=='string') s=String(s||''); s=s.replace(/\./g,'').replace(',','.').replace(/[^\d.]/g,''); return parseFloat(s||'0')||0; }
+
+/* ============ NAV ============ */
+var TABS=[['panel','📊 Panel'],['piyasa','📈 Piyasa'],['islem','🔄 İşlem'],['hesap','🧮 Kaça Satmalı'],['urun','📦 Ürünler'],['kasa','💰 Ortak Kasa'],['kur','⚙️ Kurlar']];
+var cur='panel';
+function nav(){
+  var h=''; TABS.forEach(function(t){ h+='<button class="'+(cur===t[0]?'on':'')+'" onclick="go(\''+t[0]+'\')">'+t[1]+'</button>'; });
+  document.getElementById('nav').innerHTML=h;
+}
+function go(t){ cur=t; nav(); render(); }
+
+function rateline(){
+  var r=S.rates, d=R();
+  var h='';
+  h+='<span class="pill">'+r.server+' GB al <b>'+(r.gbSell?fmtNum(r.gbSell,0)+' ₺':'—')+'</b></span>';
+  h+='<span class="pill">GB sat <b>'+(r.gbBuy?fmtNum(r.gbBuy,0)+' ₺':'—')+'</b></span>';
+  h+='<span class="pill">'+r.cashPaket+' Cash <b>'+(r.cashTL?fmtNum(r.cashTL,2)+' ₺':'—')+'</b></span>';
+  h+='<span class="pill">Vergi <b>%'+S.tax+'</b></span>';
+  var up=r.updated?new Date(r.updated):null;
+  h+='<span class="pill" style="cursor:pointer;background:var(--em2);color:#04120c;border-color:var(--em)" onclick="priceSync(false)" title="Şimdi güncelle">🔄 '+(up?up.toLocaleTimeString('tr-TR',{hour:'2-digit',minute:'2-digit'})+' · güncelle':'şimdi güncelle')+'</span>';
+  document.getElementById('rateline').innerHTML=h;
+}
+
+/* ============ PİYASA (çok siteli karşılaştırma) ============ */
+function viewPiyasa(){
+  var m=S.market;
+  var sites=m.sites.slice();
+  var maxAlis=Math.max.apply(null,sites.map(function(s){return s.alis||0;}));
+  var minSatis=Math.min.apply(null,sites.filter(function(s){return s.satis;}).map(function(s){return s.satis;}));
+  var bestBuyers=sites.filter(function(s){return s.alis===maxAlis;}).map(function(s){return s.site;});
+  var cheapSellers=sites.filter(function(s){return s.satis===minSatis;}).map(function(s){return s.site;});
+  var ts=m.ts?new Date(m.ts):null;
+  var h='';
+  h+='<div class="grid g2">';
+  h+='<div class="stat" style="border-color:#1e4030"><div class="lbl">⬆️ En yüksek alıcı (sen satarken)</div><div class="val pos">'+fmtNum(maxAlis,0)+' ₺/GB</div><div class="sub">'+bestBuyers.join(', ')+'</div></div>';
+  h+='<div class="stat" style="border-color:#24405e"><div class="lbl">⬇️ En ucuz satıcı (sen alırken)</div><div class="val" style="color:var(--acc)">'+fmtNum(minSatis,0)+' ₺/GB</div><div class="sub">'+cheapSellers.join(', ')+'</div></div>';
+  h+='</div>';
+  h+='<div class="card"><h3>'+m.server+' GB — Site Karşılaştırması</h3>';
+  // sort by alis desc
+  sites.sort(function(a,b){return (b.alis||0)-(a.alis||0);});
+  h+='<table><thead><tr><th>Site</th><th>SATIŞ ₺<br><span class="mini">sen alırken</span></th><th>ALIŞ ₺<br><span class="mini">sen satarken</span></th></tr></thead><tbody>';
+  sites.forEach(function(s){
+    var hiBuy=s.alis===maxAlis, loSell=s.satis===minSatis;
+    h+='<tr>'+
+       '<td><b>'+s.site+'</b>'+(s.live?' <span class="tag pos">canlı</span>':'')+'</td>'+
+       '<td class="'+(loSell?'pos':'')+'">'+(s.satis?fmtNum(s.satis,0):'—')+(loSell?' ⬇️':'')+'</td>'+
+       '<td class="'+(hiBuy?'pos':'')+'" style="font-weight:'+(hiBuy?'800':'400')+'">'+(s.alis?fmtNum(s.alis,0):'—')+(hiBuy?' ⬆️':'')+'</td></tr>';
+  });
+  h+='</tbody></table>';
+  h+='<div class="row" style="margin-top:12px">';
+  h+='<button class="btn" onclick="priceSync(false)">🔄 Şimdi Güncelle</button>';
+  h+='<button class="btn sec" onclick="applyMarket()">⚙️ En iyi fiyatları kurlara uygula</button>';
+  h+='<span class="mini" style="align-self:center">Son güncelleme: '+(ts?ts.toLocaleString('tr-TR'):'—')+'</span>';
+  h+='</div>';
+  h+='<div class="hint">Toplayıcı her 10 dk\'da tüm siteleri okuyup <b>prices.json</b>\'a yazar; uygulama otomatik çeker. KnightPin ayrıca uygulama içinde canlı API\'den tazelenir.</div>';
+  h+='</div>';
+  return h;
+}
+function applyMarket(){
+  var sites=S.market.sites;
+  var maxAlis=Math.max.apply(null,sites.map(function(s){return s.alis||0;}));
+  var minSatis=Math.min.apply(null,sites.filter(function(s){return s.satis;}).map(function(s){return s.satis;}));
+  S.rates.gbBuy=maxAlis;   // satarken en yüksek alıcı
+  S.rates.gbSell=minSatis; // alırken en ucuz satıcı
+  save(); rateline(); flash('Kurlara uygulandı: al '+fmtNum(minSatis,0)+' / sat '+fmtNum(maxAlis,0)); render();
+}
+
+/* ============ PANEL ============ */
+function totals(){
+  var invTL=0, retTL=0, profTL=0, trades=S.log.length, coinNet=0;
+  S.log.forEach(function(l){
+    var costTL = l.cashCost * R().cashTLunit;
+    invTL += costTL;
+    retTL += coinToTL(l.net);
+    coinNet += l.net;
+    profTL += (coinToTL(l.net)-costTL);
+  });
+  return {invTL:invTL, retTL:retTL, profTL:profTL, trades:trades, coinNet:coinNet};
+}
+function viewPanel(){
+  var t=totals();
+  var d=R();
+  var profCash = tlToCash(t.profTL);
+  var profGB = d.coinTL>0 ? (t.profTL/d.gbTL) : 0;
+  var marj = t.invTL>0 ? (t.profTL/t.invTL*100) : 0;
+  var cls = t.profTL>=0?'pos':'neg';
+  var noRate = !(R().gbTL>0 && S.rates.cashTL>0);
+  var h='';
+  if(noRate) h+='<div class="card" style="border-color:#5a4a1e;background:#1e1a0d"><div class="mini gld">⚠️ <b>Kurlar</b> sekmesinden canlı GB çek / Cash fiyatını gir.</div></div>';
+  h+='<div class="grid g4">';
+  h+='<div class="stat"><div class="lbl">Toplam Kar / Zarar</div><div class="val '+cls+'">'+fmtTL(t.profTL)+'</div><div class="sub">%'+fmtNum(marj,1)+' marj</div></div>';
+  h+='<div class="stat"><div class="lbl">Kar (GB)</div><div class="val '+cls+'">'+fmtNum(profGB,2)+' GB</div><div class="sub">'+fmtCoin(t.coinNet)+' net coin</div></div>';
+  h+='<div class="stat"><div class="lbl">Kar (Cash)</div><div class="val '+cls+'">'+fmtNum(profCash,0)+' Cash</div><div class="sub">tekrar alınabilir</div></div>';
+  h+='<div class="stat"><div class="lbl">İşlem Sayısı</div><div class="val">'+t.trades+'</div><div class="sub">yatırım '+fmtTL(t.invTL)+'</div></div>';
+  h+='</div>';
+
+  // trades (tümü) + sil
+  h+='<div class="card"><h3>İşlemler <span class="mini" style="color:var(--mut)">(silmek için sağdaki Sil)</span></h3>';
+  if(!S.log.length){ h+='<div class="empty">Henüz işlem yok. <b>İşlem</b> sekmesinden ekle.</div>'; }
+  else{
+    h+='<table><thead><tr><th>Tarih</th><th>Ürün</th><th>Adet</th><th>Maliyet</th><th>Satış (coin)</th><th>Net (coin)</th><th>Kar</th><th></th></tr></thead><tbody>';
+    S.log.slice().reverse().forEach(function(l){
+      var costTL=l.cashCost*R().cashTLunit, pr=coinToTL(l.net)-costTL, c=pr>=0?'pos':'neg';
+      h+='<tr><td class="mini">'+new Date(l.ts).toLocaleDateString('tr-TR')+'</td>'+
+         '<td>'+l.name+'</td><td>'+l.qty+'</td>'+
+         '<td>'+l.cashCost+' Cash</td>'+
+         '<td class="coin">'+fmtCoin(l.sellCoin)+'</td>'+
+         '<td class="coin">'+fmtCoin(l.net)+'</td>'+
+         '<td class="'+c+'">'+fmtTL(pr)+'</td>'+
+         '<td><button class="btn sm danger" onclick="tradeDel(\''+l.id+'\')">Sil</button></td></tr>';
+    });
+    h+='</tbody></table>';
+  }
+  h+='</div>';
+  return h;
+}
+
+/* ============ İŞLEM (new trade) ============ */
+function viewIslem(){
+  var opts='<option value="">— ürün seç (opsiyonel) —</option>';
+  S.cat.forEach(function(c){ opts+='<option value="'+c.id+'">'+c.name+' ('+c.cashCost+' Cash)</option>'; });
+  var h='<div class="card"><h3>Yeni İşlem Kaydı</h3>';
+  h+='<div class="grid g4">';
+  h+='<div><label>Ürün</label><select id="i_item" onchange="islemPick()">'+opts+'</select></div>';
+  h+='<div><label>Ürün adı</label><input id="i_name" placeholder="örn. Power Up Store"></div>';
+  h+='<div><label>Alış maliyeti (Cash)</label><input id="i_cash" inputmode="numeric" placeholder="örn. 400" oninput="islemCalc()"></div>';
+  h+='<div><label>Adet</label><input id="i_qty" inputmode="numeric" value="1" oninput="islemCalc()"></div>';
+  h+='</div><div class="sep"></div>';
+  h+='<div class="grid g4">';
+  h+='<div><label>Pazar satış fiyatı (coin / adet)</label><input id="i_sell" inputmode="numeric" placeholder="414.156.967" oninput="islemCalc()"></div>';
+  h+='<div><label>Vergi</label><input value="%'+S.tax+'" disabled></div>';
+  h+='<div style="grid-column:span 2" id="i_out"></div>';
+  h+='</div>';
+  h+='<div class="row" style="margin-top:14px"><button class="btn" onclick="islemSave()">💾 İşlemi Kaydet</button></div>';
+  h+='</div>';
+  return h;
+}
+function islemPick(){
+  var id=document.getElementById('i_item').value;
+  var c=S.cat.find(function(x){return x.id===id;});
+  if(c){ document.getElementById('i_name').value=c.name; document.getElementById('i_cash').value=c.cashCost; if(c.sellCoin) document.getElementById('i_sell').value=fmtCoin(c.sellCoin); }
+  islemCalc();
+}
+function islemCalc(){
+  var cash=parseFloat(document.getElementById('i_cash').value)||0;
+  var qty=parseInt(document.getElementById('i_qty').value)||1;
+  var sell=parseCoin(document.getElementById('i_sell').value);
+  // keep caret-friendly formatting on sell
+  var si=document.getElementById('i_sell');
+  if(si && si.value){ var p=si.selectionStart, raw=si.value.replace(/[^\d]/g,''), f=fmtCoin(parseInt(raw||'0',10)); if(f!==si.value){ si.value=f; } }
+  var d=R();
+  var net=sell*qty*(1-S.tax/100);
+  var costTL=cash*qty*d.cashTLunit;
+  var retTL=coinToTL(net);
+  var pr=retTL-costTL;
+  var c=pr>=0?'pos':'neg';
+  var h='<label>Sonuç</label>';
+  h+='<div class="stat"><div class="row" style="justify-content:space-between">';
+  h+='<span>Net coin (vergi sonrası): <b class="coin">'+fmtCoin(net)+'</b> <span class="mini">('+gbStr(net)+')</span></span>';
+  if(d.coinTL>0) h+='<span class="'+c+'" style="font-size:18px;font-weight:800">Kar '+fmtTL(pr)+'</span>';
+  h+='</div>';
+  if(d.coinTL>0) h+='<div class="mini" style="margin-top:6px">Maliyet '+fmtTL(costTL)+' · Getiri '+fmtTL(retTL)+' · Kar Cash: <b class="'+c+'">'+fmtNum(tlToCash(pr),0)+' Cash</b></div>';
+  else h+='<div class="mini gld" style="margin-top:6px">Kurları gir → TL/Cash karşılığı çıksın.</div>';
+  h+='</div>';
+  document.getElementById('i_out').innerHTML=h;
+}
+function islemSave(){
+  var name=document.getElementById('i_name').value.trim();
+  var cash=parseFloat(document.getElementById('i_cash').value)||0;
+  var qty=parseInt(document.getElementById('i_qty').value)||1;
+  var sell=parseCoin(document.getElementById('i_sell').value);
+  if(!name){ flash('Ürün adı gir'); return; }
+  if(!sell){ flash('Satış fiyatı gir'); return; }
+  var net=sell*qty*(1-S.tax/100);
+  S.log.push({id:uid(),ts:Date.now(),itemId:document.getElementById('i_item').value,name:name,qty:qty,cashCost:cash,sellCoin:sell,tax:S.tax,net:net});
+  save(); flash('İşlem kaydedildi'); go('panel');
+}
+function tradeDel(id){ if(!confirm('Bu işlem silinsin mi?'))return; S.log=S.log.filter(function(x){return x.id!==id;}); save(); flash('İşlem silindi'); render(); }
+
+/* ============ HESAP (how much to sell) ============ */
+function viewHesap(){
+  var opts='<option value="">— ürün seç —</option>';
+  S.cat.forEach(function(c){ opts+='<option value="'+c.id+'">'+c.name+' ('+c.cashCost+' Cash)</option>'; });
+  var h='<div class="grid g2">';
+  // left: break-even
+  h+='<div class="card"><h3>🎯 Kaça Satmalıyım?</h3>';
+  h+='<div class="grid g2">';
+  h+='<div><label>Ürün</label><select id="h_item" onchange="hesapPick()">'+opts+'</select></div>';
+  h+='<div><label>Alış maliyeti (Cash)</label><input id="h_cash" inputmode="numeric" placeholder="400" oninput="hesapCalc()"></div>';
+  h+='</div>';
+  h+='<div id="h_be" style="margin-top:12px"></div>';
+  h+='</div>';
+  // right: reverse (given price -> profit)
+  h+='<div class="card"><h3>🔁 Fiyattan Kar Hesapla</h3>';
+  h+='<div class="grid g2">';
+  h+='<div><label>Alış maliyeti (Cash)</label><input id="r_cash" inputmode="numeric" placeholder="400" oninput="revCalc()"></div>';
+  h+='<div><label>Pazar satış fiyatı (coin)</label><input id="r_sell" inputmode="numeric" placeholder="414.156.967" oninput="revCalc()"></div>';
+  h+='</div>';
+  h+='<div id="r_out" style="margin-top:12px"></div>';
+  h+='</div>';
+  h+='</div>';
+  return h;
+}
+function hesapPick(){ var c=S.cat.find(function(x){return x.id===document.getElementById('h_item').value;}); if(c) document.getElementById('h_cash').value=c.cashCost; hesapCalc(); }
+function hesapCalc(){
+  var cash=parseFloat(document.getElementById('h_cash').value)||0;
+  var d=R();
+  var box=document.getElementById('h_be');
+  if(!(d.cashTLunit>0 && d.coinTL>0)){ box.innerHTML='<div class="mini gld">Kurları (GB + Cash) gir.</div>'; return; }
+  var costTL=cash*d.cashTLunit;
+  // break-even coin: sell*(1-tax)*coinTL = costTL
+  var beCoin = costTL/((1-S.tax/100)*d.coinTL);
+  var h='<div class="stat"><div class="lbl">Maliyet</div><div class="val">'+fmtTL(costTL)+'</div><div class="sub">'+cash+' Cash</div></div>';
+  h+='<div class="stat" style="margin-top:10px"><div class="lbl">Başabaş pazar fiyatı (vergi dahil)</div><div class="val coin">'+fmtCoin(beCoin)+'</div><div class="sub">'+gbStr(beCoin)+' · bunun altına satarsan zarar</div></div>';
+  h+='<div class="sep"></div><div class="mini" style="margin-bottom:6px">Hedef kara göre satış fiyatı:</div>';
+  h+='<table class="scaletab"><thead><tr><th>Hedef kar</th><th>Satış fiyatı (coin)</th><th>GB</th><th>Net kar</th></tr></thead><tbody>';
+  [10,20,30,50,100].forEach(function(p){
+    var targetRetTL=costTL*(1+p/100);
+    var sell=targetRetTL/((1-S.tax/100)*d.coinTL);
+    var kar=targetRetTL-costTL;
+    h+='<tr><td class="pc">%'+p+'</td><td class="coin">'+fmtCoin(sell)+'</td><td class="mini">'+gbStr(sell)+'</td><td class="pos">'+fmtTL(kar)+'</td></tr>';
+  });
+  h+='</tbody></table>';
+  box.innerHTML=h;
+}
+function revCalc(){
+  var cash=parseFloat(document.getElementById('r_cash').value)||0;
+  var si=document.getElementById('r_sell');
+  if(si && si.value){ var raw=si.value.replace(/[^\d]/g,''), f=fmtCoin(parseInt(raw||'0',10)); if(f!==si.value) si.value=f; }
+  var sell=parseCoin(si.value);
+  var d=R();
+  var box=document.getElementById('r_out');
+  if(!(d.cashTLunit>0 && d.coinTL>0)){ box.innerHTML='<div class="mini gld">Kurları (GB + Cash) gir.</div>'; return; }
+  var net=sell*(1-S.tax/100);
+  var costTL=cash*d.cashTLunit, retTL=coinToTL(net), pr=retTL-costTL;
+  var marj=costTL>0?pr/costTL*100:0, c=pr>=0?'pos':'neg';
+  var h='<div class="grid g2">';
+  h+='<div class="stat"><div class="lbl">Net coin (−%'+S.tax+')</div><div class="val coin">'+fmtCoin(net)+'</div><div class="sub">'+gbStr(net)+'</div></div>';
+  h+='<div class="stat"><div class="lbl">Net Kar</div><div class="val '+c+'">'+fmtTL(pr)+'</div><div class="sub">%'+fmtNum(marj,1)+' · '+fmtNum(tlToCash(pr),0)+' Cash</div></div>';
+  h+='</div><div class="mini" style="margin-top:8px">Maliyet '+fmtTL(costTL)+' · Satış getirisi '+fmtTL(retTL)+'</div>';
+  box.innerHTML=h;
+}
+
+/* ============ ÜRÜN (catalog) ============ */
+function viewUrun(){
+  var h='<div class="card"><h3>Ürün Ekle</h3><div class="grid g4">';
+  h+='<div><label>Ürün adı</label><input id="c_name" placeholder="örn. Power Up Store"></div>';
+  h+='<div><label>Alış maliyeti (Cash)</label><input id="c_cash" inputmode="numeric" placeholder="400"></div>';
+  h+='<div><label>Tipik satış (coin) ops.</label><input id="c_sell" inputmode="numeric" placeholder="414.156.967"></div>';
+  h+='<div style="align-self:end"><button class="btn" onclick="urunAdd()">+ Ekle</button></div>';
+  h+='</div></div>';
+  h+='<div class="card"><h3>Ürünler</h3>';
+  if(!S.cat.length){ h+='<div class="empty">Henüz ürün yok.</div>'; }
+  else{
+    var list=S.cat.slice().sort(function(a,b){ return (b.fav?1:0)-(a.fav?1:0); });
+    h+='<table><thead><tr><th>★</th><th>Ürün</th><th>Maliyet</th><th>Tipik satış</th><th>Başabaş</th><th></th></tr></thead><tbody>';
+    var d=R();
+    list.forEach(function(c){
+      var be = (d.cashTLunit>0&&d.coinTL>0)? (c.cashCost*d.cashTLunit)/((1-S.tax/100)*d.coinTL) : 0;
+      h+='<tr><td><span class="star '+(c.fav?'on':'')+'" onclick="urunFav(\''+c.id+'\')">★</span></td>'+
+         '<td><b>'+c.name+'</b></td><td>'+c.cashCost+' Cash</td>'+
+         '<td class="coin">'+(c.sellCoin?fmtCoin(c.sellCoin):'—')+'</td>'+
+         '<td class="coin mini">'+(be?fmtCoin(be):'—')+'</td>'+
+         '<td><button class="btn sm danger" onclick="urunDel(\''+c.id+'\')">Sil</button></td></tr>';
+    });
+    h+='</tbody></table>';
+  }
+  h+='</div>';
+  return h;
+}
+function urunAdd(){
+  var n=document.getElementById('c_name').value.trim();
+  var cash=parseFloat(document.getElementById('c_cash').value)||0;
+  var sell=parseCoin(document.getElementById('c_sell').value);
+  if(!n){ flash('Ad gir'); return; }
+  S.cat.push({id:uid(),name:n,cashCost:cash,sellCoin:sell,fav:false});
+  save(); flash('Eklendi'); render();
+}
+function urunFav(id){ var c=S.cat.find(function(x){return x.id===id;}); if(c){ c.fav=!c.fav; save(); render(); } }
+function urunDel(id){ S.cat=S.cat.filter(function(x){return x.id!==id;}); save(); render(); }
+
+/* ============ KASA (shared cash income/expense) ============ */
+function viewKasa(){
+  var gel=0,gid=0; S.kasa.forEach(function(k){ if(k.type==='gelir')gel+=k.tl; else gid+=k.tl; });
+  var bak=gel-gid, c=bak>=0?'pos':'neg';
+  var h='<div class="card" style="border-color:#2a3f66"><div class="mini">Ortak kasa — ticaretin kendi gelir/gideri burada ayrı tutulur (karakter maliyetlerinden bağımsız).</div></div>';
+  h+='<div class="grid g3">';
+  h+='<div class="stat"><div class="lbl">Gelir</div><div class="val pos">'+fmtTL(gel)+'</div></div>';
+  h+='<div class="stat"><div class="lbl">Gider</div><div class="val neg">'+fmtTL(gid)+'</div></div>';
+  h+='<div class="stat"><div class="lbl">Bakiye</div><div class="val '+c+'">'+fmtTL(bak)+'</div></div>';
+  h+='</div>';
+  h+='<div class="card"><h3>Kayıt Ekle</h3><div class="grid g4">';
+  h+='<div><label>Tür</label><select id="k_type"><option value="gelir">Gelir</option><option value="gider">Gider</option></select></div>';
+  h+='<div><label>Tutar (TL)</label><input id="k_tl" inputmode="decimal" placeholder="0,00"></div>';
+  h+='<div><label>Açıklama</label><input id="k_note" placeholder="örn. cash alımı / satış geliri"></div>';
+  h+='<div style="align-self:end"><button class="btn" onclick="kasaAdd()">+ Ekle</button></div>';
+  h+='</div></div>';
+  h+='<div class="card"><h3>Hareketler</h3>';
+  if(!S.kasa.length){ h+='<div class="empty">Kayıt yok.</div>'; }
+  else{
+    h+='<table><thead><tr><th>Tarih</th><th>Tür</th><th>Açıklama</th><th>Tutar</th><th></th></tr></thead><tbody>';
+    S.kasa.slice().reverse().forEach(function(k){
+      h+='<tr><td class="mini">'+new Date(k.ts).toLocaleDateString('tr-TR')+'</td>'+
+         '<td><span class="tag '+(k.type==='gelir'?'pos':'neg')+'">'+k.type+'</span></td>'+
+         '<td>'+(k.note||'—')+'</td>'+
+         '<td class="'+(k.type==='gelir'?'pos':'neg')+'">'+fmtTL(k.tl)+'</td>'+
+         '<td><button class="btn sm danger" onclick="kasaDel(\''+k.id+'\')">Sil</button></td></tr>';
+    });
+    h+='</tbody></table>';
+  }
+  h+='</div>';
+  return h;
+}
+function kasaAdd(){
+  var tl=parseDec(document.getElementById('k_tl').value);
+  if(!tl){ flash('Tutar gir'); return; }
+  S.kasa.push({id:uid(),ts:Date.now(),type:document.getElementById('k_type').value,tl:tl,note:document.getElementById('k_note').value.trim()});
+  save(); flash('Eklendi'); render();
+}
+function kasaDel(id){ S.kasa=S.kasa.filter(function(x){return x.id!==id;}); save(); render(); }
+
+/* ============ KUR (rates/settings) ============ */
+var SERVERS=['Oracle','Atlas','Carnac','Luna','Zero','Dryads','Destan','Oreads','Minark'];
+function viewKur(){
+  var r=S.rates;
+  var sopt=''; SERVERS.forEach(function(s){ sopt+='<option value="'+s+'"'+(r.server===s?' selected':'')+'>'+s+'</option>'; });
+  var up=r.updated?new Date(r.updated):null;
+  // GB live card
+  var h='<div class="card" style="border-color:#1e4030;background:#0e1f18">';
+  h+='<h3>📡 Canlı GB Fiyatı</h3>';
+  h+='<div class="grid g3">';
+  h+='<div><label>Sunucu</label><select id="s_srv" onchange="S.rates.server=this.value;save();liveFetch(false)">'+sopt+'</select></div>';
+  h+='<div class="stat"><div class="lbl">1 GB Alış (sen alırken)</div><div class="val gld">'+(r.gbSell?fmtNum(r.gbSell,0)+' ₺':'—')+'</div><div class="sub">'+fmtNum((r.gbSell||0)/100,2)+' ₺ / 1M</div></div>';
+  h+='<div class="stat"><div class="lbl">1 GB Satış (sen satarken)</div><div class="val gld">'+(r.gbBuy?fmtNum(r.gbBuy,0)+' ₺':'—')+'</div><div class="sub">'+fmtNum((r.gbBuy||0)/100,2)+' ₺ / 1M</div></div>';
+  h+='</div>';
+  h+='<div class="row" style="margin-top:12px"><button class="btn" onclick="priceSync(false)">🔄 Şimdi Güncelle</button>';
+  h+='<span class="mini" style="align-self:center">'+(up?'Son güncelleme: '+up.toLocaleString('tr-TR'):'henüz çekilmedi')+'</span></div>';
+  h+='<div class="hint">Kaynak: <b>knightpin.com</b> ücretsiz GB fiyat API\'si — Oracle dahil tüm sunucular, anlık. İndirdiğin dosyada otomatik çalışır.</div>';
+  h+='</div>';
+  // value basis + cash + tax
+  h+='<div class="card"><h3>⚙️ Ayarlar</h3>';
+  h+='<div class="grid g4">';
+  h+='<div><label>Cash paket (adet)</label><input id="s_cp" inputmode="numeric" value="'+(r.cashPaket||400)+'"></div>';
+  h+='<div><label>Cash paket fiyatı (TL)</label><input id="s_ct" inputmode="decimal" value="'+(r.cashTL||'')+'" placeholder="237,50"></div>';
+  h+='<div><label>Pazar vergisi %</label><input id="s_tax" inputmode="numeric" value="'+S.tax+'"></div>';
+  h+='<div><label>Kar değerleme kuru</label><select id="s_vb"><option value="buy"'+(r.valueBasis==='buy'?' selected':'')+'>GB Satış (bozdurma)</option><option value="sell"'+(r.valueBasis==='sell'?' selected':'')+'>GB Alış (piyasa)</option></select></div>';
+  h+='</div>';
+  h+='<div class="hint">1 GB = 100.000.000 coin (sabit). <b>Değerleme kuru:</b> kazandığın coin\'i TL\'ye çevirirken hangi GB fiyatı kullanılsın — "Satış" = GB\'yi bozdurduğunda alacağın (gerçekçi), "Alış" = piyasa değeri.</div>';
+  h+='<div class="row" style="margin-top:12px"><button class="btn" onclick="kurSave()">💾 Kaydet</button></div>';
+  h+='</div>';
+  // derived preview
+  var d=R();
+  h+='<div class="card"><h3>Türetilen Değerler</h3><div class="grid g4">';
+  h+='<div class="stat"><div class="lbl">1 Cash</div><div class="val">'+(d.cashTLunit?fmtNum(d.cashTLunit,3)+' ₺':'—')+'</div></div>';
+  h+='<div class="stat"><div class="lbl">1 GB (değerleme)</div><div class="val">'+(d.gbTL?fmtNum(d.gbTL,0)+' ₺':'—')+'</div><div class="sub">100.000.000 coin</div></div>';
+  h+='<div class="stat"><div class="lbl">1M coin</div><div class="val">'+(d.coinTL?fmtNum(d.coinTL*1000000,2)+' ₺':'—')+'</div></div>';
+  h+='<div class="stat"><div class="lbl">21 GB tavan</div><div class="val coin">2.100.000.000</div><div class="sub">taşıma limiti</div></div>';
+  h+='</div></div>';
+  // güvenlik
+  h+='<div class="card"><h3>🔒 Giriş Bilgileri</h3><div class="grid g3">';
+  h+='<div><label>Kullanıcı ID</label><input id="a_id" value="'+(S.auth.id||'')+'"></div>';
+  h+='<div><label>Yeni şifre</label><input id="a_pw" type="password" placeholder="değiştirmek için yaz"></div>';
+  h+='<div><label>Yeni şifre (tekrar)</label><input id="a_pw2" type="password" placeholder="tekrar"></div>';
+  h+='</div><div class="row" style="margin-top:12px"><button class="btn" onclick="authSave()">💾 Kaydet</button>';
+  h+='<button class="btn sec" onclick="logout()">Çıkış yap</button></div>';
+  h+='<div class="hint">Varsayılan: Musty1990 / Musty1990. Bu giriş basit bir kilittir — dosya senin bilgisayarında çalıştığı için tam güvenlik sağlamaz, sadece gözden uzak tutar.</div>';
+  h+='</div>';
+  // data mgmt
+  h+='<div class="card"><h3>Veri</h3><div class="row">';
+  h+='<button class="btn sec" onclick="expJSON()">⬇️ Yedek al</button>';
+  h+='<button class="btn sec" onclick="document.getElementById(\'imp\').click()">⬆️ Yedek yükle</button>';
+  h+='<input type="file" id="imp" style="display:none" accept=".json" onchange="impJSON(event)">';
+  h+='<button class="btn danger" onclick="if(confirm(\'Tüm veriler silinsin mi?\')){localStorage.removeItem(\'koPazar_v1\');location.reload();}">Sıfırla</button>';
+  h+='</div></div>';
+  return h;
+}
+function authSave(){
+  var id=(document.getElementById('a_id').value||'').trim();
+  var pw=document.getElementById('a_pw').value||'', pw2=document.getElementById('a_pw2').value||'';
+  if(!id){ flash('ID boş olamaz'); return; }
+  S.auth.id=id;
+  if(pw||pw2){ if(pw!==pw2){ flash('Şifreler uyuşmuyor'); return; } S.auth.pw=pw; }
+  save(); flash('Giriş bilgileri kaydedildi');
+}
+function kurSave(){
+  S.rates.cashPaket=parseInt(document.getElementById('s_cp').value)||400;
+  S.rates.cashTL=parseDec(document.getElementById('s_ct').value);
+  S.rates.valueBasis=document.getElementById('s_vb').value;
+  S.tax=parseInt(document.getElementById('s_tax').value)||3;
+  save(); flash('Kaydedildi'); rateline(); render();
+}
+async function expJSON(){
+  var fn='ko_pazar_yedek_'+new Date().toISOString().slice(0,10)+'.json';
+  var data=JSON.stringify(S,null,2);
+  try{
+    var dl=await window.claude.use('downloads');
+    if(dl){ await dl.save({filename:fn,data:data}); flash('Yedek indirildi'); return; }
+  }catch(e){}
+  // fallback (local file open)
+  var blob=new Blob([data],{type:'application/json'});
+  var a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=fn; a.click();
+}
+function impJSON(e){
+  var f=e.target.files[0]; if(!f)return; var rd=new FileReader();
+  rd.onload=function(){ try{ var o=JSON.parse(rd.result); S=o; for(var k in DEF){ if(S[k]===undefined) S[k]=JSON.parse(JSON.stringify(DEF[k])); } save(); flash('Yüklendi'); rateline(); render(); }catch(x){ flash('Geçersiz dosya'); } };
+  rd.readAsText(f);
+}
+
+/* ============ RENDER ============ */
+function render(){
+  var v=document.getElementById('view');
+  if(cur==='panel') v.innerHTML=viewPanel();
+  else if(cur==='piyasa') v.innerHTML=viewPiyasa();
+  else if(cur==='islem'){ v.innerHTML=viewIslem(); islemCalc(); }
+  else if(cur==='hesap'){ v.innerHTML=viewHesap(); hesapCalc(); revCalc(); }
+  else if(cur==='urun') v.innerHTML=viewUrun();
+  else if(cur==='kasa') v.innerHTML=viewKasa();
+  else if(cur==='kur') v.innerHTML=viewKur();
+  rateline();
+}
+/* ===== GİRİŞ (ID + şifre) ===== */
+var _started=false;
+function startApp(){
+  if(_started) return; _started=true;
+  document.getElementById('login').style.display='none';
+  document.getElementById('app').style.display='';
+  nav(); render();
+  if(S.autofetch){ priceSync(true); setInterval(function(){ priceSync(true); }, 600000); }
+}
+function doLogin(){
+  var id=(document.getElementById('lg_id').value||'').trim();
+  var pw=document.getElementById('lg_pw').value||'';
+  if(id===S.auth.id && pw===S.auth.pw){ try{sessionStorage.setItem('td_auth','1');}catch(e){} startApp(); }
+  else{ document.getElementById('lg_err').textContent='Hatalı ID veya şifre'; }
+}
+function logout(){ try{sessionStorage.removeItem('td_auth');}catch(e){} location.reload(); }
+function gate(){
+  var ok=false; try{ ok=sessionStorage.getItem('td_auth')==='1'; }catch(e){}
+  if(ok){ startApp(); }
+  else{ document.getElementById('login').style.display='flex'; document.getElementById('lg_id').focus(); }
+}
+gate();
+</script>
+</body>
+</html>

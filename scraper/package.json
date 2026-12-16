@@ -1,0 +1,13 @@
+{
+  "name": "ko-pazar-scraper",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "KO Pazar GB/Cash fiyat toplayıcı (KnightPin API + satıcı siteleri)",
+  "scripts": {
+    "scrape": "node scrape.mjs"
+  },
+  "dependencies": {
+    "playwright": "^1.48.0"
+  }
+}
