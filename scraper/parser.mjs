@@ -9,10 +9,10 @@ export const AUTO_SITES=[
  {n:'GameSatış',h:'www.gamesatis.com',gb:{u:'https://www.gamesatis.com/knight-online-goldbar',a:'{S} GB \\(1 M\\) \\d+\\. Server',buy:'Alış Fiyatı ([\\d.,]+) ₺',sell:'Satış Fiyatı ([\\d.,]+) ₺',stop:'GB \\(1 M\\) \\d+\\. Server'}},
  {n:'KlasGame',h:'www.klasgame.com',gb:{u:'https://www.klasgame.com/knight-online/gb-goldbar-premium-cash/{s}-gb-1m',a:'{S} GB - 1M 1\\.000\\.000 Coins',sell:'([\\d.,]+) ₺',buy:'Bize Sat ([\\d.,]+) ₺',stop:'Benzer Ürünler',w:1500}},
  {n:'Kabasakal Online',h:'kabasakalonline.com',gb:{u:'https://kabasakalonline.com/tr/knight-online/gb',a:'{S} {S} 1m',pair:'([\\d.,]+) ₺ ([\\d.,]+) ₺ Bize Sat'}},
- {n:'SonTeklif',h:'www.sonteklif.com',gb:{u:'https://www.sonteklif.com/knight-online-gb-c-2',a:'{S} GOLD BAR',buy:'BİZE SAT ([\\d.,]+) TL',sell:'SATIN AL ([\\d.,]+) TL',stop:'GOLD BAR'}},
- {n:'BursaGB',h:'www.bursagb.com',gb:{u:'https://www.bursagb.com/knight-online-gb-c-4',a:'{S} 1M Gold Bar',buy:'BİZE SAT ([\\d.,]+) TL',sell:'SATIN AL ([\\d.,]+) TL',stop:'Gold Bar'}},
+ {n:'SonTeklif',h:'www.sonteklif.com',gb:{u:'https://www.sonteklif.com/knight-online-gb-c-2',a:'{S} GOLD BAR',buy:'BİZE SAT ([\\d.,]+)',sell:'SATIN AL ([\\d.,]+)',stop:'GOLD BAR',usd:true}},
+ {n:'BursaGB',h:'www.bursagb.com',gb:{u:'https://www.bursagb.com/knight-online-gb-c-4',a:'{S} 1M Gold Bar',buy:'BİZE SAT ([\\d.,]+)',sell:'SATIN AL ([\\d.,]+)',stop:'Gold Bar',usd:true}},
  {n:'Item2Pin',h:'www.item2pin.com',gb:{u:'https://www.item2pin.com/tr/games/knight-online/knight-online-gold-bar',a:'Knight Online {S} Gold Bar',buy:'BIZE SAT ([\\d.,]+) ₺',sell:'SEPETE EKLE ([\\d.,]+) ₺',stop:'Gold Bar'}},
- {n:'Azoftek',h:'www.azoftek.com',gb:{u:'https://www.azoftek.com/knight-online-gb-c-7',a:'{S} 1M Gold Bar',buy:'BİZE SAT ([\\d.,]+) TL',sell:'SATIN AL ([\\d.,]+) TL',stop:'Gold Bar'}}
+ {n:'Azoftek',h:'www.azoftek.com',gb:{u:'https://www.azoftek.com/knight-online-gb-c-7',a:'{S} 1M Gold Bar',buy:'BİZE SAT ([\\d.,]+)',sell:'SATIN AL ([\\d.,]+)',stop:'Gold Bar',usd:true}}
 ];
 
 // Türkçe/İngilizce sayı biçimlerini güvenli çevir: 1.450 / 13,5 / 1.198,60 / 235,00 / 1,198.60

@@ -7,6 +7,15 @@ import { AUTO_SITES, autoParseGB, autoParseCash, ldPrice, autoNum } from './pars
 
 const SERVER = process.env.KO_SERVER || 'Oracle';
 const NAV_TIMEOUT = 40000;
+
+async function getUSDTRY(){
+  try{
+    // Open exchange rate (free, no key needed)
+    const r=await fetch('https://open.er-api.com/v6/latest/USD').then(r=>r.json());
+    if(r&&r.rates&&r.rates.TRY) return r.rates.TRY;
+  }catch(e){ log('USD/TRY hata:', e.message); }
+  return 36; // fallback yaklaşık
+}
 const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124 Safari/537.36';
 function log(...a){ console.log('[scrape]', ...a); }
 
@@ -64,6 +73,8 @@ async function readSite(browser, site, server){
 async function main(){
   const kp = await knightpinAll();
   const cash = await knightpinCash();
+  const usdtry = await getUSDTRY();
+  log('USD/TRY kur:', usdtry);
   const browser = await chromium.launch({ args:['--no-sandbox','--disable-dev-shm-usage'] });
   const sites = [], debug = [];
 
@@ -73,7 +84,16 @@ async function main(){
   for(const s of AUTO_SITES){
     if(s.api) continue;
     const r = await readSite(browser, s, SERVER);
-    if(r){ sites.push(r.result); debug.push(r.dbg); }
+    if(r){
+      // USD cinsinden fiyat veren siteler → TL'ye çevir
+      if(s.gb && s.gb.usd && r.result){
+        if(r.result.satis) r.result.satis = Math.round(r.result.satis * usdtry);
+        if(r.result.alis)  r.result.alis  = Math.round(r.result.alis  * usdtry);
+        r.result.cur_orig = 'USD';
+        r.result.usdtry = usdtry;
+      }
+      sites.push(r.result); debug.push(r.dbg);
+    }
   }
   await browser.close();
 
