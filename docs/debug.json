@@ -1,0 +1,111 @@
+{
+  "generated_at": "2026-12-16T20:45:35.333Z",
+  "server": "Oracle",
+  "sites": [
+    {
+      "site": "KnightPin",
+      "via": "API",
+      "ok": true
+    },
+    {
+      "site": "OyunEks",
+      "url": "https://oyuneks.com/knight-online-world/knight-online-goldbar-ko-gb",
+      "nav": 403,
+      "hasServer": false,
+      "snippet": "[BAŞ] oyuneks.com Güvenlik doğrulaması yapılıyor Bu web sitesi, kötü niyetli botlara karşı korunmak için bir güvenlik hizmeti kullanıyor. Web sitesi bir bot olmadığınızı doğrularken bu sayfa görüntülenir. R",
+      "found": null,
+      "error": "okunamadı (parse)"
+    },
+    {
+      "site": "KoPazar",
+      "url": "https://www.kopazar.com/knight-online-gold-bar",
+      "nav": 403,
+      "hasServer": false,
+      "snippet": "[BAŞ] www.kopazar.com Güvenlik doğrulaması yapılıyor Bu web sitesi, kötü niyetli botlara karşı korunmak için bir güvenlik hizmeti kullanıyor. Web sitesi bir bot olmadığınızı doğrularken bu sayfa görüntüleni",
+      "found": null,
+      "error": "okunamadı (parse)"
+    },
+    {
+      "site": "ByNoGame",
+      "url": "https://www.bynogame.com/tr/oyunlar/knight-online/gold-bar/oracle",
+      "nav": 200,
+      "hasServer": true,
+      "snippet": "Oracle (1M) Gold Bar GB Teslimat Yeri: Oracle 8 Camp 1 Folk Village | En az 1 M | TRADE AÇTIKTAN SONRA İŞLEM BAŞLATINIZ. 14,6 TL - + 14.60 TL X 1 14.60 TL Oyunda alacağın 1,000,000 noah Şimdi Al Sepet",
+      "found": {
+        "sat": 1460,
+        "al": null
+      },
+      "error": null,
+      "ld": 14.6
+    },
+    {
+      "site": "GameSatış",
+      "url": "https://www.gamesatis.com/knight-online-goldbar",
+      "nav": 403,
+      "hasServer": false,
+      "snippet": "[BAŞ] www.gamesatis.com Güvenlik doğrulaması yapılıyor Bu web sitesi, kötü niyetli botlara karşı korunmak için bir güvenlik hizmeti kullanıyor. Web sitesi bir bot olmadığınızı doğrularken bu sayfa görüntüle",
+      "found": null,
+      "error": "okunamadı (parse)"
+    },
+    {
+      "site": "KlasGame",
+      "url": "https://www.klasgame.com/knight-online/gb-goldbar-premium-cash/oracle-gb-1m",
+      "nav": 200,
+      "hasServer": true,
+      "snippet": "Oracle GB - 1M Oracle GB - 1M 1.000.000 Coins 4.7 · 1.930 değerlendirme 15,00 ₺ Siparişe Açık Onay sonrası teslim edilir Teslimat Bölgesi:Server 6 Moradon Sağ Banka (Nia) Camp 1 PLATFORM PC BÖLGE YAYI",
+      "found": {
+        "sat": 1500,
+        "al": 1200
+      },
+      "error": null
+    },
+    {
+      "site": "Kabasakal Online",
+      "url": "https://kabasakalonline.com/tr/knight-online/gb",
+      "nav": 403,
+      "hasServer": false,
+      "snippet": "[BAŞ] kabasakalonline.com Güvenlik doğrulaması yapılıyor Bu web sitesi, kötü niyetli botlara karşı korunmak için bir güvenlik hizmeti kullanıyor. Web sitesi bir bot olmadığınızı doğrularken bu sayfa görüntü",
+      "found": null,
+      "error": "okunamadı (parse)"
+    },
+    {
+      "site": "SonTeklif",
+      "url": "https://www.sonteklif.com/knight-online-gb-c-2",
+      "nav": 200,
+      "hasServer": true,
+      "snippet": "ORACLE GOLD BAR 5.0 (86) 1 ADET: 1M TESLİMAT Server 6Folk Village Banka (Kronil) önü Fiyat istatistikleri BİZE SAT 0.25 USD SATIN AL 0.29 USD LUNA GOLD BAR 5.0 (93) 1 ADET: 1M TESLİMAT Server 6Folk Vi",
+      "found": null,
+      "error": "okunamadı (parse)"
+    },
+    {
+      "site": "BursaGB",
+      "url": "https://www.bursagb.com/knight-online-gb-c-4",
+      "nav": 200,
+      "hasServer": true,
+      "snippet": "ORACLE 1M Gold Bar 🧈 5.0 (1) * Teslimat Yeri: Server 6 Folk Village Banka (Kronil) Önü Fiyat istatistikleri BİZE SAT 0.20 USD SATIN AL 0.30 USD ATLAS 1M Gold Bar 🧈 5.0 (1) * Teslimat Yeri: Server 6 ",
+      "found": null,
+      "error": "okunamadı (parse)"
+    },
+    {
+      "site": "Item2Pin",
+      "url": "https://www.item2pin.com/tr/games/knight-online/knight-online-gold-bar",
+      "nav": 200,
+      "hasServer": true,
+      "snippet": "Oracle Gold Bar Teslimat Yeri: Oracle 6 Camp 1 Folk Village | En az 1 M | Trade ile teslim edilir. ADET (M) BIZE SAT 11,50 ₺ SEPETE EKLE 15,00 ₺ Knight Online Knight Online Gold Bar Knight Online Gold",
+      "found": {
+        "sat": 1500,
+        "al": 1150
+      },
+      "error": null
+    },
+    {
+      "site": "Azoftek",
+      "url": "https://www.azoftek.com/knight-online-gb-c-7",
+      "nav": 200,
+      "hasServer": true,
+      "snippet": "ORACLE 1M Gold Bar 5.0 (0) * Teslimat Yeri: Server 8 Folk Village Banka (Kronil) Önü BİZE SAT 0.25 USD SATIN AL 0.27 USD LUNA 1M Gold Bar 5.0 (0) * Teslimat Yeri: Server 8 Folk Village Banka (Kronil) ",
+      "found": null,
+      "error": "okunamadı (parse)"
+    }
+  ]
+}

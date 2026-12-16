@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-16T20:23:10.827Z",
+  "generated_at": "2026-12-16T20:45:35.333Z",
   "server": "Oracle",
   "sites": [
     {
@@ -25,8 +25,8 @@
   ],
   "knightpin_all": {
     "Atlas": {
-      "sell": 1350,
-      "buy": 1170
+      "sell": 1250,
+      "buy": 1050
     },
     "Carnac": {
       "sell": 1650,
@@ -41,7 +41,7 @@
       "buy": 1100
     },
     "Zero": {
-      "sell": 210,
+      "sell": 200,
       "buy": 185
     },
     "Dryads": {
@@ -49,7 +49,7 @@
       "buy": 194
     },
     "Destan": {
-      "sell": 365,
+      "sell": 355,
       "buy": 330
     },
     "Oreads": {
@@ -66,6 +66,5 @@
     "tl": 237.5,
     "site": "varsayılan"
   },
-  "source": "knightpin API + satıcı siteleri (render)",
   "note": "Fiyatlar 1 GB içindir (TL). satis=sen alırken, alis=sen satarken."
 }
