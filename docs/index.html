@@ -281,7 +281,27 @@ function viewPiyasa(){
   h+='</div>';
   h+='<div class="hint">Toplayıcı her 10 dk\'da tüm siteleri okuyup <b>prices.json</b>\'a yazar; uygulama otomatik çeker. KnightPin ayrıca uygulama içinde canlı API\'den tazelenir.</div>';
   h+='</div>';
+  /* Manuel fiyat girişi */
+  h+='<div class="card"><h3>Manuel Fiyat Gir</h3>';
+  h+='<div class="grid g4">';
+  h+='<div><label>Site adı</label><input id="mp_site" placeholder="örn. OyunEks"></div>';
+  h+='<div><label>Satış ₺/GB (sen alırken)</label><input id="mp_satis" inputmode="numeric" placeholder="0"></div>';
+  h+='<div><label>Alış ₺/GB (sen satarken)</label><input id="mp_alis" inputmode="numeric" placeholder="0"></div>';
+  h+='<div style="align-self:end"><button class="btn" onclick="manuelFiyat()">+ Ekle / Güncelle</button></div>';
+  h+='</div>';
+  h+='<div class="hint">Cloudflare korumalı siteler (KoPazar, Kabasakal vb.) için fiyatları buradan elle girebilirsin.</div>';
+  h+='</div>';
   return h;
+}
+function manuelFiyat(){
+  var site=(document.getElementById('mp_site')||{}).value||'';
+  var satis=parseFloat(((document.getElementById('mp_satis')||{}).value||'0').replace(',','.'))||0;
+  var alis=parseFloat(((document.getElementById('mp_alis')||{}).value||'0').replace(',','.'))||0;
+  if(!site.trim()){flash('Site adı gir');return;}
+  var found=false;
+  S.market.sites.forEach(function(s){if(s.site.toLowerCase()===site.trim().toLowerCase()){s.satis=satis||s.satis;s.alis=alis||s.alis;s.live=false;found=true;}});
+  if(!found){S.market.sites.push({site:site.trim(),alis:alis,satis:satis,live:false});}
+  save(); flash(site+' fiyatları güncellendi'); render();
 }
 function applyMarket(){
   var sites=S.market.sites;
@@ -481,9 +501,21 @@ function viewUrun(){
   h+='</div>';
   var fav=S.cat.filter(function(c){return c.fav;}).length;
   h+='<div class="card"><h3>Ürünler '+(S.cat.length?'<span class="mini" style="color:var(--mut)">· '+S.cat.length+' ürün, '+fav+' favori</span>':'')+'</h3>';
+  h+='<div class="row" style="margin-bottom:8px;gap:8px;flex-wrap:wrap"><input id="urun_ara" type="text" placeholder="🔍 Ürün ara..." style="flex:1;min-width:200px;padding:8px 12px" oninput="urunFiltre()" value="'+(window._urunQ||'')+'">';
+  /* Kategori filtresi */
+  var cats={};S.cat.forEach(function(c){if(c.pusCat)cats[c.pusCat]=1;});
+  h+='<select id="urun_cat" onchange="urunFiltre()" style="padding:8px"><option value="">Tüm kategoriler</option>';
+  Object.keys(cats).sort().forEach(function(k){h+='<option value="'+k+'"'+(window._urunCat===k?' selected':'')+'>'+k+'</option>';});
+  h+='</select>';
+  h+='<label style="display:flex;align-items:center;gap:4px;font-size:13px;cursor:pointer"><input type="checkbox" id="urun_favonly" onchange="urunFiltre()"'+(window._urunFavOnly?' checked':'')+'>Sadece favoriler</label></div>';
   if(!S.cat.length){ h+='<div class="empty">Henüz ürün yok. Yukarıdan ekle ya da <b>Power Up Store ürünlerini yükle</b>.</div>'; }
   else{
+    var q=(window._urunQ||'').toLowerCase(), qCat=window._urunCat||'', qFav=!!window._urunFavOnly;
     var list=S.cat.slice().sort(function(a,b){ return (b.fav?1:0)-(a.fav?1:0); });
+    if(q) list=list.filter(function(c){return c.name.toLowerCase().indexOf(q)!==-1;});
+    if(qCat) list=list.filter(function(c){return c.pusCat===qCat;});
+    if(qFav) list=list.filter(function(c){return c.fav;});
+    h+='<div class="mini" style="margin-bottom:4px;color:var(--mut)">'+list.length+' sonuç gösteriliyor</div>';
     h+='<table><thead><tr><th>★</th><th>Kategori</th><th>Ürün</th><th>Cash fiyatı</th><th>Başabaş (coin)</th><th></th></tr></thead><tbody>';
     var d=R();
     list.forEach(function(c){
@@ -501,6 +533,29 @@ function viewUrun(){
   h+='</div>';
   return h;
 }
+/* KC fiyatları: kofarmanaliz.com + knightonlinerehber.net — kullanıcı doğrulayacak */
+var PUS_KC={
+'DC Premium':2159,'Bronze Premium':716,'EXP Premium':2796,'Gold Premium':1996,'Platinum Premium':2796,'Switching Premium':3596,'War Premium':2599,
+'Genie Hammer':99,'Spirit of Genie (10 adet)':149,'VIP Vault Key (30 gün)':349,'Voucher for Magic Bag':89,'Hyper Noah Scroll':149,'Nereids Voucher':149,'Oreads Voucher (30 gün)':699,
+'Speed+ Potion':99,'Voucher for a Pathos Glove':479,'War Tattoo Voucher (30 gün)':199,'2000 Health+ Scroll':249,'Attack Damage+ Scroll':249,'Duration Item':59,
+'HP+ Scroll (Stat) (L)':249,'STR+ Scroll (Stat) (L)':149,'DEX+ Scroll (Stat) (L)':149,'INT+ Scroll (Stat) (L)':149,'MP+ Scroll (Stat) (L)':149,
+'Power of Lion Scroll (Stat) (L)':249,'Scroll of Armor 350':249,'Special Nereids (Attack) Voucher':1590,'Special Nereids (Defence) Voucher':1590,
+'Dragon\'s Wing':899,'Minerva Package':729,'Valkyrie Armor Certificate':429,'Valkyrie Helmet Certificate':300,
+'Gryphon Armor Certificate':429,'Gryphon Helmet Certificate':300,
+'Voucher for Automatic Pet Looting':249,
+'Trina\'s Piece':800,'Rebirth Restoration Scroll':400,'Tears of Karivdis':400,
+'Symbol of Gladiator':109,'Symbol of Gladiator (5 adet)':499,'Symbol of Gladiator (10 adet)':769,
+'Symbol of Warrior':109,'Symbol of Warrior (5 adet)':499,'Symbol of Warrior (10 adet)':769,
+'Symbol of Growth':249,'Character Seal Scroll':2800,'Name Change Scroll':1999,'Nation Transfer':1599,
+'Gender Change':299,'HP Maestro Voucher':299,'MP Maestro Voucher':200,
+'Clan Contribution Certificate (+0)':1040,'Menissiah Official List Coupon (30 gün)':360,
+'Kaishan\'s Trade Certificate':399,'Resurrection Scroll (80) [Sea]':349,
+'60% Re-Spawn Scroll':149,'Teleportation Item':99,'Redistribution Item':799,
+'1500 Health+ Scroll (L)':149,'1000 Health+ Scroll (L)':149,'500 Health+ Scroll (L)':99,
+'300 Defense+ Scroll (L)':249,'150 Defense+ Scroll (L)':149,'150 Defense+ Scroll (S)':99,
+'STR+ Scroll (Stat) (S)':99,'DEX+ Scroll (Stat) (S)':99,'INT+ Scroll (Stat) (S)':99,
+'HP+ Scroll (Stat) (S)':99,'MP+ Scroll (Stat) (S)':99,'Power of Lion Scroll (Stat) (S)':149
+};
 var PUS_RAW={
 'Premium':'DC Premium;Bronze Premium;EXP Premium;Gold Premium;Platinum Premium;Switching Premium;War Premium',
 'Farm':'Genie Hammer;Spirit of Genie (10 adet);VIP Vault Key (30 gün);Voucher for Magic Bag;Hyper Noah Scroll;Nereids Voucher;Oreads Voucher (30 gün)',
@@ -514,9 +569,20 @@ var PUS_ITEMS=Object.entries(PUS_RAW).flatMap(function(e){return e[1].split(';')
 function loadPUS(){
   var added=0;
   PUS_ITEMS.forEach(function(p){
-    if(!S.cat.some(function(c){return c.name.toLowerCase()===p.name.toLowerCase();})){ S.cat.push({id:uid(),name:p.name,cashCost:0,sellCoin:0,fav:false,pusCat:p.cat}); added++; }
+    if(!S.cat.some(function(c){return c.name.toLowerCase()===p.name.toLowerCase();})){ S.cat.push({id:uid(),name:p.name,cashCost:PUS_KC[p.name]||0,sellCoin:0,fav:false,pusCat:p.cat}); added++; }
   });
-  save(); flash(added+' ürün eklendi ('+PUS_ITEMS.length+' ürün) — cash fiyatlarını gir'); render();
+  /* Mevcut ürünlerin sıfır cashCost değerlerini PUS_KC'den güncelle */
+  var updated=0;
+  S.cat.forEach(function(c){ if(c.cashCost===0 && PUS_KC[c.name]){ c.cashCost=PUS_KC[c.name]; updated++; } });
+  save(); flash(added+' yeni ürün, '+updated+' fiyat güncellendi (toplam '+PUS_ITEMS.length+')'); render();
+}
+function urunFiltre(){
+  window._urunQ=(document.getElementById('urun_ara')||{}).value||'';
+  window._urunCat=(document.getElementById('urun_cat')||{}).value||'';
+  window._urunFavOnly=!!(document.getElementById('urun_favonly')||{}).checked;
+  render();
+  /* Arama kutusuna yeniden odaklan */
+  setTimeout(function(){var el=document.getElementById('urun_ara');if(el){el.focus();el.setSelectionRange(el.value.length,el.value.length);}},50);
 }
 function urunSetCash(id,v){ var c=S.cat.find(function(x){return x.id===id;}); if(c){ c.cashCost=parseFloat(String(v).replace(',','.'))||0; save(); render(); } }
 function urunAdd(){
@@ -532,15 +598,16 @@ function urunDel(id){ S.cat=S.cat.filter(function(x){return x.id!==id;}); save()
 
 /* ============ KASA (shared cash income/expense) ============ */
 function viewKasa(){
-  var gel=0,gid=0; S.kasa.forEach(function(k){ if(k.type==='gelir')gel+=k.tl; else gid+=k.tl; });
-  var bak=gel-gid, c=bak>=0?'pos':'neg';
-  var h='<div class="grid g3">';
+  var gel=0,gid=0,cek=0; S.kasa.forEach(function(k){ if(k.type==='gelir')gel+=k.tl; else if(k.type==='cekim')cek+=k.tl; else gid+=k.tl; });
+  var bak=gel-gid-cek, c=bak>=0?'pos':'neg';
+  var h='<div class="grid g4">';
   h+='<div class="stat"><div class="lbl">Gelir</div><div class="val pos">'+fmtTL(gel)+'</div></div>';
   h+='<div class="stat"><div class="lbl">Gider</div><div class="val neg">'+fmtTL(gid)+'</div></div>';
+  h+='<div class="stat"><div class="lbl">💵 Çekim</div><div class="val" style="color:#e67e22">'+fmtTL(cek)+'</div></div>';
   h+='<div class="stat"><div class="lbl">Bakiye</div><div class="val '+c+'">'+fmtTL(bak)+'</div></div>';
   h+='</div>';
   h+='<div class="card"><h3>Kayıt Ekle</h3><div class="grid g4">';
-  h+='<div><label>Tür</label><select id="k_type"><option value="gelir">Gelir</option><option value="gider">Gider</option></select></div>';
+  h+='<div><label>Tür</label><select id="k_type"><option value="gelir">Gelir</option><option value="gider">Gider</option><option value="cekim">Nakit TL Çekimi</option></select></div>';
   h+='<div><label>Tutar (TL)</label><input id="k_tl" inputmode="decimal" placeholder="0,00"></div>';
   h+='<div><label>Açıklama</label><input id="k_note" placeholder="örn. cash alımı / satış geliri"></div>';
   h+='<div style="align-self:end"><button class="btn" onclick="kasaAdd()">+ Ekle</button></div>';
@@ -551,7 +618,7 @@ function viewKasa(){
     h+='<table><thead><tr><th>Tarih</th><th>Tür</th><th>Açıklama</th><th>Tutar</th><th></th></tr></thead><tbody>';
     S.kasa.slice().reverse().forEach(function(k){
       h+='<tr><td class="mini">'+new Date(k.ts).toLocaleDateString('tr-TR')+'</td>'+
-         '<td><span class="tag '+(k.type==='gelir'?'pos':'neg')+'">'+k.type+'</span></td>'+
+         '<td><span class="tag '+(k.type==='gelir'?'pos':k.type==='cekim'?'':'neg')+'" '+(k.type==='cekim'?'style="background:#e67e22;color:#fff"':'')+'>'+k.type+'</span></td>'+
          '<td>'+(k.note||'—')+'</td>'+
          '<td class="'+(k.type==='gelir'?'pos':'neg')+'">'+fmtTL(k.tl)+'</td>'+
          '<td><button class="btn sm danger" onclick="kasaDel(\''+k.id+'\')">Sil</button></td></tr>';
