@@ -484,11 +484,12 @@ function viewUrun(){
   if(!S.cat.length){ h+='<div class="empty">Henüz ürün yok. Yukarıdan ekle ya da <b>Power Up Store ürünlerini yükle</b>.</div>'; }
   else{
     var list=S.cat.slice().sort(function(a,b){ return (b.fav?1:0)-(a.fav?1:0); });
-    h+='<table><thead><tr><th>★</th><th>Ürün</th><th>Cash fiyatı</th><th>Başabaş (coin)</th><th></th></tr></thead><tbody>';
+    h+='<table><thead><tr><th>★</th><th>Kategori</th><th>Ürün</th><th>Cash fiyatı</th><th>Başabaş (coin)</th><th></th></tr></thead><tbody>';
     var d=R();
     list.forEach(function(c){
       var be = (c.cashCost>0&&d.cashTLunit>0&&d.coinTL>0)? (c.cashCost*d.cashTLunit)/((1-S.tax/100)*d.coinTL) : 0;
       h+='<tr><td><span class="star '+(c.fav?'on':'')+'" onclick="urunFav(\''+c.id+'\')">★</span></td>'+
+         '<td class="mini" style="color:var(--mut)">'+(c.pusCat||'—')+'</td>'+
          '<td class="nm">'+c.name+'</td>'+
          '<td><input style="width:100px;padding:6px 8px" inputmode="numeric" value="'+(c.cashCost||'')+'" placeholder="cash" onchange="urunSetCash(\''+c.id+'\',this.value)"> Cash</td>'+
          '<td class="coin mini">'+(be?fmtCoin(be)+' ('+(be/COIN_PER_GB).toFixed(2)+' GB)':'—')+'</td>'+
@@ -500,13 +501,22 @@ function viewUrun(){
   h+='</div>';
   return h;
 }
-var PUS_ITEMS=['Power Premium','Elite Premium','Platinum Premium','Pet','Spirit of Genie','Genie Hammer','HP Potion','MP Potion','İsim Değiştirme','Stat Sıfırlama (Change of Mind)','Skill Sıfırlama','Karakter Taşıma','Ulus Değiştirme','Moradon Dönüş Taşı','Rebirth','Trina\'s Piece'];
+var PUS_RAW={
+'Premium':'DC Premium;Bronze Premium;EXP Premium;Gold Premium;Platinum Premium;Switching Premium;War Premium',
+'Farm':'Genie Hammer;Spirit of Genie (10 adet);VIP Vault Key (30 gün);Voucher for Magic Bag;Hyper Noah Scroll;Nereids Voucher;Oreads Voucher (30 gün)',
+'PK - CZ':'Speed+ Potion;Voucher for a Pathos Glove;War Tattoo Voucher (30 gün);2000 Health+ Scroll;Attack Damage+ Scroll;Blue Potion;DEX+ Scroll (Stat) (L);Dragon\'s Wing;Duration Item;HP+ Scroll (Stat) (L);INT+ Scroll (Stat) (L);MP+ Scroll (Stat) (L);NP increase item;Pathos Package;Power of Lion Scroll (Stat) (L);Prayer of Priest;STR+ Scroll (Stat) (L);Scroll of Armor 350;Special Nereids (Attack) Voucher;Special Nereids (Defence) Voucher',
+'Görünüm':'Bahamut Armor Certificate;Bahamut Helmet Certificate;Cougar Transform Scroll (El Morad);Cougar Transform Scroll (Karus);Crisis (El Morad);Gryphon Armor Certificate;Gryphon Helmet Certificate;Hera Transform Scroll (El Morad);Hera Transform Scroll (Karus);Ibex (Karus);Menissiah Transform Scroll (El Morad);Menissiah Transform Scroll (Karus);Minerva Package;Patrick Transform Scroll (El Morad);Patrick Transform Scroll (Karus);Valkyrie Armor Certificate;Valkyrie Helmet Certificate;Yeniçeri Armor;Yeniçeri Helmet',
+'Pet':'Voucher for Automatic Pet Looting;Astarod Pet;Cuff Binder Pet;Familiar Name Change;Giga Hammer Pet;Krowaz Pet;Pidama Pet;Von Eblis Pet',
+'Anvil':'Trina\'s Piece;Rebirth Restoration Scroll;Tears of Karivdis',
+'Diğer':'1000 Health+ Scroll (L);150 Defense+ Scroll (L);150 Defense+ Scroll (S);1500 Health+ Scroll (L);300 Defense+ Scroll (L);500 Health+ Scroll (L);60% Re-Spawn Scroll;Accessory Disassemble Scroll;Ancient Text;Appearance Change;Arrange Line;Chaos Map Coupon;Character Seal Scroll;Clan Contribution Certificate (+0);Clan Name Change Scroll;DEX+ Scroll (Stat) (S);Gender Change;HP Maestro Voucher;HP+ Scroll (Stat) (S);INT+ Scroll (Stat) (S);Kaishan\'s Trade Certificate;Lesson of Master;MP Maestro Voucher;MP+ Scroll (Stat) (S);Magpie (El Morad);Magpie (Karus);Medium Level Seal Exchange;Menissiah Official List Coupon (30 gün);Merchant Concentration;Name Change Scroll;Nation Transfer;Power of Lion Scroll (Stat) (S);Redistribution Item;Resurrection Scroll (80) [Sea];STR+ Scroll (Stat) (S);Seal Exchange Voucher;Spirit Potion (300) + Punishment Stick;Symbol of Gladiator;Symbol of Gladiator (10 adet);Symbol of Gladiator (5 adet);Symbol of Growth;Symbol of Warrior;Symbol of Warrior (10 adet);Symbol of Warrior (5 adet);Teleportation Item'
+};
+var PUS_ITEMS=Object.entries(PUS_RAW).flatMap(function(e){return e[1].split(';').map(function(n){return {name:n,cat:e[0]};});});
 function loadPUS(){
   var added=0;
-  PUS_ITEMS.forEach(function(n){
-    if(!S.cat.some(function(c){return c.name.toLowerCase()===n.toLowerCase();})){ S.cat.push({id:uid(),name:n,cashCost:0,sellCoin:0,fav:false}); added++; }
+  PUS_ITEMS.forEach(function(p){
+    if(!S.cat.some(function(c){return c.name.toLowerCase()===p.name.toLowerCase();})){ S.cat.push({id:uid(),name:p.name,cashCost:0,sellCoin:0,fav:false,pusCat:p.cat}); added++; }
   });
-  save(); flash(added+' ürün eklendi — cash fiyatlarını gir'); render();
+  save(); flash(added+' ürün eklendi ('+PUS_ITEMS.length+' ürün) — cash fiyatlarını gir'); render();
 }
 function urunSetCash(id,v){ var c=S.cat.find(function(x){return x.id===id;}); if(c){ c.cashCost=parseFloat(String(v).replace(',','.'))||0; save(); render(); } }
 function urunAdd(){
