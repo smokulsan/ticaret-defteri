@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-17T16:10:28.247Z",
+  "generated_at": "2026-12-17T16:52:43.565Z",
   "server": "Oracle",
   "sites": [
     {
@@ -38,7 +38,7 @@
     },
     {
       "site": "Azoftek",
-      "satis": 1385,
+      "satis": 1437,
       "alis": 1283,
       "cur_orig": "USD",
       "usdtry": 51.310213
@@ -51,7 +51,7 @@
     },
     "Carnac": {
       "sell": 1600,
-      "buy": 1475
+      "buy": 1400
     },
     "Luna": {
       "sell": 1090,
