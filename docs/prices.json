@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-17T13:53:16.994Z",
+  "generated_at": "2026-12-17T14:38:59.420Z",
   "server": "Oracle",
   "sites": [
     {
@@ -15,7 +15,7 @@
     {
       "site": "KlasGame",
       "satis": 1400,
-      "alis": 1150
+      "alis": 1200
     },
     {
       "site": "SonTeklif",
@@ -63,11 +63,11 @@
     },
     "Zero": {
       "sell": 205,
-      "buy": 180
+      "buy": 190
     },
     "Dryads": {
       "sell": 215,
-      "buy": 200
+      "buy": 195
     },
     "Destan": {
       "sell": 350,
