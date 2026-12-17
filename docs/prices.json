@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-17T18:04:34.074Z",
+  "generated_at": "2026-12-17T18:46:11.058Z",
   "server": "Oracle",
   "sites": [
     {
@@ -55,7 +55,7 @@
     },
     "Luna": {
       "sell": 1090,
-      "buy": 950
+      "buy": 920
     },
     "Oracle": {
       "sell": 1500,
@@ -74,8 +74,8 @@
       "buy": 330
     },
     "Oreads": {
-      "sell": 322,
-      "buy": 305
+      "sell": 329,
+      "buy": 312
     },
     "Minark": {
       "sell": 240,
