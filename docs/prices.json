@@ -1,11 +1,11 @@
 {
-  "generated_at": "2026-12-17T19:33:16.735Z",
+  "generated_at": "2026-12-17T20:07:52.452Z",
   "server": "Oracle",
   "sites": [
     {
       "site": "KnightPin",
       "satis": 1500,
-      "alis": 1350
+      "alis": 1300
     },
     {
       "site": "ByNoGame",
@@ -20,7 +20,7 @@
     {
       "site": "SonTeklif",
       "satis": 1437,
-      "alis": 1231,
+      "alis": 1180,
       "cur_orig": "USD",
       "usdtry": 51.310213
     },
@@ -59,7 +59,7 @@
     },
     "Oracle": {
       "sell": 1500,
-      "buy": 1350
+      "buy": 1300
     },
     "Zero": {
       "sell": 205,
