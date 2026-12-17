@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-17T23:16:57.937Z",
+  "generated_at": "2026-12-17T23:51:52.557Z",
   "server": "Oracle",
   "sites": [
     {
@@ -47,7 +47,7 @@
   "knightpin_all": {
     "Atlas": {
       "sell": 1300,
-      "buy": 1100
+      "buy": 1150
     },
     "Carnac": {
       "sell": 1600,
