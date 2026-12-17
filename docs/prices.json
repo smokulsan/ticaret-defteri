@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-17T10:08:43.437Z",
+  "generated_at": "2026-12-17T10:51:32.546Z",
   "server": "Oracle",
   "sites": [
     {
@@ -63,7 +63,7 @@
     },
     "Zero": {
       "sell": 205,
-      "buy": 190
+      "buy": 180
     },
     "Dryads": {
       "sell": 215,
