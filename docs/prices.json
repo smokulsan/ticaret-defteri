@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-17T04:04:18.555Z",
+  "generated_at": "2026-12-17T04:46:33.660Z",
   "server": "Oracle",
   "sites": [
     {
@@ -20,7 +20,7 @@
     {
       "site": "SonTeklif",
       "satis": 1437,
-      "alis": 1231,
+      "alis": 1283,
       "cur_orig": "USD",
       "usdtry": 51.310213
     },
