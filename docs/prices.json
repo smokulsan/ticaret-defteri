@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-17T00:02:22.237Z",
+  "generated_at": "2026-12-17T00:53:44.217Z",
   "server": "Oracle",
   "sites": [
     {
@@ -19,17 +19,17 @@
     },
     {
       "site": "SonTeklif",
-      "satis": 1436,
+      "satis": 1437,
       "alis": 1231,
       "cur_orig": "USD",
-      "usdtry": 51.273343
+      "usdtry": 51.310213
     },
     {
       "site": "BursaGB",
-      "satis": 1487,
-      "alis": 1025,
+      "satis": 1488,
+      "alis": 1026,
       "cur_orig": "USD",
-      "usdtry": 51.273343
+      "usdtry": 51.310213
     },
     {
       "site": "Item2Pin",
