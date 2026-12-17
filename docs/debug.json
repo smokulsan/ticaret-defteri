@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-17T07:26:35.904Z",
+  "generated_at": "2026-12-17T08:24:33.094Z",
   "server": "Oracle",
   "sites": [
     {
@@ -43,7 +43,7 @@
       "url": "https://www.gamesatis.com/knight-online-goldbar",
       "nav": 200,
       "hasServer": true,
-      "snippet": "Oracle GB (1 M) 3 Dakikada Teslimat 250,00 ₺ İNDİRİM KUPONU Her 5.000 TL'lik alışverişe 12,50 ₺ 14,50 ₺ Oracle GB (1 M) adet Bize Sat Satın Al Luna GB (1 M) 3 Dakikada Teslimat 250,00 ₺ İNDİRİM KUPONU",
+      "snippet": "Oracle GB (1 M) 3 Dakikada Teslimat 250,00 ₺ İNDİRİM KUPONU Her 5.000 TL'lik alışverişe 12,50 ₺ 14,00 ₺ Oracle GB (1 M) adet Bize Sat Satın Al Luna GB (1 M) 3 Dakikada Teslimat 250,00 ₺ İNDİRİM KUPONU",
       "found": null,
       "error": "okunamadı (parse)"
     },
@@ -52,10 +52,10 @@
       "url": "https://www.klasgame.com/knight-online/gb-goldbar-premium-cash/oracle-gb-1m",
       "nav": 200,
       "hasServer": true,
-      "snippet": "Oracle GB - 1M Oracle GB - 1M 1.000.000 Coins 4.7 · 1.930 değerlendirme 15,00 ₺ Siparişe Açık Onay sonrası teslim edilir Teslimat Bölgesi:Server 6 Moradon Sağ Banka (Nia) Camp 1 PLATFORM PC BÖLGE YAYI",
+      "snippet": "Oracle GB - 1M Oracle GB - 1M 1.000.000 Coins 4.7 · 1.930 değerlendirme 14,50 ₺ Siparişe Açık Onay sonrası teslim edilir Teslimat Bölgesi:Server 6 Moradon Sağ Banka (Nia) Camp 1 PLATFORM PC BÖLGE YAYI",
       "found": {
-        "sat": 1500,
-        "al": 1200
+        "sat": 1450,
+        "al": 1150
       },
       "error": null
     },
@@ -73,9 +73,9 @@
       "url": "https://www.sonteklif.com/knight-online-gb-c-2",
       "nav": 200,
       "hasServer": true,
-      "snippet": "ORACLE GOLD BAR 5.0 (86) 1 ADET: 1M TESLİMAT Server 6Folk Village Banka (Kronil) önü Fiyat istatistikleri BİZE SAT 0.23 USD SATIN AL 0.28 USD LUNA GOLD BAR 5.0 (94) 1 ADET: 1M TESLİMAT Server 6Folk Vi",
+      "snippet": "ORACLE GOLD BAR 5.0 (86) 1 ADET: 1M TESLİMAT Server 6Folk Village Banka (Kronil) önü Fiyat istatistikleri BİZE SAT 0.23 USD SATIN AL 0.27 USD LUNA GOLD BAR 5.0 (94) 1 ADET: 1M TESLİMAT Server 6Folk Vi",
       "found": {
-        "sat": 28,
+        "sat": 27,
         "al": 23
       },
       "error": null
@@ -85,9 +85,9 @@
       "url": "https://www.bursagb.com/knight-online-gb-c-4",
       "nav": 200,
       "hasServer": true,
-      "snippet": "ORACLE 1M Gold Bar 🧈 5.0 (1) * Teslimat Yeri: Server 6 Folk Village Banka (Kronil) Önü Fiyat istatistikleri BİZE SAT 0.20 USD SATIN AL 0.29 USD ATLAS 1M Gold Bar 🧈 5.0 (1) * Teslimat Yeri: Server 6 ",
+      "snippet": "ORACLE 1M Gold Bar 🧈 5.0 (1) * Teslimat Yeri: Server 6 Folk Village Banka (Kronil) Önü Fiyat istatistikleri BİZE SAT 0.20 USD SATIN AL 0.28 USD ATLAS 1M Gold Bar 🧈 5.0 (1) * Teslimat Yeri: Server 6 ",
       "found": {
-        "sat": 29,
+        "sat": 28,
         "al": 20
       },
       "error": null
