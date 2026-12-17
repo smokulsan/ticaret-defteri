@@ -1,11 +1,11 @@
 {
-  "generated_at": "2026-12-17T17:26:20.948Z",
+  "generated_at": "2026-12-17T18:04:34.074Z",
   "server": "Oracle",
   "sites": [
     {
       "site": "KnightPin",
-      "satis": 1450,
-      "alis": 1310
+      "satis": 1500,
+      "alis": 1350
     },
     {
       "site": "ByNoGame",
@@ -19,14 +19,14 @@
     },
     {
       "site": "SonTeklif",
-      "satis": 1488,
-      "alis": 1334,
+      "satis": 1437,
+      "alis": 1283,
       "cur_orig": "USD",
       "usdtry": 51.310213
     },
     {
       "site": "BursaGB",
-      "satis": 1539,
+      "satis": 1488,
       "alis": 1026,
       "cur_orig": "USD",
       "usdtry": 51.310213
@@ -46,8 +46,8 @@
   ],
   "knightpin_all": {
     "Atlas": {
-      "sell": 1250,
-      "buy": 1130
+      "sell": 1300,
+      "buy": 1150
     },
     "Carnac": {
       "sell": 1600,
@@ -58,8 +58,8 @@
       "buy": 950
     },
     "Oracle": {
-      "sell": 1450,
-      "buy": 1310
+      "sell": 1500,
+      "buy": 1350
     },
     "Zero": {
       "sell": 205,
@@ -70,16 +70,16 @@
       "buy": 195
     },
     "Destan": {
-      "sell": 350,
-      "buy": 315
+      "sell": 355,
+      "buy": 330
     },
     "Oreads": {
-      "sell": 320,
-      "buy": 304
+      "sell": 322,
+      "buy": 305
     },
     "Minark": {
       "sell": 240,
-      "buy": 225
+      "buy": 220
     }
   },
   "cash": {
