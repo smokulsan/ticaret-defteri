@@ -1,11 +1,11 @@
 {
-  "generated_at": "2026-12-17T21:27:10.229Z",
+  "generated_at": "2026-12-17T22:05:21.957Z",
   "server": "Oracle",
   "sites": [
     {
       "site": "KnightPin",
       "satis": 1500,
-      "alis": 1300
+      "alis": 1250
     },
     {
       "site": "ByNoGame",
@@ -39,7 +39,7 @@
     {
       "site": "Azoftek",
       "satis": 1437,
-      "alis": 1283,
+      "alis": 1231,
       "cur_orig": "USD",
       "usdtry": 51.310213
     }
@@ -47,7 +47,7 @@
   "knightpin_all": {
     "Atlas": {
       "sell": 1300,
-      "buy": 1150
+      "buy": 1100
     },
     "Carnac": {
       "sell": 1600,
@@ -55,11 +55,11 @@
     },
     "Luna": {
       "sell": 1090,
-      "buy": 920
+      "buy": 925
     },
     "Oracle": {
       "sell": 1500,
-      "buy": 1300
+      "buy": 1250
     },
     "Zero": {
       "sell": 205,
