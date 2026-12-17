@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-17T04:46:33.660Z",
+  "generated_at": "2026-12-17T05:33:14.701Z",
   "server": "Oracle",
   "sites": [
     {
@@ -35,6 +35,13 @@
       "site": "Item2Pin",
       "satis": 1500,
       "alis": 1150
+    },
+    {
+      "site": "Azoftek",
+      "satis": 1437,
+      "alis": 1231,
+      "cur_orig": "USD",
+      "usdtry": 51.310213
     }
   ],
   "knightpin_all": {

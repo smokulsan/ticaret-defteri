@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-17T04:46:33.660Z",
+  "generated_at": "2026-12-17T05:33:14.701Z",
   "server": "Oracle",
   "sites": [
     {
@@ -41,9 +41,9 @@
     {
       "site": "GameSatış",
       "url": "https://www.gamesatis.com/knight-online-goldbar",
-      "nav": 403,
-      "hasServer": false,
-      "snippet": "[BAŞ] www.gamesatis.com Güvenlik doğrulaması yapılıyor Bu web sitesi, kötü niyetli botlara karşı korunmak için bir güvenlik hizmeti kullanıyor. Web sitesi bir bot olmadığınızı doğrularken bu sayfa görüntüle",
+      "nav": 200,
+      "hasServer": true,
+      "snippet": "Oracle GB (1 M) 3 Dakikada Teslimat 250,00 ₺ İNDİRİM KUPONU Her 5.000 TL'lik alışverişe 12,80 ₺ 14,50 ₺ Oracle GB (1 M) adet Bize Sat Satın Al Luna GB (1 M) 3 Dakikada Teslimat 250,00 ₺ İNDİRİM KUPONU",
       "found": null,
       "error": "okunamadı (parse)"
     },
@@ -109,9 +109,12 @@
       "url": "https://www.azoftek.com/knight-online-gb-c-7",
       "nav": 200,
       "hasServer": true,
-      "snippet": "ORACLE 1M Gold Bar 5.0 (0) * Teslimat Yeri: Server 8 Folk Village Banka (Kronil) Önü Tedarik aşamasında LUNA 1M Gold Bar 5.0 (0) * Teslimat Yeri: Server 8 Folk Village Banka (Kronil) Önü Tedarik aşama",
-      "found": null,
-      "error": "okunamadı (parse)"
+      "snippet": "ORACLE 1M Gold Bar 5.0 (0) * Teslimat Yeri: Server 8 Folk Village Banka (Kronil) Önü BİZE SAT 0.24 USD SATIN AL 0.28 USD LUNA 1M Gold Bar 5.0 (0) * Teslimat Yeri: Server 8 Folk Village Banka (Kronil) ",
+      "found": {
+        "sat": 28,
+        "al": 24
+      },
+      "error": null
     }
   ]
 }
