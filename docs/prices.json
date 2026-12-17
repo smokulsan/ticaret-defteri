@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-17T01:46:41.583Z",
+  "generated_at": "2026-12-17T02:35:19.037Z",
   "server": "Oracle",
   "sites": [
     {
@@ -64,7 +64,7 @@
     },
     "Destan": {
       "sell": 355,
-      "buy": 330
+      "buy": 310
     },
     "Oreads": {
       "sell": 320,
