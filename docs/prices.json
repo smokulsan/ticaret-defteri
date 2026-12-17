@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-17T06:17:33.401Z",
+  "generated_at": "2026-12-17T07:26:35.904Z",
   "server": "Oracle",
   "sites": [
     {
@@ -38,7 +38,7 @@
     },
     {
       "site": "Azoftek",
-      "satis": 1437,
+      "satis": null,
       "alis": 1231,
       "cur_orig": "USD",
       "usdtry": 51.310213
