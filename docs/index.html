@@ -127,7 +127,7 @@ var DEF = {
   auth:{ id:'Musty1990', pw:'Musty1990' },
   market:{ server:'Oracle', ts:'2026-12-16T21:45:00+03:00', sites:[
     {site:'OyunEks',satis:1450,alis:1280},
-    {site:'KoPazar',satis:1400,alis:1280},
+    {site:'KoPazar',satis:1450,alis:1290},
     {site:'Kabasakal Online',satis:1400,alis:1250},
     {site:'GameSatış',satis:1400,alis:1250},
     {site:'ByNoGame',satis:1460,alis:1250},
@@ -367,12 +367,24 @@ function viewPanel(){
 }
 
 /* ============ İŞLEM (new trade) ============ */
-function viewIslem(){
+function islemOpts(filterQ){
+  var q=(filterQ||'').toLowerCase();
+  var list=S.cat.slice().sort(function(a,b){return (b.fav?1:0)-(a.fav?1:0);});
+  if(q) list=list.filter(function(c){return c.name.toLowerCase().indexOf(q)!==-1;});
   var opts='<option value="">— ürün seç (opsiyonel) —</option>';
-  S.cat.forEach(function(c){ opts+='<option value="'+c.id+'">'+c.name+' ('+c.cashCost+' Cash)</option>'; });
+  list.forEach(function(c){ opts+='<option value="'+c.id+'">'+(c.fav?'★ ':'')+c.name+' ('+c.cashCost+' Cash)</option>'; });
+  return opts;
+}
+function islemFilter(){
+  var q=(document.getElementById('i_search')||{}).value||'';
+  window._islemQ=q;
+  var sel=document.getElementById('i_item'); if(sel) sel.innerHTML=islemOpts(q);
+}
+function viewIslem(){
   var h='<div class="card"><h3>Yeni İşlem Kaydı</h3>';
+  h+='<div style="margin-bottom:8px"><input id="i_search" type="text" placeholder="🔍 Ürün ara..." style="width:100%;padding:8px 12px" oninput="islemFilter()" value="'+(window._islemQ||'')+'"></div>';
   h+='<div class="grid g4">';
-  h+='<div><label>Ürün</label><select id="i_item" onchange="islemPick()">'+opts+'</select></div>';
+  h+='<div><label>Ürün</label><select id="i_item" onchange="islemPick()">'+islemOpts(window._islemQ)+'</select></div>';
   h+='<div><label>Ürün adı</label><input id="i_name" placeholder="örn. Power Up Store"></div>';
   h+='<div><label>Alış maliyeti (Cash)</label><input id="i_cash" inputmode="numeric" placeholder="örn. 400" oninput="islemCalc()"></div>';
   h+='<div><label>Adet</label><input id="i_qty" inputmode="numeric" value="1" oninput="islemCalc()"></div>';
@@ -429,14 +441,26 @@ function islemSave(){
 function tradeDel(id){ if(!confirm('Bu işlem silinsin mi?'))return; S.log=S.log.filter(function(x){return x.id!==id;}); save(); flash('İşlem silindi'); render(); }
 
 /* ============ HESAP (how much to sell) ============ */
-function viewHesap(){
+function hesapOpts(filterQ){
+  var q=(filterQ||'').toLowerCase();
+  var list=S.cat.slice().sort(function(a,b){return (b.fav?1:0)-(a.fav?1:0);});
+  if(q) list=list.filter(function(c){return c.name.toLowerCase().indexOf(q)!==-1;});
   var opts='<option value="">— ürün seç —</option>';
-  S.cat.forEach(function(c){ opts+='<option value="'+c.id+'">'+c.name+' ('+c.cashCost+' Cash)</option>'; });
+  list.forEach(function(c){ opts+='<option value="'+c.id+'">'+(c.fav?'★ ':'')+c.name+' ('+c.cashCost+' Cash)</option>'; });
+  return opts;
+}
+function hesapFilter(){
+  var q=(document.getElementById('h_search')||{}).value||'';
+  window._hesapQ=q;
+  var sel=document.getElementById('h_item'); if(sel) sel.innerHTML=hesapOpts(q);
+}
+function viewHesap(){
   var h='<div class="grid g2">';
   // left: break-even
   h+='<div class="card"><h3>🎯 Kaça Satmalıyım?</h3>';
+  h+='<div style="margin-bottom:8px"><input id="h_search" type="text" placeholder="🔍 Ürün ara..." style="width:100%;padding:8px 12px" oninput="hesapFilter()" value="'+(window._hesapQ||'')+'"></div>';
   h+='<div class="grid g2">';
-  h+='<div><label>Ürün</label><select id="h_item" onchange="hesapPick()">'+opts+'</select></div>';
+  h+='<div><label>Ürün</label><select id="h_item" onchange="hesapPick()">'+hesapOpts(window._hesapQ)+'</select></div>';
   h+='<div><label>Alış maliyeti (Cash)</label><input id="h_cash" inputmode="numeric" placeholder="400" oninput="hesapCalc()"></div>';
   h+='</div>';
   h+='<div id="h_be" style="margin-top:12px"></div>';
