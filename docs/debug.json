@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-17T05:33:14.701Z",
+  "generated_at": "2026-12-17T06:17:33.401Z",
   "server": "Oracle",
   "sites": [
     {
@@ -43,7 +43,7 @@
       "url": "https://www.gamesatis.com/knight-online-goldbar",
       "nav": 200,
       "hasServer": true,
-      "snippet": "Oracle GB (1 M) 3 Dakikada Teslimat 250,00 ₺ İNDİRİM KUPONU Her 5.000 TL'lik alışverişe 12,80 ₺ 14,50 ₺ Oracle GB (1 M) adet Bize Sat Satın Al Luna GB (1 M) 3 Dakikada Teslimat 250,00 ₺ İNDİRİM KUPONU",
+      "snippet": "Oracle GB (1 M) 3 Dakikada Teslimat 250,00 ₺ İNDİRİM KUPONU Her 5.000 TL'lik alışverişe 12,50 ₺ 14,50 ₺ Oracle GB (1 M) adet Bize Sat Satın Al Luna GB (1 M) 3 Dakikada Teslimat 250,00 ₺ İNDİRİM KUPONU",
       "found": null,
       "error": "okunamadı (parse)"
     },
@@ -73,10 +73,10 @@
       "url": "https://www.sonteklif.com/knight-online-gb-c-2",
       "nav": 200,
       "hasServer": true,
-      "snippet": "ORACLE GOLD BAR 5.0 (86) 1 ADET: 1M TESLİMAT Server 6Folk Village Banka (Kronil) önü Fiyat istatistikleri BİZE SAT 0.25 USD SATIN AL 0.28 USD LUNA GOLD BAR 5.0 (94) 1 ADET: 1M TESLİMAT Server 6Folk Vi",
+      "snippet": "ORACLE GOLD BAR 5.0 (86) 1 ADET: 1M TESLİMAT Server 6Folk Village Banka (Kronil) önü Fiyat istatistikleri BİZE SAT 0.23 USD SATIN AL 0.28 USD LUNA GOLD BAR 5.0 (94) 1 ADET: 1M TESLİMAT Server 6Folk Vi",
       "found": {
         "sat": 28,
-        "al": 25
+        "al": 23
       },
       "error": null
     },
