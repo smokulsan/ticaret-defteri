@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-17T12:59:50.332Z",
+  "generated_at": "2026-12-17T13:53:16.994Z",
   "server": "Oracle",
   "sites": [
     {
@@ -9,18 +9,18 @@
     },
     {
       "site": "ByNoGame",
-      "satis": 1420,
+      "satis": 1450,
       "alis": null
     },
     {
       "site": "KlasGame",
-      "satis": 1450,
+      "satis": 1400,
       "alis": 1150
     },
     {
       "site": "SonTeklif",
       "satis": 1385,
-      "alis": 1180,
+      "alis": 1231,
       "cur_orig": "USD",
       "usdtry": 51.310213
     },
@@ -38,7 +38,7 @@
     },
     {
       "site": "Azoftek",
-      "satis": null,
+      "satis": 1437,
       "alis": 1231,
       "cur_orig": "USD",
       "usdtry": 51.310213
@@ -71,7 +71,7 @@
     },
     "Destan": {
       "sell": 350,
-      "buy": 310
+      "buy": 315
     },
     "Oreads": {
       "sell": 320,
