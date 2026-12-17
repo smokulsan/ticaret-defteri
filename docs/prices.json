@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-17T10:51:32.546Z",
+  "generated_at": "2026-12-17T11:27:03.926Z",
   "server": "Oracle",
   "sites": [
     {
@@ -39,19 +39,19 @@
     {
       "site": "Azoftek",
       "satis": null,
-      "alis": 1283,
+      "alis": 1231,
       "cur_orig": "USD",
       "usdtry": 51.310213
     }
   ],
   "knightpin_all": {
     "Atlas": {
-      "sell": 1275,
+      "sell": 1250,
       "buy": 1100
     },
     "Carnac": {
-      "sell": 1650,
-      "buy": 1450
+      "sell": 1600,
+      "buy": 1475
     },
     "Luna": {
       "sell": 1100,
