@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-18T11:38:58.096Z",
+  "generated_at": "2026-12-18T12:18:44.651Z",
   "server": "Oracle",
   "sites": [
     {
@@ -20,7 +20,7 @@
     {
       "site": "SonTeklif",
       "satis": 1387,
-      "alis": 1182,
+      "alis": 1233,
       "cur_orig": "USD",
       "usdtry": 51.387427
     },
@@ -70,12 +70,12 @@
       "buy": 195
     },
     "Destan": {
-      "sell": 355,
-      "buy": 330
+      "sell": 350,
+      "buy": 315
     },
     "Oreads": {
       "sell": 329,
-      "buy": 312
+      "buy": 299
     },
     "Minark": {
       "sell": 240,
