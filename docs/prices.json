@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-17T23:51:52.557Z",
+  "generated_at": "2026-12-18T00:22:18.922Z",
   "server": "Oracle",
   "sites": [
     {
@@ -19,17 +19,17 @@
     },
     {
       "site": "SonTeklif",
-      "satis": 1437,
-      "alis": 1231,
+      "satis": 1387,
+      "alis": 1182,
       "cur_orig": "USD",
-      "usdtry": 51.310213
+      "usdtry": 51.387427
     },
     {
       "site": "BursaGB",
-      "satis": 1488,
-      "alis": 1026,
+      "satis": 1439,
+      "alis": 1028,
       "cur_orig": "USD",
-      "usdtry": 51.310213
+      "usdtry": 51.387427
     },
     {
       "site": "Item2Pin",
@@ -38,10 +38,10 @@
     },
     {
       "site": "Azoftek",
-      "satis": 1437,
-      "alis": 1231,
+      "satis": 1490,
+      "alis": 1028,
       "cur_orig": "USD",
-      "usdtry": 51.310213
+      "usdtry": 51.387427
     }
   ],
   "knightpin_all": {
