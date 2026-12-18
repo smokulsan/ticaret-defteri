@@ -172,23 +172,32 @@ function githubSync(){
   _ghTimer=setTimeout(_ghPush, 3000);
 }
 function _ghPush(retry){
-  var token=_ghGetToken(); if(!token){ return; }
+  var token=_ghGetToken(); if(!token){ flash('Token yok!'); return; }
   var api='https://api.github.com/repos/'+GH_OWNER+'/'+GH_REPO+'/contents/'+GH_PATH;
   var content=btoa(unescape(encodeURIComponent(JSON.stringify(S,null,2))));
-  var hdr={'Authorization':'Bearer '+token,'Accept':'application/vnd.github.v3+json'};
+  var hdr={'Authorization':'Bearer '+token,'Accept':'application/vnd.github.v3+json','Content-Type':'application/json'};
+  flash('GitHub\'a gönderiliyor...');
   fetch(api+'?ref='+GH_BRANCH,{headers:hdr})
-  .then(function(r){ return r.ok?r.json():Promise.resolve(null); })
-  .then(function(info){
-    var body={message:'auto-sync '+new Date().toISOString(),content:content,branch:GH_BRANCH};
-    if(info&&info.sha) body.sha=info.sha;
-    return fetch(api,{method:'PUT',headers:Object.assign({},hdr,{'Content-Type':'application/json'}),body:JSON.stringify(body)});
-  })
   .then(function(r){
-    if(r.status===409 && !retry){ return _ghPush(true); }
-    if(!r.ok) throw new Error('Push hata: '+r.status);
+    if(!r.ok) throw new Error('SHA alma hata: '+r.status);
     return r.json();
   })
-  .then(function(){ ghStatus(true); flash('GitHub\'a kaydedildi ✅'); })
+  .then(function(info){
+    var body={message:'sync '+new Date().toISOString(),content:content,branch:GH_BRANCH};
+    if(info && info.sha) body.sha=info.sha;
+    return fetch(api,{method:'PUT',headers:hdr,body:JSON.stringify(body)});
+  })
+  .then(function(r){
+    if(!r.ok){
+      return r.text().then(function(t){
+        if(r.status===409 && !retry){
+          flash('Tekrar deneniyor...'); setTimeout(function(){_ghPush(true);},1000); return;
+        }
+        throw new Error(r.status+': '+t.substring(0,100));
+      });
+    }
+    return r.json().then(function(){ ghStatus(true); flash('GitHub\'a kaydedildi ✅'); });
+  })
   .catch(function(e){ ghStatus(false); flash('GitHub push hatası: '+e.message); });
 }
 function ghStatus(ok){
