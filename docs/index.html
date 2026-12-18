@@ -157,16 +157,63 @@ if(S.rates.gbSell===undefined){
 }
 function save(){
   localStorage.setItem('koPazar_v1', JSON.stringify(S));
-  githubSync();
+  cloudPush();   // artifact içi: Claude bulut db
+  githubSync();  // standalone: GitHub Pages
 }
 
-/* ============ GITHUB SYNC (token-based auto push) ============ */
+/* ============ BULUT (Claude db) — artifact içinde otomatik senkron ============ */
+var _cloudDb=null, _cloudReady=false, _cloudTimer=null, _cloudLastTs=0;
+var CLOUD_DOC='state/main';
+function _isArtifact(){ return !!(window.claude && window.claude.use); }
+function cloudStatus(txt,ok){
+  var el=document.getElementById('cloud_status');
+  if(el){ el.textContent=txt; el.style.color=(ok===false)?'#e74c3c':(ok?'var(--acc)':'#f0a020'); }
+}
+function cloudInit(){
+  if(!_isArtifact()){ cloudStatus('Bu ortamda bulut yok (GitHub kullan)',false); return; }
+  cloudStatus('Buluta bağlanılıyor...');
+  var done=false;
+  var t=setTimeout(function(){ if(!done){ cloudStatus('Bulut yanıt vermedi',false); } }, 10000);
+  window.claude.use('db').then(function(db){
+    done=true; clearTimeout(t);
+    if(!db){ cloudStatus('Bulut kullanılamıyor (oturum?)',false); return; }
+    _cloudDb=db; _cloudReady=true; cloudStatus('✅ Bulut aktif',true);
+    db.doc(CLOUD_DOC).onSnapshot(function(snap){
+      if(!snap || !snap.exists) return;
+      var d=snap.data(); if(!d || !d.state) return;
+      var ts=d.ts||0, localTs=(S&&S._ts)||0;
+      if(ts>_cloudLastTs && ts>localTs){
+        try{
+          var remote=JSON.parse(d.state);
+          S=remote;
+          for(var k in DEF){ if(S[k]===undefined) S[k]=JSON.parse(JSON.stringify(DEF[k])); }
+          localStorage.setItem('koPazar_v1',JSON.stringify(S));
+          _cloudLastTs=ts; flash('Buluttan güncellendi ☁️'); render();
+        }catch(e){}
+      } else { _cloudLastTs=Math.max(_cloudLastTs,ts); }
+    }, function(err){ cloudStatus('Bulut okuma hatası',false); });
+  }).catch(function(){ done=true; clearTimeout(t); cloudStatus('Bulut bağlantı hatası',false); });
+}
+function cloudPush(now){
+  if(!_cloudReady || !_cloudDb) return;
+  if(_cloudTimer) clearTimeout(_cloudTimer);
+  var go=function(){
+    var ts=Date.now(); S._ts=ts; _cloudLastTs=ts;
+    _cloudDb.doc(CLOUD_DOC).set({ts:ts, state:JSON.stringify(S)})
+      .then(function(){ cloudStatus('✅ Bulut kayıtlı',true); })
+      .catch(function(e){ cloudStatus('Bulut kayıt hatası',false); flash('Bulut hata: '+e.message); });
+  };
+  if(now){ go(); } else { _cloudTimer=setTimeout(go, 1500); }
+}
+
+/* ============ GITHUB SYNC (token-based) — sadece GitHub Pages / standalone ============ */
 var GH_OWNER='smokulsan', GH_REPO='ticaret-defteri', GH_PATH='docs/data.json', GH_BRANCH='main';
 var GH_RAW='https://raw.githubusercontent.com/'+GH_OWNER+'/'+GH_REPO+'/'+GH_BRANCH+'/'+GH_PATH;
 var _ghTimer=null;
 function _ghGetToken(){ return localStorage.getItem('gh_token')||''; }
 function _ghSetToken(t){ localStorage.setItem('gh_token',t); }
 function githubSync(){
+  if(_isArtifact()) return;   // artifact içinde db kullanılır, GitHub değil
   if(!_ghGetToken()) return;
   if(_ghTimer) clearTimeout(_ghTimer);
   _ghTimer=setTimeout(_ghPush, 3000);
@@ -1394,10 +1441,24 @@ function viewKur(){
   h+='<div class="hint">Varsayılan: Musty1990 / Musty1990. Bu giriş basit bir kilittir — dosya senin bilgisayarında çalıştığı için tam güvenlik sağlamaz, sadece gözden uzak tutar.</div>';
   h+='</div>';
   // data mgmt
-  /* GitHub Sync — token-based auto push */
+  var inArt=_isArtifact();
+  /* BULUT (Claude db) — artifact içinde otomatik */
+  h+='<div class="card" style="border-color:#1e3a2e;background:#0e1f17">';
+  h+='<h3>☁️ Otomatik Bulut Kayıt (Claude)</h3>';
+  h+='<div class="hint" style="margin-bottom:12px">Bu uygulamayı Claude\'da açtığında verilerin otomatik olarak buluta kaydolur. Token gerekmez. Başka cihazda Claude\'dan açınca aynı veriler gelir.</div>';
+  h+='<div style="display:flex;align-items:center;gap:12px;margin-bottom:10px"><span id="cloud_status" style="font-weight:700;font-size:15px;color:#f0a020">'+(inArt?'Buluta bağlanılıyor...':'Bu ortamda bulut yok')+'</span></div>';
+  if(inArt){
+    h+='<div class="row" style="margin-top:6px">';
+    h+='<button class="btn" onclick="cloudPush(true)">📤 Şimdi Buluta Kaydet</button>';
+    h+='</div>';
+  } else {
+    h+='<div class="hint">⚠️ Şu an Claude dışında (GitHub Pages / tarayıcı) açıksın. Burada aşağıdaki GitHub senkronizasyonu çalışır.</div>';
+  }
+  h+='</div>';
+  /* GitHub Sync — sadece standalone / GitHub Pages */
   h+='<div class="card" style="border-color:#1e3040;background:#0e171f">';
-  h+='<h3>☁️ GitHub Senkronizasyon</h3>';
-  h+='<div class="hint" style="margin-bottom:12px">Token girildiğinde her işlem otomatik GitHub\'a kaydedilir.</div>';
+  h+='<h3>🐙 GitHub Senkronizasyon'+(inArt?' (standalone için)':'')+'</h3>';
+  h+='<div class="hint" style="margin-bottom:12px">'+(inArt?'Claude dışında (GitHub Pages) açtığında kullanılır. Claude\'da zaten bulut çalışıyor.':'Token girildiğinde her işlem otomatik GitHub\'a kaydedilir.')+'</div>';
   h+='<div style="display:flex;align-items:center;gap:12px;margin-bottom:10px"><span id="gh_status" style="font-weight:700;font-size:15px">'+(_ghGetToken()?'✅ Token var':'⚠️ Token yok')+'</span></div>';
   h+='<div><label>GitHub Token</label><input id="gh_tok" type="password" value="'+(_ghGetToken()||'')+'" placeholder="github_pat_..." style="width:100%;font-size:13px"></div>';
   h+='<div class="row" style="margin-top:10px">';
@@ -1405,7 +1466,6 @@ function viewKur(){
   h+='<button class="btn sec" onclick="ghPull()">📥 GitHub\'dan Çek</button>';
   h+='<button class="btn sec" onclick="_ghPush()">📤 GitHub\'a Gönder</button>';
   h+='</div>';
-  h+='<div class="hint" style="margin-top:8px">Token girilince her kayıt 3sn sonra otomatik GitHub\'a yüklenir.<br>📥 Başka cihazda açtıysan "GitHub\'dan Çek" ile son veriyi al.</div>';
   h+='</div>';
 
   h+='<div class="card"><h3>Veri</h3><div class="row">';
@@ -1468,8 +1528,11 @@ function startApp(){
   document.getElementById('app').style.display='';
   nav(); render();
   if(S.autofetch){ priceSync(true); setInterval(function(){ priceSync(true); }, 600000); }
-  /* Açılışta GitHub'dan veri çek (token varsa) */
-  setTimeout(function(){ if(_ghGetToken()) ghPull(); }, 1500);
+  /* Açılışta senkron: artifact içinde bulut, standalone'da GitHub */
+  setTimeout(function(){
+    if(_isArtifact()){ cloudInit(); }
+    else if(_ghGetToken()){ ghPull(); }
+  }, 1000);
 }
 function doLogin(){
   var id=(document.getElementById('lg_id').value||'').trim();
