@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-18T14:09:59.452Z",
+  "generated_at": "2026-12-18T14:55:40.126Z",
   "server": "Oracle",
   "sites": [
     {
@@ -30,13 +30,13 @@
       "url": "https://www.bynogame.com/tr/oyunlar/knight-online/gold-bar/oracle",
       "nav": 200,
       "hasServer": true,
-      "snippet": "Oracle (1M) Gold Bar GB Teslimat Yeri: Oracle 8 Camp 1 Folk Village | En az 1 M | TRADE AÇTIKTAN SONRA İŞLEM BAŞLATINIZ. 14,2 TL - + 14.20 TL X 1 14.20 TL Oyunda alacağın 1,000,000 noah Şimdi Al Sepet",
+      "snippet": "Oracle (1M) Gold Bar GB Teslimat Yeri: Oracle 8 Camp 1 Folk Village | En az 1 M | TRADE AÇTIKTAN SONRA İŞLEM BAŞLATINIZ. 14,3 TL - + 14.30 TL X 1 14.30 TL Oyunda alacağın 1,000,000 noah Şimdi Al Sepet",
       "found": {
-        "sat": 1420,
+        "sat": 1430,
         "al": null
       },
       "error": null,
-      "ld": 14.2
+      "ld": 14.3
     },
     {
       "site": "GameSatış",
@@ -73,10 +73,10 @@
       "url": "https://www.sonteklif.com/knight-online-gb-c-2",
       "nav": 200,
       "hasServer": true,
-      "snippet": "ORACLE GOLD BAR 5.0 (86) * Teslimat: Server 8 Folk Village Banka (Kronil) önü, Miktar: 1M 1 ADET:1M TESLİMATServer 8Folk Village Banka (Kronil) önü Fiyat istatistikleri BİZE SAT 0.24 USD SATIN AL 0.28",
+      "snippet": "ORACLE GOLD BAR 5.0 (86) 1 ADET: 1M TESLİMAT Server 8Folk Village Banka (Kronil) önü Fiyat istatistikleri BİZE SAT 0.25 USD SATIN AL 0.28 USD LUNA GOLD BAR 5.0 (94) 1 ADET: 1M TESLİMAT Server 8Folk Vi",
       "found": {
         "sat": 28,
-        "al": 24
+        "al": 25
       },
       "error": null
     },
