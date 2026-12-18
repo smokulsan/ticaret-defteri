@@ -6,7 +6,7 @@
     "valueBasis": "buy",
     "cashPaket": 400,
     "cashTL": 237.5,
-    "updated": "2026-12-19T00:05:57+03:00"
+    "updated": "2026-12-19T00:07:25+03:00"
   },
   "tax": 3,
   "cat": [],
@@ -15,7 +15,7 @@
   "stok": [],
   "sureler": [],
   "bakiye": {
-    "tl": 856.45,
+    "tl": 0,
     "cash": 0,
     "coin": 0
   },
