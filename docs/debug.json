@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-18T18:47:24.911Z",
+  "generated_at": "2026-12-18T19:34:43.394Z",
   "server": "Oracle",
   "sites": [
     {
@@ -30,20 +30,20 @@
       "url": "https://www.bynogame.com/tr/oyunlar/knight-online/gold-bar/oracle",
       "nav": 200,
       "hasServer": true,
-      "snippet": "Oracle (1M) Gold Bar GB Teslimat Yeri: Oracle 8 Camp 1 Folk Village | En az 1 M | TRADE AÇTIKTAN SONRA İŞLEM BAŞLATINIZ. 14,7 TL - + 14.70 TL X 1 14.70 TL Oyunda alacağın 1,000,000 noah Şimdi Al Sepet",
+      "snippet": "Oracle (1M) Gold Bar GB Teslimat Yeri: Oracle 8 Camp 1 Folk Village | En az 1 M | TRADE AÇTIKTAN SONRA İŞLEM BAŞLATINIZ. 14,8 TL - + 14.80 TL X 1 14.80 TL Oyunda alacağın 1,000,000 noah Şimdi Al Sepet",
       "found": {
-        "sat": 1470,
+        "sat": 1480,
         "al": null
       },
       "error": null,
-      "ld": 14.7
+      "ld": 14.8
     },
     {
       "site": "GameSatış",
       "url": "https://www.gamesatis.com/knight-online-goldbar",
-      "nav": 200,
-      "hasServer": true,
-      "snippet": "Oracle GB (1 M) 3 Dakikada Teslimat 250,00 ₺ İNDİRİM KUPONU Her 5.000 TL'lik alışverişe 12,50 ₺ 14,00 ₺ Oracle GB (1 M) adet Bize Sat Satın Al Luna GB (1 M) 3 Dakikada Teslimat 250,00 ₺ İNDİRİM KUPONU",
+      "nav": 403,
+      "hasServer": false,
+      "snippet": "[BAŞ] www.gamesatis.com Güvenlik doğrulaması yapılıyor Bu web sitesi, kötü niyetli botlara karşı korunmak için bir güvenlik hizmeti kullanıyor. Web sitesi bir bot olmadığınızı doğrularken bu sayfa görüntüle",
       "found": null,
       "error": "okunamadı (parse)"
     },
@@ -52,9 +52,9 @@
       "url": "https://www.klasgame.com/knight-online/gb-goldbar-premium-cash/oracle-gb-1m",
       "nav": 200,
       "hasServer": true,
-      "snippet": "Oracle GB - 1M Oracle GB - 1M 1.000.000 Coins 4.7 · 1.930 değerlendirme 14,50 ₺ Siparişe Açık Onay sonrası teslim edilir Teslimat Bölgesi:Server 6 Moradon Sağ Banka (Nia) Camp 1 PLATFORM PC BÖLGE YAYI",
+      "snippet": "Oracle GB - 1M Oracle GB - 1M 1.000.000 Coins 4.7 · 1.930 değerlendirme 14,00 ₺ Siparişe Açık Onay sonrası teslim edilir Teslimat Bölgesi:Server 6 Moradon Sağ Banka (Nia) Camp 1 PLATFORM PC BÖLGE YAYI",
       "found": {
-        "sat": 1450,
+        "sat": 1400,
         "al": 1250
       },
       "error": null
@@ -73,10 +73,10 @@
       "url": "https://www.sonteklif.com/knight-online-gb-c-2",
       "nav": 200,
       "hasServer": true,
-      "snippet": "ORACLE GOLD BAR 5.0 (86) 1 ADET: 1M TESLİMAT Server 8Folk Village Banka (Kronil) önü Fiyat istatistikleri BİZE SAT 0.25 USD SATIN AL 0.27 USD LUNA GOLD BAR 5.0 (94) 1 ADET: 1M TESLİMAT Server 8Folk Vi",
+      "snippet": "ORACLE GOLD BAR 5.0 (86) 1 ADET: 1M TESLİMAT Server 8Folk Village Banka (Kronil) önü Fiyat istatistikleri BİZE SAT 0.23 USD SATIN AL 0.28 USD LUNA GOLD BAR 5.0 (94) 1 ADET: 1M TESLİMAT Server 8Folk Vi",
       "found": {
-        "sat": 27,
-        "al": 25
+        "sat": 28,
+        "al": 23
       },
       "error": null
     },
@@ -85,9 +85,9 @@
       "url": "https://www.bursagb.com/knight-online-gb-c-4",
       "nav": 200,
       "hasServer": true,
-      "snippet": "ORACLE 1M Gold Bar 🧈 5.0 (1) * Teslimat Yeri: Server 8 Folk Village Banka (Kronil) Önü Fiyat istatistikleri BİZE SAT 0.20 USD SATIN AL 0.28 USD ATLAS 1M Gold Bar 🧈 5.0 (1) * Teslimat: Server 8 Folk ",
+      "snippet": "ORACLE 1M Gold Bar 🧈 5.0 (1) * Teslimat Yeri: Server 8 Folk Village Banka (Kronil) Önü Fiyat istatistikleri BİZE SAT 0.20 USD SATIN AL 0.29 USD ATLAS 1M Gold Bar 🧈 5.0 (1) * Teslimat: Server 8 Folk ",
       "found": {
-        "sat": 28,
+        "sat": 29,
         "al": 20
       },
       "error": null

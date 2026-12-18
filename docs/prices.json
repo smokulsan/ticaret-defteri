@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-18T18:47:24.911Z",
+  "generated_at": "2026-12-18T19:34:43.394Z",
   "server": "Oracle",
   "sites": [
     {
@@ -9,24 +9,24 @@
     },
     {
       "site": "ByNoGame",
-      "satis": 1470,
+      "satis": 1480,
       "alis": null
     },
     {
       "site": "KlasGame",
-      "satis": 1450,
+      "satis": 1400,
       "alis": 1250
     },
     {
       "site": "SonTeklif",
-      "satis": 1387,
-      "alis": 1285,
+      "satis": 1439,
+      "alis": 1182,
       "cur_orig": "USD",
       "usdtry": 51.387427
     },
     {
       "site": "BursaGB",
-      "satis": 1439,
+      "satis": 1490,
       "alis": 1028,
       "cur_orig": "USD",
       "usdtry": 51.387427
