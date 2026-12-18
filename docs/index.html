@@ -982,7 +982,7 @@ function bakiyeSave(){
   save(); flash('Başlangıç bakiyeleri kaydedildi'); render();
 }
 
-/* ============ STOK (envanter takibi) ============ */
+/* ============ STOK (envanter — sadece görüntüleme, giriş/çıkış Kasa'dan yapılır) ============ */
 function viewStok(){
   if(!S.stok) S.stok=[];
   var d=R();
@@ -993,20 +993,11 @@ function viewStok(){
   h+='<div class="stat"><div class="lbl">💎 Stok Değeri (Cash)</div><div class="val" style="color:var(--acc)">'+fmtNum(topCash,0)+' Cash</div></div>';
   h+='<div class="stat"><div class="lbl">💵 Stok Değeri (TL)</div><div class="val gld">'+fmtTL(topTL)+'</div></div>';
   h+='</div>';
-  /* Manuel stok ekleme */
-  var itemOpts='<option value="">— Ürün seç —</option>';
-  S.cat.slice().sort(function(a,b){return (b.fav?1:0)-(a.fav?1:0);}).forEach(function(c){ itemOpts+='<option value="'+c.id+'">'+(c.fav?'★ ':'')+c.name+' ('+c.cashCost+' KC)</option>'; });
-  h+='<div class="card"><h3>Stok Ekle</h3><div class="grid g4">';
-  h+='<div><label>Ürün</label><select id="st_item">'+itemOpts+'</select></div>';
-  h+='<div><label>Adet</label><input id="st_qty" inputmode="numeric" value="1"></div>';
-  h+='<div><label>Açıklama (ops.)</label><input id="st_note" placeholder="nereden alındı"></div>';
-  h+='<div style="align-self:end"><button class="btn" onclick="stokAdd()">+ Stoka Ekle</button></div>';
-  h+='</div></div>';
   /* Stok tablosu */
   h+='<div class="card"><h3>Envanter</h3>';
-  if(!S.stok.length){ h+='<div class="empty">Stokta ürün yok. Kasadan <b>PUS Alım</b> yaparak veya yukarıdan manuel ekleyerek stoka ürün gir.</div>'; }
+  if(!S.stok.length){ h+='<div class="empty">Stokta ürün yok.<br>Kasa sekmesinden <b>🛒 PUS Alım</b> veya <b>🪙 Oyun İçi Alım</b> yaparak stoka ürün gir.</div>'; }
   else{
-    h+='<table><thead><tr><th>Ürün</th><th>Adet</th><th>Birim Cash</th><th>Toplam Cash</th><th>Toplam TL</th><th>Başabaş (coin)</th><th></th></tr></thead><tbody>';
+    h+='<table><thead><tr><th>Ürün</th><th>Adet</th><th>Birim Cash</th><th>Toplam Cash</th><th>Toplam TL</th><th>Başabaş (coin)</th><th>İşlem</th></tr></thead><tbody>';
     S.stok.forEach(function(s){
       var totalCash=s.cashCost*s.qty;
       var totalTL=totalCash*d.cashTLunit;
@@ -1017,26 +1008,51 @@ function viewStok(){
          '<td style="color:var(--acc)">'+fmtNum(totalCash,0)+' Cash</td>'+
          '<td>'+fmtTL(totalTL)+'</td>'+
          '<td class="coin mini">'+(be?fmtCoin(be)+' ('+fmtNum(be/COIN_PER_GB,2)+' GB)':'—')+'</td>'+
-         '<td><button class="btn sm danger" onclick="stokDel(\''+s.id+'\')">Sil</button></td></tr>';
+         '<td><button class="btn sm" onclick="stokSatFormAc(\''+s.itemId+'\',\''+s.name.replace(/'/g,"\\'")+'\')">🏪 Sat</button></td></tr>';
     });
     h+='</tbody></table>';
   }
   h+='</div>';
-  h+='<div class="hint">💡 <b>Kasadan PUS Alım</b> yaptığında ürün otomatik stoka eklenir. <b>PUS Sat (coin)</b> yaptığında stoktan düşer.</div>';
+  /* Hızlı satış formu (gizli, butonla açılır) */
+  h+='<div id="stok_sat_form" style="display:none" class="card"><h3 id="stok_sat_title">🏪 Ürün Sat</h3>';
+  h+='<div class="grid g3">';
+  h+='<div><label>Adet</label><input id="ss_qty" inputmode="numeric" value="1"></div>';
+  h+='<div><label>Birim satış fiyatı (coin)</label><input id="ss_coin" inputmode="numeric" placeholder="414.156.967"></div>';
+  h+='<div style="align-self:end"><button class="btn" onclick="stokSatYap()">💰 Sat & Coin Al</button></div>';
+  h+='</div>';
+  h+='<input type="hidden" id="ss_itemId">';
+  h+='<div id="ss_preview" style="margin-top:8px"></div>';
+  h+='</div>';
+  h+='<div class="card" style="border-color:#1e4030;background:#0e1a14;padding:12px 14px"><div class="mini" style="color:var(--em)">💡 Stok girişi → <b>Kasa</b> sekmesinden <b>🛒 PUS Alım</b> (Cash ile) veya <b>🪙 Oyun İçi Alım</b> (Coin ile) yap. Cash/Coin otomatik düşer.<br>Stok çıkışı → Tablodaki <b>🏪 Sat</b> butonuna bas veya Kasa\'dan <b>🏪 Ürün Sat</b> yap. Coin otomatik girer.</div></div>';
   return h;
 }
-function stokAdd(){
-  var itemId=(document.getElementById('st_item')||{}).value||'';
-  var item=S.cat.find(function(c){return c.id===itemId;});
-  if(!item){flash('Ürün seç');return;}
-  var qty=parseInt((document.getElementById('st_qty')||{}).value)||1;
-  if(!S.stok) S.stok=[];
-  var existing=S.stok.find(function(s){return s.itemId===itemId;});
-  if(existing){ existing.qty+=qty; }
-  else{ S.stok.push({id:uid(),itemId:itemId,name:item.name,qty:qty,cashCost:item.cashCost,ts:Date.now()}); }
-  save(); flash(item.name+' x'+qty+' stoka eklendi'); render();
+function stokSatFormAc(itemId,itemName){
+  document.getElementById('stok_sat_form').style.display='';
+  document.getElementById('stok_sat_title').textContent='🏪 '+itemName+' Sat';
+  document.getElementById('ss_itemId').value=itemId;
+  document.getElementById('ss_qty').value='1';
+  document.getElementById('ss_coin').value='';
+  document.getElementById('ss_preview').innerHTML='';
 }
-function stokDel(id){ if(!confirm('Stoktan silinsin mi?'))return; S.stok=S.stok.filter(function(x){return x.id!==id;}); save(); render(); }
+function stokSatYap(){
+  var itemId=document.getElementById('ss_itemId').value;
+  var item=S.cat.find(function(c){return c.id===itemId;});
+  if(!item){flash('Ürün bulunamadı');return;}
+  var qty=parseInt(document.getElementById('ss_qty').value)||1;
+  var coin=parseCoin(document.getElementById('ss_coin').value);
+  if(!coin){flash('Birim satış fiyatını (coin) gir');return;}
+  /* Stokta yeterli mi? */
+  var stokItem=(S.stok||[]).find(function(s){return s.itemId===itemId;});
+  if(!stokItem || stokItem.qty<qty){flash('Stokta yeterli ürün yok (mevcut: '+(stokItem?stokItem.qty:0)+')');return;}
+  var grossCoin=coin*qty;
+  var netCoin=Math.round(grossCoin*(1-S.tax/100));
+  /* Stoktan düş */
+  stokItem.qty-=qty;
+  if(stokItem.qty<=0) S.stok=S.stok.filter(function(s){return s.id!==stokItem.id;});
+  /* Kasaya coin giriş kaydı */
+  S.kasa.push({id:uid(),ts:Date.now(),type:'pus_satis',dtl:0,dcash:0,dcoin:+netCoin,note:item.name+' x'+qty+' satıldı → +'+fmtCoin(netCoin)+' coin (-%'+S.tax+' vergi)',itemName:item.name,qty:qty});
+  save(); flash(item.name+' x'+qty+' satıldı → +'+fmtCoin(netCoin)+' coin kasaya girdi'); render();
+}
 
 /* ============ SÜRELER (premium/item duration tracking) ============ */
 function viewSureler(){
