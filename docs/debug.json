@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-18T06:51:13.253Z",
+  "generated_at": "2026-12-18T07:53:02.448Z",
   "server": "Oracle",
   "sites": [
     {
@@ -30,20 +30,20 @@
       "url": "https://www.bynogame.com/tr/oyunlar/knight-online/gold-bar/oracle",
       "nav": 200,
       "hasServer": true,
-      "snippet": "Oracle (1M) Gold Bar GB Teslimat Yeri: Oracle 8 Camp 1 Folk Village | En az 1 M | TRADE AÇTIKTAN SONRA İŞLEM BAŞLATINIZ. 14,2 TL - + 14.20 TL X 1 14.20 TL Oyunda alacağın 1,000,000 noah Şimdi Al Sepet",
+      "snippet": "Oracle (1M) Gold Bar GB Teslimat Yeri: Oracle 8 Camp 1 Folk Village | En az 1 M | TRADE AÇTIKTAN SONRA İŞLEM BAŞLATINIZ. 14 TL - + 14.00 TL X 1 14.00 TL Oyunda alacağın 1,000,000 noah Şimdi Al Sepete ",
       "found": {
-        "sat": 1420,
+        "sat": 1400,
         "al": null
       },
       "error": null,
-      "ld": 14.2
+      "ld": 14
     },
     {
       "site": "GameSatış",
       "url": "https://www.gamesatis.com/knight-online-goldbar",
-      "nav": 403,
-      "hasServer": false,
-      "snippet": "[BAŞ] www.gamesatis.com Güvenlik doğrulaması yapılıyor Bu web sitesi, kötü niyetli botlara karşı korunmak için bir güvenlik hizmeti kullanıyor. Web sitesi bir bot olmadığınızı doğrularken bu sayfa görüntüle",
+      "nav": 200,
+      "hasServer": true,
+      "snippet": "Oracle GB (1 M) 3 Dakikada Teslimat 250,00 ₺ İNDİRİM KUPONU Her 5.000 TL'lik alışverişe 12,00 ₺ 13,50 ₺ Oracle GB (1 M) adet Bize Sat Satın Al Luna GB (1 M) 3 Dakikada Teslimat 250,00 ₺ İNDİRİM KUPONU",
       "found": null,
       "error": "okunamadı (parse)"
     },
