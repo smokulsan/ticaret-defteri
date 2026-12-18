@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-18T13:19:13.812Z",
+  "generated_at": "2026-12-18T14:09:59.452Z",
   "server": "Oracle",
   "sites": [
     {
@@ -14,19 +14,19 @@
     },
     {
       "site": "KlasGame",
-      "satis": 1350,
-      "alis": 1100
+      "satis": 1400,
+      "alis": 1000
     },
     {
       "site": "SonTeklif",
-      "satis": 1387,
+      "satis": 1439,
       "alis": 1233,
       "cur_orig": "USD",
       "usdtry": 51.387427
     },
     {
       "site": "BursaGB",
-      "satis": 1439,
+      "satis": 1490,
       "alis": 1028,
       "cur_orig": "USD",
       "usdtry": 51.387427
@@ -38,8 +38,8 @@
     },
     {
       "site": "Azoftek",
-      "satis": 1336,
-      "alis": 1182,
+      "satis": 1387,
+      "alis": 1233,
       "cur_orig": "USD",
       "usdtry": 51.387427
     }
