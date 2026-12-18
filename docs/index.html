@@ -927,10 +927,11 @@ function kasaAdd(){
     var netCoin=Math.round(grossCoin*(1-S.tax/100));
     dcoin=+netCoin;
     itemName=item2.name;
-    /* Stoktan düş */
+    /* Stoktan düş — stokta yoksa satış engellenir */
     if(!S.stok) S.stok=[];
     var stokItem=S.stok.find(function(s){return s.itemId===itemId2;});
-    if(stokItem){ stokItem.qty=Math.max(0,stokItem.qty-qty); if(stokItem.qty<=0) S.stok=S.stok.filter(function(s){return s.id!==stokItem.id;}); }
+    if(!stokItem || stokItem.qty<qty){flash('Stokta yeterli ürün yok! (mevcut: '+(stokItem?stokItem.qty:0)+')');return;}
+    stokItem.qty-=qty; if(stokItem.qty<=0) S.stok=S.stok.filter(function(s){return s.id!==stokItem.id;});
     note=note||item2.name+' x'+qty+' satıldı → +'+fmtCoin(netCoin)+' coin (-%'+S.tax+' vergi)';
   }
   else if(type==='gb_satis'){
