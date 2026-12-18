@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-18T12:18:44.651Z",
+  "generated_at": "2026-12-18T13:19:13.812Z",
   "server": "Oracle",
   "sites": [
     {
@@ -9,12 +9,12 @@
     },
     {
       "site": "ByNoGame",
-      "satis": 1400,
+      "satis": 1420,
       "alis": null
     },
     {
       "site": "KlasGame",
-      "satis": 1450,
+      "satis": 1350,
       "alis": 1100
     },
     {
@@ -75,7 +75,7 @@
     },
     "Oreads": {
       "sell": 329,
-      "buy": 299
+      "buy": 295
     },
     "Minark": {
       "sell": 240,
