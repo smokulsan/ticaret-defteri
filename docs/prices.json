@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-18T01:29:49.286Z",
+  "generated_at": "2026-12-18T02:14:57.780Z",
   "server": "Oracle",
   "sites": [
     {
@@ -50,11 +50,11 @@
       "buy": 1150
     },
     "Carnac": {
-      "sell": 1600,
+      "sell": 1575,
       "buy": 1400
     },
     "Luna": {
-      "sell": 1090,
+      "sell": 1150,
       "buy": 925
     },
     "Oracle": {
