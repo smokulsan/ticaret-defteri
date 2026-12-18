@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-18T07:53:02.448Z",
+  "generated_at": "2026-12-18T08:40:02.881Z",
   "server": "Oracle",
   "sites": [
     {
@@ -41,9 +41,9 @@
     {
       "site": "GameSatış",
       "url": "https://www.gamesatis.com/knight-online-goldbar",
-      "nav": 200,
-      "hasServer": true,
-      "snippet": "Oracle GB (1 M) 3 Dakikada Teslimat 250,00 ₺ İNDİRİM KUPONU Her 5.000 TL'lik alışverişe 12,00 ₺ 13,50 ₺ Oracle GB (1 M) adet Bize Sat Satın Al Luna GB (1 M) 3 Dakikada Teslimat 250,00 ₺ İNDİRİM KUPONU",
+      "nav": 403,
+      "hasServer": false,
+      "snippet": "[BAŞ] www.gamesatis.com Güvenlik doğrulaması yapılıyor Bu web sitesi, kötü niyetli botlara karşı korunmak için bir güvenlik hizmeti kullanıyor. Web sitesi bir bot olmadığınızı doğrularken bu sayfa görüntüle",
       "found": null,
       "error": "okunamadı (parse)"
     },
