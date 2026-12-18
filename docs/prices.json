@@ -1,10 +1,10 @@
 {
-  "generated_at": "2026-12-18T08:40:02.881Z",
+  "generated_at": "2026-12-18T09:29:43.768Z",
   "server": "Oracle",
   "sites": [
     {
       "site": "KnightPin",
-      "satis": 1400,
+      "satis": 1350,
       "alis": 1150
     },
     {
@@ -38,7 +38,7 @@
     },
     {
       "site": "Azoftek",
-      "satis": 1387,
+      "satis": 1336,
       "alis": 1182,
       "cur_orig": "USD",
       "usdtry": 51.387427
@@ -54,11 +54,11 @@
       "buy": 1350
     },
     "Luna": {
-      "sell": 1150,
+      "sell": 1100,
       "buy": 925
     },
     "Oracle": {
-      "sell": 1400,
+      "sell": 1350,
       "buy": 1150
     },
     "Zero": {
