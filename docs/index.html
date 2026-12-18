@@ -193,16 +193,30 @@ function ghStatus(ok){
 function ghPull(){
   flash('GitHub\'dan çekiliyor...');
   var token=_ghGetToken();
-  var opts=token?{headers:{'Authorization':'Bearer '+token}}:{};
-  fetch(GH_RAW+'?t='+Date.now(),opts)
-  .then(function(r){ if(!r.ok) throw new Error('data.json bulunamadı ('+r.status+')'); return r.json(); })
-  .then(function(json){
-    S = json;
-    for(var k in DEF){ if(S[k]===undefined) S[k]=JSON.parse(JSON.stringify(DEF[k])); }
-    localStorage.setItem('koPazar_v1', JSON.stringify(S));
-    flash('GitHub\'dan veri çekildi!'); ghStatus(true); render();
-  })
-  .catch(function(e){ flash('GitHub çekme hatası: '+e.message); ghStatus(false); });
+  if(token){
+    var api='https://api.github.com/repos/'+GH_OWNER+'/'+GH_REPO+'/contents/'+GH_PATH+'?ref='+GH_BRANCH;
+    fetch(api,{headers:{'Authorization':'Bearer '+token,'Accept':'application/vnd.github.v3+json'}})
+    .then(function(r){ if(!r.ok) throw new Error('API hata: '+r.status); return r.json(); })
+    .then(function(info){
+      var txt=decodeURIComponent(escape(atob(info.content.replace(/\n/g,''))));
+      var json=JSON.parse(txt);
+      S=json;
+      for(var k in DEF){ if(S[k]===undefined) S[k]=JSON.parse(JSON.stringify(DEF[k])); }
+      localStorage.setItem('koPazar_v1',JSON.stringify(S));
+      flash('GitHub\'dan veri çekildi!'); ghStatus(true); render();
+    })
+    .catch(function(e){ flash('GitHub çekme hatası: '+e.message); ghStatus(false); });
+  } else {
+    fetch(GH_RAW+'?t='+Date.now())
+    .then(function(r){ if(!r.ok) throw new Error('data.json bulunamadı ('+r.status+')'); return r.json(); })
+    .then(function(json){
+      S=json;
+      for(var k in DEF){ if(S[k]===undefined) S[k]=JSON.parse(JSON.stringify(DEF[k])); }
+      localStorage.setItem('koPazar_v1',JSON.stringify(S));
+      flash('GitHub\'dan veri çekildi!'); ghStatus(true); render();
+    })
+    .catch(function(e){ flash('GitHub çekme hatası: '+e.message); ghStatus(false); });
+  }
 }
 function ghExportForSync(){
   var blob=new Blob([JSON.stringify(S,null,2)],{type:'application/json'});
@@ -1440,8 +1454,8 @@ function startApp(){
   document.getElementById('app').style.display='';
   nav(); render();
   if(S.autofetch){ priceSync(true); setInterval(function(){ priceSync(true); }, 600000); }
-  /* Açılışta GitHub'dan veri çek (public repo, token gerekmez) */
-  setTimeout(function(){ ghPull(); }, 1500);
+  /* Açılışta GitHub'dan veri çek (token varsa) */
+  setTimeout(function(){ if(_ghGetToken()) ghPull(); }, 1500);
 }
 function doLogin(){
   var id=(document.getElementById('lg_id').value||'').trim();
