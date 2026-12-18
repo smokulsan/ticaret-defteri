@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-18T16:16:46.107Z",
+  "generated_at": "2026-12-18T16:59:03.468Z",
   "server": "Oracle",
   "sites": [
     {
@@ -30,13 +30,13 @@
       "url": "https://www.bynogame.com/tr/oyunlar/knight-online/gold-bar/oracle",
       "nav": 200,
       "hasServer": true,
-      "snippet": "Oracle (1M) Gold Bar GB Teslimat Yeri: Oracle 8 Camp 1 Folk Village | En az 1 M | TRADE AÇTIKTAN SONRA İŞLEM BAŞLATINIZ. 14,3 TL - + 14.30 TL X 1 14.30 TL Oyunda alacağın 1,000,000 noah Şimdi Al Sepet",
+      "snippet": "Oracle (1M) Gold Bar GB Teslimat Yeri: Oracle 8 Camp 1 Folk Village | En az 1 M | TRADE AÇTIKTAN SONRA İŞLEM BAŞLATINIZ. 14,7 TL - + 14.70 TL X 1 14.70 TL Oyunda alacağın 1,000,000 noah Şimdi Al Sepet",
       "found": {
-        "sat": 1430,
+        "sat": 1470,
         "al": null
       },
       "error": null,
-      "ld": 14.3
+      "ld": 14.7
     },
     {
       "site": "GameSatış",
@@ -55,7 +55,7 @@
       "snippet": "Oracle GB - 1M Oracle GB - 1M 1.000.000 Coins 4.7 · 1.930 değerlendirme 14,00 ₺ Siparişe Açık Onay sonrası teslim edilir Teslimat Bölgesi:Server 6 Moradon Sağ Banka (Nia) Camp 1 PLATFORM PC BÖLGE YAYI",
       "found": {
         "sat": 1400,
-        "al": 1000
+        "al": 1200
       },
       "error": null
     },
@@ -109,10 +109,10 @@
       "url": "https://www.azoftek.com/knight-online-gb-c-7",
       "nav": 200,
       "hasServer": true,
-      "snippet": "ORACLE 1M Gold Bar 5.0 (0) Teslimat Yeri: Server 8 Folk Village Banka (Kronil) Önü 1 ADET 1M BİZE SAT 0.24 USD SATIN AL 0.27 USD NTTGame LUNA 1M Gold Bar 5.0 (0) Teslimat Yeri: Server 8 Folk Village B",
+      "snippet": "ORACLE 1M Gold Bar 5.0 (0) Teslimat Yeri: Server 8 Folk Village Banka (Kronil) Önü 1 ADET 1M BİZE SAT 0.25 USD SATIN AL 0.27 USD NTTGame LUNA 1M Gold Bar 5.0 (0) Teslimat Yeri: Server 8 Folk Village B",
       "found": {
         "sat": 27,
-        "al": 24
+        "al": 25
       },
       "error": null
     }

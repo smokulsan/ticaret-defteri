@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-18T16:16:46.107Z",
+  "generated_at": "2026-12-18T16:59:03.468Z",
   "server": "Oracle",
   "sites": [
     {
@@ -9,13 +9,13 @@
     },
     {
       "site": "ByNoGame",
-      "satis": 1430,
+      "satis": 1470,
       "alis": null
     },
     {
       "site": "KlasGame",
       "satis": 1400,
-      "alis": 1000
+      "alis": 1200
     },
     {
       "site": "SonTeklif",
@@ -39,7 +39,7 @@
     {
       "site": "Azoftek",
       "satis": 1387,
-      "alis": 1233,
+      "alis": 1285,
       "cur_orig": "USD",
       "usdtry": 51.387427
     }
