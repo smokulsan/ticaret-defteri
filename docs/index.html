@@ -218,15 +218,18 @@ function githubSync(){
   if(_ghTimer) clearTimeout(_ghTimer);
   _ghTimer=setTimeout(_ghPush, 3000);
 }
-function _ghPush(retry){
+function _ghPush(tries){
+  tries=tries||0;
   var token=_ghGetToken(); if(!token){ flash('Token yok!'); return; }
   var api='https://api.github.com/repos/'+GH_OWNER+'/'+GH_REPO+'/contents/'+GH_PATH;
   var content=btoa(unescape(encodeURIComponent(JSON.stringify(S,null,2))));
   var hdr={'Authorization':'Bearer '+token,'Accept':'application/vnd.github.v3+json','Content-Type':'application/json'};
   flash('GitHub\'a gönderiliyor...');
-  fetch(api+'?ref='+GH_BRANCH,{headers:hdr})
+  // SHA'yı ÖNBELLEKSİZ al (409 conflict'in asıl sebebi tarayıcı cache'iydi)
+  fetch(api+'?ref='+GH_BRANCH+'&t='+Date.now(),{headers:hdr,cache:'no-store'})
   .then(function(r){
-    if(!r.ok) throw new Error('SHA alma hata: '+r.status);
+    if(r.status===404) return null;            // dosya yoksa sha'sız oluştur
+    if(!r.ok) throw new Error('SHA alma: '+r.status);
     return r.json();
   })
   .then(function(info){
@@ -235,14 +238,13 @@ function _ghPush(retry){
     return fetch(api,{method:'PUT',headers:hdr,body:JSON.stringify(body)});
   })
   .then(function(r){
-    if(!r.ok){
-      return r.text().then(function(t){
-        if(r.status===409 && !retry){
-          flash('Tekrar deneniyor...'); setTimeout(function(){_ghPush(true);},1000); return;
-        }
-        throw new Error(r.status+': '+t.substring(0,100));
-      });
+    if(r.status===409 && tries<4){
+      // Güncel sha'yı tekrar al, tekrar dene
+      flash('Çakışma, tekrar deneniyor ('+(tries+1)+')...');
+      setTimeout(function(){ _ghPush(tries+1); }, 700);
+      return null;
     }
+    if(!r.ok){ return r.text().then(function(t){ throw new Error(r.status+': '+t.substring(0,80)); }); }
     return r.json().then(function(){ ghStatus(true); flash('GitHub\'a kaydedildi ✅'); });
   })
   .catch(function(e){ ghStatus(false); flash('GitHub push hatası: '+e.message); });
@@ -255,8 +257,8 @@ function ghPull(){
   flash('GitHub\'dan çekiliyor...');
   var token=_ghGetToken();
   if(token){
-    var api='https://api.github.com/repos/'+GH_OWNER+'/'+GH_REPO+'/contents/'+GH_PATH+'?ref='+GH_BRANCH;
-    fetch(api,{headers:{'Authorization':'Bearer '+token,'Accept':'application/vnd.github.v3+json'}})
+    var api='https://api.github.com/repos/'+GH_OWNER+'/'+GH_REPO+'/contents/'+GH_PATH+'?ref='+GH_BRANCH+'&t='+Date.now();
+    fetch(api,{headers:{'Authorization':'Bearer '+token,'Accept':'application/vnd.github.v3+json'},cache:'no-store'})
     .then(function(r){ if(!r.ok) throw new Error('API hata: '+r.status); return r.json(); })
     .then(function(info){
       var txt=decodeURIComponent(escape(atob(info.content.replace(/\n/g,''))));
