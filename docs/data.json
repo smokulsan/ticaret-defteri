@@ -6,28 +6,16 @@
     "valueBasis": "buy",
     "cashPaket": 400,
     "cashTL": 237.5,
-    "updated": "2026-12-19T00:05:57+03:00"
+    "updated": "2026-12-19T00:08:17+03:00"
   },
   "tax": 3,
   "cat": [],
   "log": [],
-  "kasa": [
-    {
-      "id": "mxthdeab3hzz",
-      "ts": 1797628124819,
-      "type": "cash_alim",
-      "dtl": -712.5,
-      "dcash": 1200,
-      "dcoin": 0,
-      "note": "1200 Cash alındı (712,50 ₺)",
-      "itemName": "",
-      "qty": 1
-    }
-  ],
+  "kasa": [],
   "stok": [],
   "sureler": [],
   "bakiye": {
-    "tl": 856.45,
+    "tl": 0,
     "cash": 0,
     "coin": 0
   },
