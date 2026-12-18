@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-18T05:19:39.424Z",
+  "generated_at": "2026-12-18T06:01:39.589Z",
   "server": "Oracle",
   "sites": [
     {
@@ -9,7 +9,7 @@
     },
     {
       "site": "ByNoGame",
-      "satis": 1450,
+      "satis": 1420,
       "alis": null
     },
     {
@@ -20,7 +20,7 @@
     {
       "site": "SonTeklif",
       "satis": 1387,
-      "alis": 1182,
+      "alis": 1131,
       "cur_orig": "USD",
       "usdtry": 51.387427
     },
@@ -38,8 +38,8 @@
     },
     {
       "site": "Azoftek",
-      "satis": 1490,
-      "alis": 1028,
+      "satis": 1387,
+      "alis": 1182,
       "cur_orig": "USD",
       "usdtry": 51.387427
     }
