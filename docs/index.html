@@ -121,8 +121,10 @@ var DEF = {
   tax:3,
   cat:[],   // {id,name,cashCost,sellCoin,fav}
   log:[],   // {id,ts,itemId,name,qty,cashCost,sellCoin,tax,net,profitTL}
-  kasa:[],  // {id,ts,type:'gelir'|'gider'|'cekim',tl,note}
+  kasa:[],  // {id,ts,type,tl,cash,coin,note}  type: gelir|gider|cekim|cash_alim|cash_satis|pus_alim|gb_satis
+  stok:[],  // {id,itemId,name,qty,cashCost,ts,note}
   sureler:[], // {id,name,start,days,note}
+  bakiye:{tl:0,cash:0,coin:0}, // manuel başlangıç bakiyeleri
   autofetch:true,
   auth:{ id:'Musty1990', pw:'Musty1990' },
   market:{ server:'Oracle', ts:'2026-12-16T21:45:00+03:00', sites:[
@@ -229,7 +231,7 @@ function parseCoin(s){ if(typeof s!=='string') s=String(s||''); s=s.replace(/[^\
 function parseDec(s){ if(typeof s!=='string') s=String(s||''); s=s.replace(/\./g,'').replace(',','.').replace(/[^\d.]/g,''); return parseFloat(s||'0')||0; }
 
 /* ============ NAV ============ */
-var TABS=[['panel','📊 Panel'],['piyasa','📈 Piyasa'],['islem','🔄 İşlem'],['hesap','🧮 Kaça Satmalı'],['urun','📦 Ürünler'],['kasa','💰 Kasa'],['sureler','⏱️ Süreler'],['kur','⚙️ Kurlar']];
+var TABS=[['panel','📊 Panel'],['piyasa','📈 Piyasa'],['islem','🔄 İşlem'],['hesap','🧮 Kaça Satmalı'],['urun','📦 Ürünler'],['stok','📋 Stok'],['kasa','💰 Kasa'],['sureler','⏱️ Süreler'],['kur','⚙️ Kurlar']];
 var cur='panel';
 function nav(){
   var h=''; TABS.forEach(function(t){ h+='<button class="'+(cur===t[0]?'on':'')+'" onclick="go(\''+t[0]+'\')">'+t[1]+'</button>'; });
@@ -335,6 +337,14 @@ function viewPanel(){
   var noRate = !(R().gbTL>0 && S.rates.cashTL>0);
   var h='';
   if(noRate) h+='<div class="card" style="border-color:#5a4a1e;background:#1e1a0d"><div class="mini gld">⚠️ <b>Kurlar</b> sekmesinden canlı GB çek / Cash fiyatını gir.</div></div>';
+  /* Kasa bakiyeleri özet */
+  var kb=kasaBakiye(); var stokAdet=0; if(S.stok) S.stok.forEach(function(s){stokAdet+=s.qty;});
+  h+='<div class="grid g4" style="margin-bottom:14px">';
+  h+='<div class="stat" style="border-color:#1e3a4e"><div class="lbl">💵 Kasa TL</div><div class="val '+(kb.tl>=0?'pos':'neg')+'" style="font-size:18px">'+fmtTL(kb.tl)+'</div></div>';
+  h+='<div class="stat" style="border-color:#1e3a4e"><div class="lbl">💎 Cash</div><div class="val" style="font-size:18px;color:var(--acc)">'+fmtNum(kb.cash,0)+'</div></div>';
+  h+='<div class="stat" style="border-color:#1e3a4e"><div class="lbl">🪙 Coin</div><div class="val coin" style="font-size:18px">'+fmtCoin(kb.coin)+'</div></div>';
+  h+='<div class="stat" style="border-color:#1e3a4e"><div class="lbl">📦 Stok</div><div class="val" style="font-size:18px">'+stokAdet+' adet</div></div>';
+  h+='</div>';
   /* Yaklaşan süreler uyarısı */
   if(S.sureler&&S.sureler.length){var now=Date.now(),warns=S.sureler.filter(function(s){var kalan=Math.ceil((new Date(s.start).getTime()+s.days*86400000-now)/86400000);return kalan<=3;});
   if(warns.length){h+='<div class="card" style="border-color:#5a1e1e;background:#1e0d0d"><div class="mini" style="color:#e74c3c">⏱️ <b>Yaklaşan süreler:</b> '+warns.map(function(s){var k=Math.ceil((new Date(s.start).getTime()+s.days*86400000-now)/86400000);return s.name+(k<=0?' <b>(BİTTİ)</b>':' ('+k+' gün)');}).join(', ')+'</div></div>';}}
@@ -624,45 +634,225 @@ function urunAdd(){
 function urunFav(id){ var c=S.cat.find(function(x){return x.id===id;}); if(c){ c.fav=!c.fav; save(); render(); } }
 function urunDel(id){ S.cat=S.cat.filter(function(x){return x.id!==id;}); save(); render(); }
 
-/* ============ KASA (shared cash income/expense) ============ */
+/* ============ KASA (gelişmiş: TL / Cash / Coin bakiye takibi) ============ */
+var KASA_TYPES={
+  gelir:     {lbl:'💵 TL Gelir',      desc:'TL girer (GB satışı, dış gelir)',    tl:1,cash:0,coin:0,clr:'pos'},
+  gider:     {lbl:'💸 TL Gider',      desc:'TL çıkar (genel gider)',             tl:-1,cash:0,coin:0,clr:'neg'},
+  cekim:     {lbl:'🏧 Nakit Çekim',   desc:'TL çıkar (cebine çekim)',            tl:-1,cash:0,coin:0,clr:'neg',tag:'#e67e22'},
+  cash_alim: {lbl:'💳 Cash Al',       desc:'TL çıkar → Cash girer',              tl:-1,cash:1,coin:0,clr:'neg'},
+  cash_satis:{lbl:'💰 Cash Sat',      desc:'Cash çıkar → TL girer',              tl:1,cash:-1,coin:0,clr:'pos'},
+  pus_alim:  {lbl:'🛒 PUS Alım',     desc:'Cash çıkar → stoka ürün girer',      tl:0,cash:-1,coin:0,clr:'neg'},
+  gb_satis:  {lbl:'📤 GB Sat',        desc:'Coin çıkar → TL girer',              tl:1,cash:0,coin:-1,clr:'pos'},
+  gb_alim:   {lbl:'📥 GB Al',         desc:'TL çıkar → Coin girer',              tl:-1,cash:0,coin:1,clr:'neg'},
+  pus_satis: {lbl:'🏪 PUS Sat (coin)',desc:'Stoktan ürün sat → Coin girer',      tl:0,cash:0,coin:1,clr:'pos'}
+};
+function kasaBakiye(){
+  var b={tl:(S.bakiye&&S.bakiye.tl)||0, cash:(S.bakiye&&S.bakiye.cash)||0, coin:(S.bakiye&&S.bakiye.coin)||0};
+  S.kasa.forEach(function(k){
+    var t=KASA_TYPES[k.type];
+    if(!t) { if(k.type==='gelir') b.tl+=k.tl||0; else if(k.type==='cekim') b.tl-=k.tl||0; else b.tl-=k.tl||0; return; }
+    b.tl   += (t.tl||0)  * (k.tl||0);
+    b.cash += (t.cash||0) * (k.cash||0);
+    b.coin += (t.coin||0) * (k.coin||0);
+  });
+  return b;
+}
+function kasaFormUpdate(){
+  var type=(document.getElementById('k_type')||{}).value||'gelir';
+  var t=KASA_TYPES[type]||{};
+  var fTL=document.getElementById('k_tl_row'), fCash=document.getElementById('k_cash_row'), fCoin=document.getElementById('k_coin_row'), fItem=document.getElementById('k_item_row');
+  if(fTL) fTL.style.display=(t.tl!==0)?'':'none';
+  if(fCash) fCash.style.display=(t.cash!==0)?'':'none';
+  if(fCoin) fCoin.style.display=(t.coin!==0)?'':'none';
+  if(fItem) fItem.style.display=(type==='pus_alim'||type==='pus_satis')?'':'none';
+  var desc=document.getElementById('k_desc');
+  if(desc) desc.textContent=t.desc||'';
+  /* Cash alım: TL otomatik hesapla */
+  if(type==='cash_alim'){
+    var cashVal=parseFloat((document.getElementById('k_cash')||{}).value)||0;
+    var tlEl=document.getElementById('k_tl');
+    if(cashVal>0 && tlEl && !tlEl.dataset.manual){ tlEl.value=fmtNum(cashVal*R().cashTLunit,2).replace('.',','); }
+  }
+}
 function viewKasa(){
-  var gel=0,gid=0,cek=0; S.kasa.forEach(function(k){ if(k.type==='gelir')gel+=k.tl; else if(k.type==='cekim')cek+=k.tl; else gid+=k.tl; });
-  var bak=gel-gid-cek, c=bak>=0?'pos':'neg';
+  var b=kasaBakiye();
+  var d=R();
+  var coinGB=b.coin/COIN_PER_GB;
+  var coinTL=b.coin*d.coinTL;
+  var toplam=b.tl + b.cash*d.cashTLunit + coinTL;
   var h='<div class="grid g4">';
-  h+='<div class="stat"><div class="lbl">Gelir</div><div class="val pos">'+fmtTL(gel)+'</div></div>';
-  h+='<div class="stat"><div class="lbl">Gider</div><div class="val neg">'+fmtTL(gid)+'</div></div>';
-  h+='<div class="stat"><div class="lbl">💵 Çekim</div><div class="val" style="color:#e67e22">'+fmtTL(cek)+'</div></div>';
-  h+='<div class="stat"><div class="lbl">Bakiye</div><div class="val '+c+'">'+fmtTL(bak)+'</div></div>';
+  h+='<div class="stat"><div class="lbl">💵 TL Bakiye</div><div class="val '+(b.tl>=0?'pos':'neg')+'">'+fmtTL(b.tl)+'</div></div>';
+  h+='<div class="stat"><div class="lbl">💎 Cash Bakiye</div><div class="val" style="color:var(--acc)">'+fmtNum(b.cash,0)+' Cash</div><div class="sub">≈ '+fmtTL(b.cash*d.cashTLunit)+'</div></div>';
+  h+='<div class="stat"><div class="lbl">🪙 Coin Bakiye</div><div class="val coin">'+fmtCoin(b.coin)+'</div><div class="sub">'+fmtNum(coinGB,2)+' GB ≈ '+fmtTL(coinTL)+'</div></div>';
+  h+='<div class="stat" style="border-color:var(--em)"><div class="lbl">📊 Toplam Değer</div><div class="val '+(toplam>=0?'pos':'neg')+'">'+fmtTL(toplam)+'</div><div class="sub">TL + Cash + Coin</div></div>';
   h+='</div>';
-  h+='<div class="card"><h3>Kayıt Ekle</h3><div class="grid g4">';
-  h+='<div><label>Tür</label><select id="k_type"><option value="gelir">Gelir</option><option value="gider">Gider</option><option value="cekim">Nakit TL Çekimi</option></select></div>';
-  h+='<div><label>Tutar (TL)</label><input id="k_tl" inputmode="decimal" placeholder="0,00"></div>';
-  h+='<div><label>Açıklama</label><input id="k_note" placeholder="örn. cash alımı / satış geliri"></div>';
-  h+='<div style="align-self:end"><button class="btn" onclick="kasaAdd()">+ Ekle</button></div>';
+  /* İşlem ekleme formu */
+  var opts=''; Object.keys(KASA_TYPES).forEach(function(k){ opts+='<option value="'+k+'">'+KASA_TYPES[k].lbl+'</option>'; });
+  /* PUS ürün listesi */
+  var itemOpts='<option value="">— Ürün seç —</option>';
+  S.cat.slice().sort(function(a,bb){return (bb.fav?1:0)-(a.fav?1:0);}).forEach(function(c){ itemOpts+='<option value="'+c.id+'" data-cash="'+c.cashCost+'">'+(c.fav?'★ ':'')+c.name+' ('+c.cashCost+' KC)</option>'; });
+  h+='<div class="card"><h3>İşlem Ekle</h3>';
+  h+='<div class="grid g2" style="margin-bottom:8px"><div><label>İşlem türü</label><select id="k_type" onchange="kasaFormUpdate()">'+opts+'</select></div><div style="align-self:center"><span class="mini" id="k_desc">'+KASA_TYPES.gelir.desc+'</span></div></div>';
+  h+='<div class="grid g4">';
+  h+='<div id="k_tl_row"><label>Tutar (TL)</label><input id="k_tl" inputmode="decimal" placeholder="0,00"></div>';
+  h+='<div id="k_cash_row" style="display:none"><label>Cash miktarı</label><input id="k_cash" inputmode="numeric" placeholder="400" oninput="kasaFormUpdate()"></div>';
+  h+='<div id="k_coin_row" style="display:none"><label>Coin miktarı</label><input id="k_coin" inputmode="numeric" placeholder="100.000.000"></div>';
+  h+='<div id="k_item_row" style="display:none"><label>Ürün</label><select id="k_item" onchange="kasaItemPick()">'+itemOpts+'</select></div>';
+  h+='</div>';
+  h+='<div class="grid g4" style="margin-top:8px">';
+  h+='<div id="k_qty_row" style="display:none"><label>Adet</label><input id="k_qty" inputmode="numeric" value="1"></div>';
+  h+='<div style="grid-column:span 2"><label>Açıklama</label><input id="k_note" placeholder="açıklama (opsiyonel)"></div>';
+  h+='<div style="align-self:end"><button class="btn" onclick="kasaAdd()">+ Kaydet</button></div>';
   h+='</div></div>';
+  /* Hareket geçmişi */
   h+='<div class="card"><h3>Hareketler</h3>';
   if(!S.kasa.length){ h+='<div class="empty">Kayıt yok.</div>'; }
   else{
-    h+='<table><thead><tr><th>Tarih</th><th>Tür</th><th>Açıklama</th><th>Tutar</th><th></th></tr></thead><tbody>';
+    h+='<table><thead><tr><th>Tarih</th><th>İşlem</th><th>Açıklama</th><th>TL</th><th>Cash</th><th>Coin</th><th></th></tr></thead><tbody>';
     S.kasa.slice().reverse().forEach(function(k){
+      var t=KASA_TYPES[k.type]||{lbl:k.type,clr:'',tag:''};
+      var tagStyle=t.tag?'background:'+t.tag+';color:#fff':'';
       h+='<tr><td class="mini">'+new Date(k.ts).toLocaleDateString('tr-TR')+'</td>'+
-         '<td><span class="tag '+(k.type==='gelir'?'pos':k.type==='cekim'?'':'neg')+'" '+(k.type==='cekim'?'style="background:#e67e22;color:#fff"':'')+'>'+k.type+'</span></td>'+
+         '<td><span class="tag '+t.clr+'" '+(tagStyle?'style="'+tagStyle+'"':'')+'>'+t.lbl+'</span></td>'+
          '<td>'+(k.note||'—')+'</td>'+
-         '<td class="'+(k.type==='gelir'?'pos':'neg')+'">'+fmtTL(k.tl)+'</td>'+
+         '<td class="'+(t.tl>0?'pos':t.tl<0?'neg':'')+'">'+(k.tl?fmtTL(k.tl):'—')+'</td>'+
+         '<td style="color:var(--acc)">'+(k.cash?fmtNum(k.cash,0):'—')+'</td>'+
+         '<td class="coin">'+(k.coin?fmtCoin(k.coin):'—')+'</td>'+
          '<td><button class="btn sm danger" onclick="kasaDel(\''+k.id+'\')">Sil</button></td></tr>';
     });
     h+='</tbody></table>';
   }
   h+='</div>';
+  /* Başlangıç bakiye ayarı */
+  h+='<div class="card"><h3>⚙️ Başlangıç Bakiyeleri</h3><div class="hint" style="margin-bottom:8px">İlk açılışta kasanda ne varsa buraya gir. İşlemler bu üstüne eklenir.</div>';
+  h+='<div class="grid g3">';
+  h+='<div><label>Başlangıç TL</label><input id="bk_tl" inputmode="decimal" value="'+fmtNum((S.bakiye&&S.bakiye.tl)||0,2).replace('.',',')+'" placeholder="0"></div>';
+  h+='<div><label>Başlangıç Cash</label><input id="bk_cash" inputmode="numeric" value="'+((S.bakiye&&S.bakiye.cash)||0)+'" placeholder="0"></div>';
+  h+='<div><label>Başlangıç Coin</label><input id="bk_coin" inputmode="numeric" value="'+fmtCoin((S.bakiye&&S.bakiye.coin)||0)+'" placeholder="0"></div>';
+  h+='</div><div class="row" style="margin-top:8px"><button class="btn sec" onclick="bakiyeSave()">💾 Kaydet</button></div></div>';
   return h;
 }
+function kasaItemPick(){
+  var sel=document.getElementById('k_item');
+  var opt=sel&&sel.selectedOptions[0];
+  if(opt&&opt.dataset.cash){
+    var cashEl=document.getElementById('k_cash');
+    if(cashEl) cashEl.value=opt.dataset.cash;
+  }
+  var qRow=document.getElementById('k_qty_row');
+  if(qRow) qRow.style.display='';
+  kasaFormUpdate();
+}
 function kasaAdd(){
-  var tl=parseDec(document.getElementById('k_tl').value);
-  if(!tl){ flash('Tutar gir'); return; }
-  S.kasa.push({id:uid(),ts:Date.now(),type:document.getElementById('k_type').value,tl:tl,note:document.getElementById('k_note').value.trim()});
-  save(); flash('Eklendi'); render();
+  var type=(document.getElementById('k_type')||{}).value||'gelir';
+  var t=KASA_TYPES[type]||{};
+  var tl=parseDec((document.getElementById('k_tl')||{}).value);
+  var cash=parseFloat((document.getElementById('k_cash')||{}).value)||0;
+  var coin=parseCoin((document.getElementById('k_coin')||{}).value);
+  var note=(document.getElementById('k_note')||{}).value||'';
+  var qty=parseInt((document.getElementById('k_qty')||{}).value)||1;
+  /* Validasyon */
+  if(t.tl!==0 && !tl && type!=='pus_alim' && type!=='pus_satis'){ flash('TL tutarı gir'); return; }
+  if(t.cash!==0 && !cash){ flash('Cash miktarı gir'); return; }
+  if(t.coin!==0 && !coin){ flash('Coin miktarı gir'); return; }
+  /* Cash alımında TL otomatik */
+  if(type==='cash_alim' && !tl){ tl=cash*R().cashTLunit; }
+  /* PUS alım: stoka ekle */
+  if(type==='pus_alim'){
+    var itemId=(document.getElementById('k_item')||{}).value||'';
+    var item=S.cat.find(function(c){return c.id===itemId;});
+    if(!item){flash('Ürün seç');return;}
+    cash=item.cashCost*qty;
+    tl=cash*R().cashTLunit;
+    if(!S.stok) S.stok=[];
+    /* Stokta varsa qty artır, yoksa yeni ekle */
+    var existing=S.stok.find(function(s){return s.itemId===itemId;});
+    if(existing){ existing.qty+=qty; }
+    else{ S.stok.push({id:uid(),itemId:itemId,name:item.name,qty:qty,cashCost:item.cashCost,ts:Date.now()}); }
+    note=note||item.name+' x'+qty;
+  }
+  /* PUS satış (coin kazanma): stoktan düş */
+  if(type==='pus_satis'){
+    var itemId2=(document.getElementById('k_item')||{}).value||'';
+    var item2=S.cat.find(function(c){return c.id===itemId2;});
+    if(!item2){flash('Ürün seç');return;}
+    if(!coin){flash('Satış coin fiyatını gir');return;}
+    coin=coin*qty;
+    /* Vergiden sonra net coin */
+    var netCoin=Math.round(coin*(1-S.tax/100));
+    coin=netCoin;
+    if(!S.stok) S.stok=[];
+    var stokItem=S.stok.find(function(s){return s.itemId===itemId2;});
+    if(stokItem){ stokItem.qty=Math.max(0,stokItem.qty-qty); if(stokItem.qty<=0) S.stok=S.stok.filter(function(s){return s.id!==stokItem.id;}); }
+    note=note||item2.name+' x'+qty+' satıldı (net '+fmtCoin(netCoin)+' coin)';
+  }
+  S.kasa.push({id:uid(),ts:Date.now(),type:type,tl:tl||0,cash:cash||0,coin:coin||0,note:note.trim()});
+  save(); flash('İşlem kaydedildi'); render();
 }
 function kasaDel(id){ S.kasa=S.kasa.filter(function(x){return x.id!==id;}); save(); render(); }
+function bakiyeSave(){
+  if(!S.bakiye) S.bakiye={tl:0,cash:0,coin:0};
+  S.bakiye.tl=parseDec((document.getElementById('bk_tl')||{}).value);
+  S.bakiye.cash=parseFloat((document.getElementById('bk_cash')||{}).value)||0;
+  S.bakiye.coin=parseCoin((document.getElementById('bk_coin')||{}).value);
+  save(); flash('Başlangıç bakiyeleri kaydedildi'); render();
+}
+
+/* ============ STOK (envanter takibi) ============ */
+function viewStok(){
+  if(!S.stok) S.stok=[];
+  var d=R();
+  var topCash=0,topTL=0,topAdet=0;
+  S.stok.forEach(function(s){ topCash+=s.cashCost*s.qty; topAdet+=s.qty; topTL+=s.cashCost*s.qty*d.cashTLunit; });
+  var h='<div class="grid g3">';
+  h+='<div class="stat"><div class="lbl">📦 Stok Adedi</div><div class="val">'+topAdet+'</div><div class="sub">'+S.stok.length+' farklı ürün</div></div>';
+  h+='<div class="stat"><div class="lbl">💎 Stok Değeri (Cash)</div><div class="val" style="color:var(--acc)">'+fmtNum(topCash,0)+' Cash</div></div>';
+  h+='<div class="stat"><div class="lbl">💵 Stok Değeri (TL)</div><div class="val gld">'+fmtTL(topTL)+'</div></div>';
+  h+='</div>';
+  /* Manuel stok ekleme */
+  var itemOpts='<option value="">— Ürün seç —</option>';
+  S.cat.slice().sort(function(a,b){return (b.fav?1:0)-(a.fav?1:0);}).forEach(function(c){ itemOpts+='<option value="'+c.id+'">'+(c.fav?'★ ':'')+c.name+' ('+c.cashCost+' KC)</option>'; });
+  h+='<div class="card"><h3>Stok Ekle</h3><div class="grid g4">';
+  h+='<div><label>Ürün</label><select id="st_item">'+itemOpts+'</select></div>';
+  h+='<div><label>Adet</label><input id="st_qty" inputmode="numeric" value="1"></div>';
+  h+='<div><label>Açıklama (ops.)</label><input id="st_note" placeholder="nereden alındı"></div>';
+  h+='<div style="align-self:end"><button class="btn" onclick="stokAdd()">+ Stoka Ekle</button></div>';
+  h+='</div></div>';
+  /* Stok tablosu */
+  h+='<div class="card"><h3>Envanter</h3>';
+  if(!S.stok.length){ h+='<div class="empty">Stokta ürün yok. Kasadan <b>PUS Alım</b> yaparak veya yukarıdan manuel ekleyerek stoka ürün gir.</div>'; }
+  else{
+    h+='<table><thead><tr><th>Ürün</th><th>Adet</th><th>Birim Cash</th><th>Toplam Cash</th><th>Toplam TL</th><th>Başabaş (coin)</th><th></th></tr></thead><tbody>';
+    S.stok.forEach(function(s){
+      var totalCash=s.cashCost*s.qty;
+      var totalTL=totalCash*d.cashTLunit;
+      var be=(s.cashCost>0&&d.cashTLunit>0&&d.coinTL>0)? (s.cashCost*d.cashTLunit)/((1-S.tax/100)*d.coinTL) : 0;
+      h+='<tr><td class="nm">'+s.name+'</td>'+
+         '<td><b>'+s.qty+'</b></td>'+
+         '<td>'+s.cashCost+' KC</td>'+
+         '<td style="color:var(--acc)">'+fmtNum(totalCash,0)+' Cash</td>'+
+         '<td>'+fmtTL(totalTL)+'</td>'+
+         '<td class="coin mini">'+(be?fmtCoin(be)+' ('+fmtNum(be/COIN_PER_GB,2)+' GB)':'—')+'</td>'+
+         '<td><button class="btn sm danger" onclick="stokDel(\''+s.id+'\')">Sil</button></td></tr>';
+    });
+    h+='</tbody></table>';
+  }
+  h+='</div>';
+  h+='<div class="hint">💡 <b>Kasadan PUS Alım</b> yaptığında ürün otomatik stoka eklenir. <b>PUS Sat (coin)</b> yaptığında stoktan düşer.</div>';
+  return h;
+}
+function stokAdd(){
+  var itemId=(document.getElementById('st_item')||{}).value||'';
+  var item=S.cat.find(function(c){return c.id===itemId;});
+  if(!item){flash('Ürün seç');return;}
+  var qty=parseInt((document.getElementById('st_qty')||{}).value)||1;
+  if(!S.stok) S.stok=[];
+  var existing=S.stok.find(function(s){return s.itemId===itemId;});
+  if(existing){ existing.qty+=qty; }
+  else{ S.stok.push({id:uid(),itemId:itemId,name:item.name,qty:qty,cashCost:item.cashCost,ts:Date.now()}); }
+  save(); flash(item.name+' x'+qty+' stoka eklendi'); render();
+}
+function stokDel(id){ if(!confirm('Stoktan silinsin mi?'))return; S.stok=S.stok.filter(function(x){return x.id!==id;}); save(); render(); }
 
 /* ============ SÜRELER (premium/item duration tracking) ============ */
 function viewSureler(){
@@ -823,7 +1013,8 @@ function render(){
   else if(cur==='islem'){ v.innerHTML=viewIslem(); islemCalc(); }
   else if(cur==='hesap'){ v.innerHTML=viewHesap(); hesapCalc(); revCalc(); }
   else if(cur==='urun') v.innerHTML=viewUrun();
-  else if(cur==='kasa') v.innerHTML=viewKasa();
+  else if(cur==='stok') v.innerHTML=viewStok();
+  else if(cur==='kasa'){ v.innerHTML=viewKasa(); kasaFormUpdate(); }
   else if(cur==='sureler') v.innerHTML=viewSureler();
   else if(cur==='kur') v.innerHTML=viewKur();
   rateline();
