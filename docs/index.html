@@ -4,6 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Ticaret Defteri</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0b1120">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <style>
 :root{
   --bg:#0b1220; --bg2:#0f1a2e; --card:#13213b; --card2:#182a49;
@@ -151,7 +155,64 @@ if(S.rates.gbSell===undefined){
   S.rates.gbSell = old||1390; S.rates.gbBuy = old||1100;
   S.rates.server='Oracle'; S.rates.valueBasis='buy'; S.rates.updated=null;
 }
-function save(){ localStorage.setItem('koPazar_v1', JSON.stringify(S)); }
+function save(){
+  localStorage.setItem('koPazar_v1', JSON.stringify(S));
+  githubSync();
+}
+
+/* ============ GITHUB SYNC ============ */
+var GH_REPO = 'smokulsan/ticaret-defteri';
+var GH_PATH = 'docs/data.json';
+var GH_BRANCH = 'main';
+var _ghTimer = null;
+function githubSync(){
+  /* Debounce: 3sn bekle, her save'de timer sıfırlansın */
+  if(_ghTimer) clearTimeout(_ghTimer);
+  _ghTimer = setTimeout(function(){ _ghPush(); }, 3000);
+}
+function _ghGetToken(){ return localStorage.getItem('gh_token')||''; }
+function _ghPush(){
+  var token = _ghGetToken();
+  if(!token) return;
+  var url = 'https://api.github.com/repos/'+GH_REPO+'/contents/'+GH_PATH+'?ref='+GH_BRANCH;
+  /* Önce mevcut sha al */
+  fetch(url, {headers:{'Authorization':'token '+token,'Accept':'application/vnd.github.v3+json'}})
+  .then(function(r){ return r.ok ? r.json() : Promise.resolve(null); })
+  .then(function(existing){
+    var sha = existing ? existing.sha : undefined;
+    var body = {message:'data sync '+new Date().toISOString(), content: btoa(unescape(encodeURIComponent(JSON.stringify(S,null,2)))), branch: GH_BRANCH};
+    if(sha) body.sha = sha;
+    return fetch('https://api.github.com/repos/'+GH_REPO+'/contents/'+GH_PATH, {
+      method:'PUT',
+      headers:{'Authorization':'token '+token,'Accept':'application/vnd.github.v3+json','Content-Type':'application/json'},
+      body: JSON.stringify(body)
+    });
+  })
+  .then(function(r){
+    if(r.ok){ console.log('GitHub sync OK'); ghStatus(true); }
+    else{ r.text().then(function(t){console.error('GitHub sync fail:',t);}); ghStatus(false); }
+  })
+  .catch(function(e){ console.error('GitHub sync error:',e); ghStatus(false); });
+}
+function ghStatus(ok){
+  var el=document.getElementById('gh_status');
+  if(el){ el.textContent=ok?'✅ Senkron':'❌ Hata'; el.style.color=ok?'var(--acc)':'#e74c3c'; }
+}
+function ghPull(){
+  var token = _ghGetToken();
+  if(!token){flash('GitHub token girilmemiş');return;}
+  var url = 'https://api.github.com/repos/'+GH_REPO+'/contents/'+GH_PATH+'?ref='+GH_BRANCH;
+  fetch(url, {headers:{'Authorization':'token '+token,'Accept':'application/vnd.github.v3+json'}})
+  .then(function(r){ if(!r.ok) throw new Error('Dosya bulunamadı'); return r.json(); })
+  .then(function(data){
+    var json = JSON.parse(decodeURIComponent(escape(atob(data.content.replace(/\n/g,'')))));
+    S = json;
+    for(var k in DEF){ if(S[k]===undefined) S[k]=JSON.parse(JSON.stringify(DEF[k])); }
+    localStorage.setItem('koPazar_v1', JSON.stringify(S));
+    flash('GitHub\'dan veri çekildi!'); render();
+  })
+  .catch(function(e){ flash('GitHub çekme hatası: '+e.message); });
+}
 function uid(){ return Date.now().toString(36)+Math.random().toString(36).slice(2,6); }
 
 var COIN_PER_GB = 100000000; // 1 GB = 100M coin
@@ -1308,6 +1369,23 @@ function viewKur(){
   h+='<div class="hint">Varsayılan: Musty1990 / Musty1990. Bu giriş basit bir kilittir — dosya senin bilgisayarında çalıştığı için tam güvenlik sağlamaz, sadece gözden uzak tutar.</div>';
   h+='</div>';
   // data mgmt
+  /* GitHub Sync */
+  var ghTok=_ghGetToken();
+  h+='<div class="card" style="border-color:#1e3040;background:#0e171f">';
+  h+='<h3>☁️ GitHub Senkronizasyon</h3>';
+  h+='<div class="hint" style="margin-bottom:12px">Verilerini GitHub\'a kaydeder. Her değişiklikte otomatik senkronlanır. Claude da GitHub\'dan verilerini görebilir.</div>';
+  h+='<div class="grid g2">';
+  h+='<div><label>GitHub Token</label><input id="gh_tok" type="password" value="'+(ghTok||'')+'" placeholder="ghp_xxxx..."></div>';
+  h+='<div style="align-self:end"><span id="gh_status" style="font-weight:700">'+(ghTok?'Token girildi':'Token yok')+'</span></div>';
+  h+='</div>';
+  h+='<div class="row" style="margin-top:12px">';
+  h+='<button class="btn" onclick="ghTokenSave()">💾 Token Kaydet</button>';
+  h+='<button class="btn sec" onclick="_ghPush()">📤 Şimdi Yükle</button>';
+  h+='<button class="btn sec" onclick="ghPull()">📥 GitHub\'dan Çek</button>';
+  h+='</div>';
+  h+='<div class="hint" style="margin-top:8px">Token almak için: <b>github.com → Settings → Developer settings → Personal access tokens → Fine-grained tokens</b> → repo: <b>ticaret-defteri</b> → Contents: Read and Write</div>';
+  h+='</div>';
+
   h+='<div class="card"><h3>Veri</h3><div class="row">';
   h+='<button class="btn sec" onclick="expJSON()">⬇️ Yedek al</button>';
   h+='<button class="btn sec" onclick="document.getElementById(\'imp\').click()">⬆️ Yedek yükle</button>';
@@ -1315,6 +1393,11 @@ function viewKur(){
   h+='<button class="btn danger" onclick="if(confirm(\'Tüm veriler silinsin mi?\')){localStorage.removeItem(\'koPazar_v1\');location.reload();}">Sıfırla</button>';
   h+='</div></div>';
   return h;
+}
+function ghTokenSave(){
+  var tok=(document.getElementById('gh_tok').value||'').trim();
+  if(tok){ localStorage.setItem('gh_token',tok); flash('GitHub token kaydedildi'); _ghPush(); }
+  else{ localStorage.removeItem('gh_token'); flash('GitHub token silindi'); }
 }
 function authSave(){
   var id=(document.getElementById('a_id').value||'').trim();
@@ -1368,6 +1451,8 @@ function startApp(){
   document.getElementById('app').style.display='';
   nav(); render();
   if(S.autofetch){ priceSync(true); setInterval(function(){ priceSync(true); }, 600000); }
+  /* Açılışta GitHub'dan çek (token varsa) */
+  if(_ghGetToken()){ setTimeout(function(){ ghPull(); }, 1500); }
 }
 function doLogin(){
   var id=(document.getElementById('lg_id').value||'').trim();
