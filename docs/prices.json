@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-18T19:34:43.394Z",
+  "generated_at": "2026-12-18T21:58:25.186Z",
   "server": "Oracle",
   "sites": [
     {
@@ -15,12 +15,12 @@
     {
       "site": "KlasGame",
       "satis": 1400,
-      "alis": 1250
+      "alis": 1200
     },
     {
       "site": "SonTeklif",
       "satis": 1439,
-      "alis": 1182,
+      "alis": 1285,
       "cur_orig": "USD",
       "usdtry": 51.387427
     },
@@ -55,15 +55,15 @@
     },
     "Luna": {
       "sell": 1200,
-      "buy": 1030
+      "buy": 1050
     },
     "Oracle": {
       "sell": 1450,
       "buy": 1300
     },
     "Zero": {
-      "sell": 205,
-      "buy": 180
+      "sell": 210,
+      "buy": 195
     },
     "Dryads": {
       "sell": 215,
@@ -75,7 +75,7 @@
     },
     "Oreads": {
       "sell": 329,
-      "buy": 295
+      "buy": 294
     },
     "Minark": {
       "sell": 240,
