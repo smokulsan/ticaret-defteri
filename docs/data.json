@@ -1,12 +1,12 @@
 {
   "rates": {
     "server": "Oracle",
-    "gbSell": 1390,
-    "gbBuy": 1100,
+    "gbSell": 1450,
+    "gbBuy": 1300,
     "valueBasis": "buy",
     "cashPaket": 400,
     "cashTL": 237.5,
-    "updated": null
+    "updated": "2026-12-19T00:04:07+03:00"
   },
   "tax": 3,
   "cat": [],
@@ -26,58 +26,49 @@
   },
   "market": {
     "server": "Oracle",
-    "ts": "2026-12-16T21:45:00+03:00",
+    "ts": "2026-12-18T19:34:43.394Z",
     "sites": [
       {
-        "site": "OyunEks",
+        "site": "KnightPin",
         "satis": 1450,
-        "alis": 1280
-      },
-      {
-        "site": "KoPazar",
-        "satis": 1450,
-        "alis": 1290
-      },
-      {
-        "site": "Kabasakal Online",
-        "satis": 1400,
-        "alis": 1250
-      },
-      {
-        "site": "GameSatış",
-        "satis": 1400,
-        "alis": 1250
+        "alis": 1300,
+        "live": true
       },
       {
         "site": "ByNoGame",
-        "satis": 1460,
-        "alis": 1250
-      },
-      {
-        "site": "OyunFor",
-        "satis": 1400,
-        "alis": 1200
+        "satis": 1480,
+        "alis": null,
+        "live": false
       },
       {
         "site": "KlasGame",
-        "satis": 1500,
-        "alis": 1200
+        "satis": 1400,
+        "alis": 1250,
+        "live": false
+      },
+      {
+        "site": "SonTeklif",
+        "satis": 1439,
+        "alis": 1182,
+        "live": false
+      },
+      {
+        "site": "BursaGB",
+        "satis": 1490,
+        "alis": 1028,
+        "live": false
       },
       {
         "site": "Item2Pin",
         "satis": 1500,
-        "alis": 1150
+        "alis": 1150,
+        "live": false
       },
       {
-        "site": "KnightPin",
-        "satis": 1390,
-        "alis": 1100,
-        "live": true
-      },
-      {
-        "site": "BursaGB",
-        "satis": 1493,
-        "alis": 1015
+        "site": "Azoftek",
+        "satis": 1387,
+        "alis": 1285,
+        "live": false
       }
     ]
   }
