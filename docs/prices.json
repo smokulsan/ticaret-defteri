@@ -1,11 +1,11 @@
 {
-  "generated_at": "2026-12-18T14:55:40.126Z",
+  "generated_at": "2026-12-18T15:35:12.401Z",
   "server": "Oracle",
   "sites": [
     {
       "site": "KnightPin",
-      "satis": 1350,
-      "alis": 1150
+      "satis": 1400,
+      "alis": 1200
     },
     {
       "site": "ByNoGame",
@@ -51,15 +51,15 @@
     },
     "Carnac": {
       "sell": 1575,
-      "buy": 1350
+      "buy": 1375
     },
     "Luna": {
       "sell": 1100,
-      "buy": 925
+      "buy": 975
     },
     "Oracle": {
-      "sell": 1350,
-      "buy": 1150
+      "sell": 1400,
+      "buy": 1200
     },
     "Zero": {
       "sell": 205,
