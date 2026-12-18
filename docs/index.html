@@ -973,7 +973,32 @@ function kasaAdd(){
   S.kasa.push({id:uid(),ts:Date.now(),type:type,dtl:dtl,dcash:dcash,dcoin:dcoin,note:note.trim(),itemName:itemName,qty:qty||0});
   save(); flash('İşlem kaydedildi'); render();
 }
-function kasaDel(id){ S.kasa=S.kasa.filter(function(x){return x.id!==id;}); save(); render(); }
+function kasaDel(id){
+  var entry=S.kasa.find(function(x){return x.id===id;});
+  if(!entry) return;
+  /* PUS alım/coin alım silindiyse stoktan da düş */
+  if(entry.type==='pus_alim'||entry.type==='coin_alim'){
+    if(entry.itemName && S.stok){
+      var si=S.stok.find(function(s){return s.name===entry.itemName;});
+      if(si){
+        si.qty=Math.max(0, si.qty-(entry.qty||1));
+        if(si.qty<=0) S.stok=S.stok.filter(function(s){return s.id!==si.id;});
+      }
+    }
+  }
+  /* PUS satış silindiyse stoka geri ekle */
+  if(entry.type==='pus_satis'){
+    if(entry.itemName){
+      if(!S.stok) S.stok=[];
+      var item=S.cat.find(function(c){return c.name===entry.itemName;});
+      var si2=S.stok.find(function(s){return s.name===entry.itemName;});
+      if(si2){ si2.qty+=(entry.qty||1); }
+      else{ S.stok.push({id:uid(),itemId:item?item.id:'',name:entry.itemName,qty:entry.qty||1,cashCost:item?item.cashCost:0,ts:Date.now()}); }
+    }
+  }
+  S.kasa=S.kasa.filter(function(x){return x.id!==id;});
+  save(); render();
+}
 function bakiyeSave(){
   if(!S.bakiye) S.bakiye={tl:0,cash:0,coin:0};
   S.bakiye.tl=parseDec((document.getElementById('bk_tl')||{}).value);
@@ -1027,7 +1052,7 @@ function viewStok(){
          '<td>'+s.cashCost+' KC</td>'+
          '<td>'+fmtTL(totalTL)+'</td>'+
          '<td class="coin mini">'+(be?fmtCoin(be)+' ('+fmtNum(be/COIN_PER_GB,2)+' GB)':'—')+'</td>'+
-         '<td><button class="btn sm" onclick="stokSatFormAc(\''+s.itemId+'\',\''+s.name.replace(/'/g,"\\'")+'\','+s.qty+')">🏪 Sat</button></td></tr>';
+         '<td><button class="btn sm" onclick="stokSatFormAc(\''+s.itemId+'\',\''+s.name.replace(/'/g,"\\'")+'\','+s.qty+')">🏪 Sat</button> <button class="btn sm danger" onclick="stokSil(\''+s.id+'\')">🗑</button></td></tr>';
     });
     h+='</tbody></table>';
   }
@@ -1165,6 +1190,11 @@ function stokSatYap(){
   /* Kasaya coin giriş kaydı */
   S.kasa.push({id:uid(),ts:Date.now(),type:'pus_satis',dtl:0,dcash:0,dcoin:+netCoin,note:item.name+' x'+qty+' satıldı → +'+fmtCoin(netCoin)+' coin (-%'+S.tax+' vergi)',itemName:item.name,qty:qty});
   save(); flash(item.name+' x'+qty+' satıldı → +'+fmtCoin(netCoin)+' coin kasaya girdi'); render();
+}
+function stokSil(id){
+  if(!confirm('Bu ürünü stoktan silmek istediğine emin misin? (Kasa bakiyesi etkilenmez)')) return;
+  S.stok=S.stok.filter(function(x){return x.id!==id;});
+  save(); flash('Stoktan silindi'); render();
 }
 
 /* ============ SÜRELER (premium/item duration tracking) ============ */
