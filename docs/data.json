@@ -1,1 +1,84 @@
-{}
+{
+  "rates": {
+    "server": "Oracle",
+    "gbSell": 1390,
+    "gbBuy": 1100,
+    "valueBasis": "buy",
+    "cashPaket": 400,
+    "cashTL": 237.5,
+    "updated": null
+  },
+  "tax": 3,
+  "cat": [],
+  "log": [],
+  "kasa": [],
+  "stok": [],
+  "sureler": [],
+  "bakiye": {
+    "tl": 0,
+    "cash": 0,
+    "coin": 0
+  },
+  "autofetch": true,
+  "auth": {
+    "id": "Musty1990",
+    "pw": "Musty1990"
+  },
+  "market": {
+    "server": "Oracle",
+    "ts": "2026-12-16T21:45:00+03:00",
+    "sites": [
+      {
+        "site": "OyunEks",
+        "satis": 1450,
+        "alis": 1280
+      },
+      {
+        "site": "KoPazar",
+        "satis": 1450,
+        "alis": 1290
+      },
+      {
+        "site": "Kabasakal Online",
+        "satis": 1400,
+        "alis": 1250
+      },
+      {
+        "site": "GameSatış",
+        "satis": 1400,
+        "alis": 1250
+      },
+      {
+        "site": "ByNoGame",
+        "satis": 1460,
+        "alis": 1250
+      },
+      {
+        "site": "OyunFor",
+        "satis": 1400,
+        "alis": 1200
+      },
+      {
+        "site": "KlasGame",
+        "satis": 1500,
+        "alis": 1200
+      },
+      {
+        "site": "Item2Pin",
+        "satis": 1500,
+        "alis": 1150
+      },
+      {
+        "site": "KnightPin",
+        "satis": 1390,
+        "alis": 1100,
+        "live": true
+      },
+      {
+        "site": "BursaGB",
+        "satis": 1493,
+        "alis": 1015
+      }
+    ]
+  }
+}
