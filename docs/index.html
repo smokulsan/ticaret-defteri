@@ -171,18 +171,23 @@ function githubSync(){
   if(_ghTimer) clearTimeout(_ghTimer);
   _ghTimer=setTimeout(_ghPush, 3000);
 }
-function _ghPush(){
+function _ghPush(retry){
   var token=_ghGetToken(); if(!token){ return; }
   var api='https://api.github.com/repos/'+GH_OWNER+'/'+GH_REPO+'/contents/'+GH_PATH;
   var content=btoa(unescape(encodeURIComponent(JSON.stringify(S,null,2))));
-  fetch(api+'?ref='+GH_BRANCH,{headers:{'Authorization':'Bearer '+token}})
+  var hdr={'Authorization':'Bearer '+token,'Accept':'application/vnd.github.v3+json'};
+  fetch(api+'?ref='+GH_BRANCH,{headers:hdr})
   .then(function(r){ return r.ok?r.json():Promise.resolve(null); })
   .then(function(info){
     var body={message:'auto-sync '+new Date().toISOString(),content:content,branch:GH_BRANCH};
     if(info&&info.sha) body.sha=info.sha;
-    return fetch(api,{method:'PUT',headers:{'Authorization':'Bearer '+token,'Content-Type':'application/json'},body:JSON.stringify(body)});
+    return fetch(api,{method:'PUT',headers:Object.assign({},hdr,{'Content-Type':'application/json'}),body:JSON.stringify(body)});
   })
-  .then(function(r){ if(!r.ok) throw new Error('Push hata: '+r.status); return r.json(); })
+  .then(function(r){
+    if(r.status===409 && !retry){ return _ghPush(true); }
+    if(!r.ok) throw new Error('Push hata: '+r.status);
+    return r.json();
+  })
   .then(function(){ ghStatus(true); flash('GitHub\'a kaydedildi ✅'); })
   .catch(function(e){ ghStatus(false); flash('GitHub push hatası: '+e.message); });
 }
