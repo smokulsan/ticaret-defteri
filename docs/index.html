@@ -231,8 +231,8 @@ function parseCoin(s){ if(typeof s!=='string') s=String(s||''); s=s.replace(/[^\
 function parseDec(s){ if(typeof s!=='string') s=String(s||''); s=s.replace(/\./g,'').replace(',','.').replace(/[^\d.]/g,''); return parseFloat(s||'0')||0; }
 
 /* ============ NAV ============ */
-var TABS=[['panel','📊 Panel'],['piyasa','📈 Piyasa'],['stok','📦 Stok'],['kasa','💰 Kasa'],['hesap','🧮 Kaça Satmalı'],['urun','📦 Ürünler'],['sureler','⏱️ Süreler'],['kur','⚙️ Kurlar']];
-var cur='panel';
+var TABS=[['piyasa','📈 Piyasa'],['stok','📦 Stok'],['kasa','💰 Kasa'],['hesap','🧮 Kaça Satmalı'],['urun','📦 Ürünler'],['sureler','⏱️ Süreler'],['kur','⚙️ Kurlar']];
+var cur='piyasa';
 function nav(){
   var h=''; TABS.forEach(function(t){ h+='<button class="'+(cur===t[0]?'on':'')+'" onclick="go(\''+t[0]+'\')">'+t[1]+'</button>'; });
   document.getElementById('nav').innerHTML=h;
@@ -706,8 +706,7 @@ var KASA_LABELS={
   gb_alim:   {lbl:'📥 TL → Coin/GB',  desc:'TL çıkar → Coin/GB girer',           clr:'neg',fields:'tl,coin'},
   gelir:     {lbl:'💵 TL Gelir',      desc:'TL girer (dış gelir)',                clr:'pos',fields:'tl'},
   gider:     {lbl:'💸 TL Gider',      desc:'TL çıkar (genel gider)',              clr:'neg',fields:'tl'},
-  cekim:     {lbl:'🏧 Nakit Çekim',   desc:'TL çıkar (cebine)',                   clr:'neg',fields:'tl',tag:'#e67e22'},
-  cash_satis:{lbl:'💰 Cash Sat',      desc:'Cash çıkar → TL girer',              clr:'pos',fields:'tl,cash'}
+  cekim:     {lbl:'🏧 Nakit Çekim',   desc:'TL çıkar (cebine)',                   clr:'neg',fields:'tl',tag:'#e67e22'}
 };
 function kasaBakiye(){
   var b={tl:(S.bakiye&&S.bakiye.tl)||0, cash:(S.bakiye&&S.bakiye.cash)||0, coin:(S.bakiye&&S.bakiye.coin)||0};
@@ -1052,7 +1051,7 @@ function viewStok(){
          '<td>'+s.cashCost+' KC</td>'+
          '<td>'+fmtTL(totalTL)+'</td>'+
          '<td class="coin mini">'+(be?fmtCoin(be)+' ('+fmtNum(be/COIN_PER_GB,2)+' GB)':'—')+'</td>'+
-         '<td><button class="btn sm" onclick="stokSatFormAc(\''+s.itemId+'\',\''+s.name.replace(/'/g,"\\'")+'\','+s.qty+')">🏪 Sat</button> <button class="btn sm danger" onclick="stokSil(\''+s.id+'\')">🗑</button></td></tr>';
+         '<td>'+(s.qty>0?'<button class="btn sm" onclick="stokSatFormAc(\''+s.itemId+'\',\''+s.name.replace(/'/g,"\\'")+'\','+s.qty+')">🏪 Sat</button> ':'')+' <button class="btn sm danger" onclick="stokSil(\''+s.id+'\')">🗑</button></td></tr>';
     });
     h+='</tbody></table>';
   }
@@ -1351,9 +1350,7 @@ function impJSON(e){
 /* ============ RENDER ============ */
 function render(){
   var v=document.getElementById('view');
-  if(cur==='panel') v.innerHTML=viewPanel();
-  else if(cur==='piyasa') v.innerHTML=viewPiyasa();
-  else if(cur==='islem'){ v.innerHTML=viewIslem(); islemCalc(); }
+  if(cur==='piyasa') v.innerHTML=viewPiyasa();
   else if(cur==='hesap'){ v.innerHTML=viewHesap(); hesapCalc(); revCalc(); }
   else if(cur==='urun') v.innerHTML=viewUrun();
   else if(cur==='stok') v.innerHTML=viewStok();
