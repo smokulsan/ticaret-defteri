@@ -1,12 +1,12 @@
 {
   "rates": {
     "server": "Oracle",
-    "gbSell": 1450,
-    "gbBuy": 1300,
+    "gbSell": 1400,
+    "gbBuy": 1250,
     "valueBasis": "buy",
     "cashPaket": 400,
     "cashTL": 237.5,
-    "updated": "2026-12-19T01:29:13+03:00"
+    "updated": "2026-12-19T12:13:38+03:00"
   },
   "tax": 3,
   "cat": [],
@@ -38,47 +38,47 @@
   },
   "market": {
     "server": "Oracle",
-    "ts": "2026-12-18T21:58:25.186Z",
+    "ts": "2026-12-19T08:41:28.074Z",
     "sites": [
       {
         "site": "KnightPin",
-        "satis": 1450,
-        "alis": 1300,
+        "satis": 1400,
+        "alis": 1250,
         "live": true
       },
       {
         "site": "ByNoGame",
-        "satis": 1480,
+        "satis": 1450,
         "alis": null,
         "live": false
       },
       {
         "site": "KlasGame",
-        "satis": 1400,
-        "alis": 1200,
+        "satis": 1450,
+        "alis": 1100,
         "live": false
       },
       {
         "site": "SonTeklif",
-        "satis": 1439,
+        "satis": 1388,
         "alis": 1285,
         "live": false
       },
       {
         "site": "BursaGB",
-        "satis": 1490,
+        "satis": 1439,
         "alis": 1028,
         "live": false
       },
       {
         "site": "Item2Pin",
         "satis": 1500,
-        "alis": 1150,
+        "alis": 1300,
         "live": false
       },
       {
         "site": "Azoftek",
-        "satis": 1387,
+        "satis": 1388,
         "alis": 1285,
         "live": false
       }
