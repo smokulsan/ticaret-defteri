@@ -6,7 +6,7 @@
     "valueBasis": "buy",
     "cashPaket": 400,
     "cashTL": 237.5,
-    "updated": "2026-12-19T12:19:13+03:00"
+    "updated": "2026-12-19T12:29:13+03:00"
   },
   "tax": 3,
   "cat": [],
@@ -38,7 +38,7 @@
   },
   "market": {
     "server": "Oracle",
-    "ts": "2026-12-19T08:41:28.074Z",
+    "ts": "2026-12-19T09:19:05.331Z",
     "sites": [
       {
         "site": "KnightPin",
