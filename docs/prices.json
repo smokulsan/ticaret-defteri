@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-19T04:30:15.403Z",
+  "generated_at": "2026-12-19T05:09:00.277Z",
   "server": "Oracle",
   "sites": [
     {
@@ -9,13 +9,13 @@
     },
     {
       "site": "ByNoGame",
-      "satis": 1430,
+      "satis": 1450,
       "alis": null
     },
     {
       "site": "KlasGame",
       "satis": 1400,
-      "alis": 1150
+      "alis": 1050
     },
     {
       "site": "SonTeklif",
