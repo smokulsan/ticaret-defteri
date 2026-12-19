@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-18T23:31:50.438Z",
+  "generated_at": "2026-12-19T00:02:19.350Z",
   "server": "Oracle",
   "sites": [
     {
@@ -19,15 +19,15 @@
     },
     {
       "site": "SonTeklif",
-      "satis": 2004,
-      "alis": 1799,
+      "satis": 1387,
+      "alis": 1233,
       "cur_orig": "USD",
       "usdtry": 51.387427
     },
     {
       "site": "BursaGB",
-      "satis": 74101,
-      "alis": 52158,
+      "satis": 1439,
+      "alis": 1028,
       "cur_orig": "USD",
       "usdtry": 51.387427
     },
@@ -38,8 +38,8 @@
     },
     {
       "site": "Azoftek",
-      "satis": 71942,
-      "alis": 64234,
+      "satis": 1387,
+      "alis": 1233,
       "cur_orig": "USD",
       "usdtry": 51.387427
     }
@@ -47,7 +47,7 @@
   "knightpin_all": {
     "Atlas": {
       "sell": 1250,
-      "buy": 1075
+      "buy": 1050
     },
     "Carnac": {
       "sell": 1620,
