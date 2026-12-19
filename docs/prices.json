@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-19T01:47:51.403Z",
+  "generated_at": "2026-12-19T02:31:46.578Z",
   "server": "Oracle",
   "sites": [
     {
@@ -19,15 +19,15 @@
     },
     {
       "site": "SonTeklif",
-      "satis": 1388,
-      "alis": 1234,
+      "satis": 2004,
+      "alis": 1799,
       "cur_orig": "USD",
       "usdtry": 51.397352
     },
     {
       "site": "BursaGB",
-      "satis": 1439,
-      "alis": 1028,
+      "satis": 74115,
+      "alis": 52168,
       "cur_orig": "USD",
       "usdtry": 51.397352
     },
@@ -38,8 +38,8 @@
     },
     {
       "site": "Azoftek",
-      "satis": 1439,
-      "alis": 1028,
+      "satis": 72830,
+      "alis": 52168,
       "cur_orig": "USD",
       "usdtry": 51.397352
     }
