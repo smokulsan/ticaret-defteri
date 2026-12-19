@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-19T05:45:14.051Z",
+  "generated_at": "2026-12-19T06:23:35.672Z",
   "server": "Oracle",
   "sites": [
     {
@@ -43,7 +43,7 @@
       "url": "https://www.gamesatis.com/knight-online-goldbar",
       "nav": 200,
       "hasServer": true,
-      "snippet": "Oracle GB (1 M) 3 Dakikada Teslimat 250,00 ₺ İNDİRİM KUPONU Her 5.000 TL'lik alışverişe 12,75 ₺ 14,00 ₺ Oracle GB (1 M) adet Bize Sat Satın Al Luna GB (1 M) 3 Dakikada Teslimat 250,00 ₺ İNDİRİM KUPONU",
+      "snippet": "Oracle GB (1 M) 3 Dakikada Teslimat 250,00 ₺ İNDİRİM KUPONU Her 5.000 TL'lik alışverişe 12,75 ₺ 14,50 ₺ Oracle GB (1 M) adet Bize Sat Satın Al Luna GB (1 M) 3 Dakikada Teslimat 250,00 ₺ İNDİRİM KUPONU",
       "found": null,
       "error": "okunamadı (parse)"
     },
@@ -97,10 +97,10 @@
       "url": "https://www.item2pin.com/tr/games/knight-online/knight-online-gold-bar",
       "nav": 200,
       "hasServer": true,
-      "snippet": "Oracle Gold Bar Teslimat Yeri: Oracle 6 Camp 1 Folk Village | En az 1 M | Trade ile teslim edilir. ADET (M) BIZE SAT 11,50 ₺ SEPETE EKLE 15,00 ₺ Knight Online Knight Online Gold Bar Knight Online Gold",
+      "snippet": "Oracle Gold Bar Teslimat Yeri: Oracle 6 Camp 1 Folk Village | En az 1 M | Trade ile teslim edilir. ADET (M) BIZE SAT 13,00 ₺ SEPETE EKLE 15,00 ₺ Knight Online Knight Online Gold Bar Knight Online Gold",
       "found": {
         "sat": 1500,
-        "al": 1150
+        "al": 1300
       },
       "error": null
     },

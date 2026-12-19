@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-19T05:45:14.051Z",
+  "generated_at": "2026-12-19T06:23:35.672Z",
   "server": "Oracle",
   "sites": [
     {
@@ -34,7 +34,7 @@
     {
       "site": "Item2Pin",
       "satis": 1500,
-      "alis": 1150
+      "alis": 1300
     },
     {
       "site": "Azoftek",
@@ -55,7 +55,7 @@
     },
     "Luna": {
       "sell": 1200,
-      "buy": 1000
+      "buy": 900
     },
     "Oracle": {
       "sell": 1450,
