@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-19T05:09:00.277Z",
+  "generated_at": "2026-12-19T05:45:14.051Z",
   "server": "Oracle",
   "sites": [
     {
@@ -109,10 +109,10 @@
       "url": "https://www.azoftek.com/knight-online-gb-c-7",
       "nav": 200,
       "hasServer": true,
-      "snippet": "ORACLE 1M Gold Bar 5.0 (0) Teslimat Yeri: Server 8 Folk Village Banka (Kronil) Önü 1 ADET 1M BİZE SAT 0.20 USD SATIN AL 0.28 USD NTTGame LUNA 1M Gold Bar 5.0 (0) Teslimat Yeri: Server 8 Folk Village B",
+      "snippet": "ORACLE 1M Gold Bar 5.0 (0) Teslimat Yeri: Server 8 Folk Village Banka (Kronil) Önü 1 ADET 1M BİZE SAT 0.25 USD SATIN AL 0.27 USD NTTGame LUNA 1M Gold Bar 5.0 (0) Teslimat Yeri: Server 8 Folk Village B",
       "found": {
-        "sat": 28,
-        "al": 20
+        "sat": 27,
+        "al": 25
       },
       "error": null
     }
