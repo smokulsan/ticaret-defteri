@@ -1,11 +1,11 @@
 {
-  "generated_at": "2026-12-19T00:02:19.350Z",
+  "generated_at": "2026-12-19T00:50:12.425Z",
   "server": "Oracle",
   "sites": [
     {
       "site": "KnightPin",
       "satis": 1450,
-      "alis": 1250
+      "alis": 1300
     },
     {
       "site": "ByNoGame",
@@ -19,17 +19,17 @@
     },
     {
       "site": "SonTeklif",
-      "satis": 1387,
-      "alis": 1233,
+      "satis": 1388,
+      "alis": 1234,
       "cur_orig": "USD",
-      "usdtry": 51.387427
+      "usdtry": 51.397352
     },
     {
       "site": "BursaGB",
       "satis": 1439,
       "alis": 1028,
       "cur_orig": "USD",
-      "usdtry": 51.387427
+      "usdtry": 51.397352
     },
     {
       "site": "Item2Pin",
@@ -38,10 +38,10 @@
     },
     {
       "site": "Azoftek",
-      "satis": 1387,
-      "alis": 1233,
+      "satis": 1439,
+      "alis": 1028,
       "cur_orig": "USD",
-      "usdtry": 51.387427
+      "usdtry": 51.397352
     }
   ],
   "knightpin_all": {
@@ -50,7 +50,7 @@
       "buy": 1050
     },
     "Carnac": {
-      "sell": 1620,
+      "sell": 1650,
       "buy": 1450
     },
     "Luna": {
@@ -59,7 +59,7 @@
     },
     "Oracle": {
       "sell": 1450,
-      "buy": 1250
+      "buy": 1300
     },
     "Zero": {
       "sell": 210,
