@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-19T00:50:12.425Z",
+  "generated_at": "2026-12-19T01:47:51.403Z",
   "server": "Oracle",
   "sites": [
     {
@@ -41,9 +41,9 @@
     {
       "site": "GameSatış",
       "url": "https://www.gamesatis.com/knight-online-goldbar",
-      "nav": 200,
-      "hasServer": true,
-      "snippet": "Oracle GB (1 M) 3 Dakikada Teslimat 250,00 ₺ İNDİRİM KUPONU Her 5.000 TL'lik alışverişe 12,75 ₺ 14,00 ₺ Oracle GB (1 M) adet Bize Sat Satın Al Luna GB (1 M) 3 Dakikada Teslimat 250,00 ₺ İNDİRİM KUPONU",
+      "nav": 403,
+      "hasServer": false,
+      "snippet": "[BAŞ] www.gamesatis.com Güvenlik doğrulaması yapılıyor Bu web sitesi, kötü niyetli botlara karşı korunmak için bir güvenlik hizmeti kullanıyor. Web sitesi bir bot olmadığınızı doğrularken bu sayfa görüntüle",
       "found": null,
       "error": "okunamadı (parse)"
     },
@@ -55,7 +55,7 @@
       "snippet": "Oracle GB - 1M Oracle GB - 1M 1.000.000 Coins 4.7 · 1.930 değerlendirme 14,00 ₺ Siparişe Açık Onay sonrası teslim edilir Teslimat Bölgesi:Server 6 Moradon Sağ Banka (Nia) Camp 1 PLATFORM PC BÖLGE YAYI",
       "found": {
         "sat": 1400,
-        "al": 1200
+        "al": 1150
       },
       "error": null
     },
