@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-19T03:14:22.141Z",
+  "generated_at": "2026-12-19T03:53:03.929Z",
   "server": "Oracle",
   "sites": [
     {
@@ -9,7 +9,7 @@
     },
     {
       "site": "ByNoGame",
-      "satis": 1450,
+      "satis": 1430,
       "alis": null
     },
     {
@@ -63,7 +63,7 @@
     },
     "Zero": {
       "sell": 210,
-      "buy": 195
+      "buy": 191
     },
     "Dryads": {
       "sell": 215,
