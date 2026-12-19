@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-19T09:19:05.331Z",
+  "generated_at": "2026-12-19T09:56:58.194Z",
   "server": "Oracle",
   "sites": [
     {
@@ -9,7 +9,7 @@
     },
     {
       "site": "ByNoGame",
-      "satis": 1450,
+      "satis": 1430,
       "alis": null
     },
     {
@@ -55,7 +55,7 @@
     },
     "Luna": {
       "sell": 1150,
-      "buy": 950
+      "buy": 1000
     },
     "Oracle": {
       "sell": 1400,
@@ -70,8 +70,8 @@
       "buy": 195
     },
     "Destan": {
-      "sell": 350,
-      "buy": 315
+      "sell": 355,
+      "buy": 335
     },
     "Oreads": {
       "sell": 329,
