@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-19T10:29:51.999Z",
+  "generated_at": "2026-12-19T11:01:35.447Z",
   "server": "Oracle",
   "sites": [
     {
@@ -33,7 +33,7 @@
     },
     {
       "site": "Item2Pin",
-      "satis": 1500,
+      "satis": 1400,
       "alis": 1250
     },
     {
