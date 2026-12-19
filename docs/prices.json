@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-19T06:23:35.672Z",
+  "generated_at": "2026-12-19T07:20:21.123Z",
   "server": "Oracle",
   "sites": [
     {
@@ -14,8 +14,8 @@
     },
     {
       "site": "KlasGame",
-      "satis": 1400,
-      "alis": 1050
+      "satis": 1450,
+      "alis": 1100
     },
     {
       "site": "SonTeklif",
@@ -47,7 +47,7 @@
   "knightpin_all": {
     "Atlas": {
       "sell": 1250,
-      "buy": 1050
+      "buy": 1000
     },
     "Carnac": {
       "sell": 1650,
